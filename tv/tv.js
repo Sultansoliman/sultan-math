@@ -25,6 +25,8 @@
   /* حارس: التركيز الذي نضعه بأنفسنا لا يُعاد تفسيره كتنقل من المستخدم */
   var progFocus = false;
   var lastUp = 0;
+  var keyCount = 0;
+  var ptrAt = 0;
 
   function now() { return new Date().getTime(); }
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
@@ -36,6 +38,22 @@
 
   function listEl(which) { return $(which === 'u' ? 'unitList' : 'lessonList'); }
   function rowsOf(which) { return listEl(which).getElementsByTagName('button'); }
+
+  function esc(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* سطر التشخيص: يبيّن آخر ضغطة وصلت من الريموت، لإزالة الشك في أي مفتاح يرسله الجهاز */
+  function showKey(e, k, kind) {
+    var d = $('diag');
+    if (!d) return;
+    keyCount++;
+    var name = '';
+    try { if (e && e.key) name = String(e.key); } catch (er) { name = ''; }
+    if (!name) name = '—';
+    d.innerHTML = 'آخر ضغطة: <b>' + esc(name) + '</b> · keyCode <b>' + esc(k) + '</b> · ' +
+                  esc(kind) + ' · عدد ' + keyCount;
+  }
 
   /* ===== الصفوف: أزرار حقيقية قابلة للتركيز ===== */
   function makeRow(which, i, title, count) {
@@ -49,6 +67,8 @@
     b.onclick = function (ev) { onActivate(which, i, ev); };
     b.onmouseup = function (ev) { onActivate(which, i, ev); };
     b.ontouchend = function (ev) { onActivate(which, i, ev); };
+    b.onmouseover = function () { pointerTo(which, i); };
+    b.onmousemove = function () { pointerTo(which, i); };
     b.onfocus = function () { onRowFocus(which, i); };
     li.appendChild(b);
     return li;
@@ -75,6 +95,67 @@
     else if (S.lSel !== i) { S.lSel = i; paint('l', i, false); }
   }
 
+  /* مؤشر التلفاز: مرور المؤشر يختار الصف، والضغط يفعّله.
+     الحركة داخل الصف المختار لا تفعل شيئًا، وما يقع داخل 40 مللي ثانية
+     يُنفَّذ مرة واحدة في نهايتها، فتبقى الحركة رخيصة وسريعة. */
+  var ptrTimer = 0, ptrPending = null;
+
+  function applyPointer(which, i) {
+    if (which === 'u') {
+      if (i === S.uSel) return;
+      S.uSel = i;
+      paint('u', i, false);
+      return;
+    }
+    if (i === S.lSel) return;
+    S.lSel = i;
+    paint('l', i, false);
+  }
+
+  function pointerTo(which, i) {
+    var cur = (which === 'u') ? S.uSel : S.lSel;
+    if (i === cur) return;
+    var t = now();
+    if (t - ptrAt >= 40) {
+      ptrAt = t;
+      applyPointer(which, i);
+      return;
+    }
+    ptrPending = { which: which, i: i };
+    if (!ptrTimer) {
+      ptrTimer = setTimeout(function () {
+        ptrTimer = 0;
+        var p = ptrPending;
+        ptrPending = null;
+        if (p) { ptrAt = now(); applyPointer(p.which, p.i); }
+      }, 40);
+    }
+  }
+
+  /* تصغير حجم صفوف القائمة حتى تدخل كلها بين العنوان وشريط التشخيص */
+  function listFitsAt(el, last, size) {
+    el.style.fontSize = size + 'px';
+    var box = el.getBoundingClientRect();
+    return last.getBoundingClientRect().bottom <= box.bottom - 2;
+  }
+
+  function fitList(which) {
+    var el = listEl(which);
+    if (!el.clientHeight) return;
+    var rows = el.getElementsByTagName('li');
+    if (!rows.length) return;
+    var last = rows[rows.length - 1];
+    var sizes = [], s;
+    for (s = 43; s >= 16; s -= 1) sizes.push(s);
+    var lo = 0, hi = sizes.length - 1, best = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (listFitsAt(el, last, sizes[mid])) { best = mid; hi = mid - 1; }
+      else { lo = mid + 1; }
+    }
+    el.style.fontSize = (best >= 0 ? sizes[best] : sizes[sizes.length - 1]) + 'px';
+  }
+
   /* نقرة/رفع الإصبع/لمس: نفس التفعيل. مؤشر التلفاز قد لا يرسل click،
      والنقر الذي يلي رفع الإصبع يُتجاهل حتى لا يُفعّل الصف مرتين. */
   function onActivate(which, i, ev) {
@@ -93,8 +174,8 @@
     $('screenQ').className = 'screen' + (name === 'q' ? '' : ' hide');
     $('boot').className = 'screen hide';
     S.screen = name;
-    if (name === 'home') { paint('u', S.uSel, true); }
-    else if (name === 'lessons') { paint('l', S.lSel, true); }
+    if (name === 'home') { fitList('u'); paint('u', S.uSel, true); }
+    else if (name === 'lessons') { fitList('l'); paint('l', S.lSel, true); }
     else {
       var card = $('qCard');
       if (card && card.focus) {
@@ -112,6 +193,7 @@
     }
     setKids($('unitList'), nodes);
     paint('u', S.uSel, false);
+    fitList('u');
   }
 
   function lessonsOf(ui) {
@@ -130,6 +212,7 @@
     $('unitSub').innerHTML = 'اختر درسًا للشرح';
     setKids($('lessonList'), nodes);
     paint('l', S.lSel, false);
+    fitList('l');
   }
 
   function lessonQuestions(ui, li) {
@@ -349,6 +432,7 @@
   function onKey(e) {
     if (!e) return;
     var k = keyOf(e);
+    showKey(e, k, 'keydown');
     if (!k) return;
     var handled = true;
     if (k === 461 || k === 8 || k === 27) { back(); }
@@ -370,10 +454,23 @@
     }
   }
 
+  /* لو أرسل الريموت الضغطة عند رفع الإصبع فقط، يظهر ذلك في سطر التشخيص */
+  function onKeyUp(e) {
+    if (!e) return;
+    showKey(e, keyOf(e), 'keyup');
+  }
+
   if (document.addEventListener) {
     document.addEventListener('keydown', onKey, false);
+    document.addEventListener('keyup', onKeyUp, false);
+    window.onresize = function () {
+      if (S.screen === 'home') fitList('u');
+      else if (S.screen === 'lessons') fitList('l');
+      else fit();
+    };
   } else if (document.attachEvent) {
     document.attachEvent('onkeydown', onKey);
+    document.attachEvent('onkeyup', onKeyUp);
   }
 
   renderUnits();
