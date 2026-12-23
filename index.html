@@ -76,16 +76,10 @@ input,select,textarea{font-size:16px}
 .sum-tree-branch>b{display:block;color:#075A5C;font-size:.92rem;margin-bottom:4px}
 .sum-tree-branch ul{margin:0;padding-right:16px;list-style:disc;font-size:.88rem;line-height:1.8;color:#334155}
 @media(max-width:640px){
- .sum-tbl{min-width:0;font-size:.96rem}
- .sum-tbl thead{display:none}
- .sum-tbl,.sum-tbl tbody,.sum-tbl tr,.sum-tbl td{display:block;width:100%}
- .sum-tbl tr{border:1px solid #cfe0e0;border-radius:10px;margin-bottom:8px;overflow:hidden;background:#fff}
- .sum-tbl td{border:0;border-bottom:1px dashed #e2ebeb;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
- .sum-tbl tr td:last-child{border-bottom:0}
- .sum-tbl td:before{content:attr(data-label);flex:0 0 38%;font-size:.74rem;font-weight:900;color:#075A5C;margin:0}
- .sum-tbl td.sum-tbl-k{background:#F4FAFA;font-size:1.02rem;font-weight:900}
- .sum-tbl td.sum-tbl-k:before{display:none}
- .sum-tbl-wrap{overflow:visible}
+ .sum-tbl{min-width:100%;font-size:.88rem}
+ .sum-tbl th,.sum-tbl td{padding:6px 6px}
+ .sum-tbl th{text-align:center}
+ .sum-tbl-wrap{overflow-x:auto}
 }
 @media print{
  @page{size:A4;margin:14mm 12mm}
