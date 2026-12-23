@@ -420,7 +420,7 @@
     if (!les) { location.hash = hLessons(ui); return; }
     showScreen('sum');
     var box = $('sumScroll');
-    box.style.fontSize = '28px';
+    box.style.fontSize = '30px';
     box.className = 'qscroll';
     box.style.paddingTop = '0px';
     var pages = sumPages(key);

@@ -112,7 +112,7 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .sumq .qa{color:#4ade80;font-weight:700}
 .sumfig{margin:0 0 0.5em;text-align:center}
 .sumfigcap{color:#9fe0d2;font-size:0.8em;margin-bottom:0.2em;text-align:right}
-.sumfigimg{max-width:100%;height:auto;max-height:13em;background:#fff;border-radius:0.3em;padding:0.2em}
+.sumfigimg{max-width:100%;height:auto;max-height:9em;background:#fff;border-radius:0.3em;padding:0.2em}
 .sumfignote{color:#8fd6c9;font-size:0.72em;text-align:right;margin-top:0.15em}
 .sumtbl{width:100%;border-collapse:collapse;font-size:0.72em;line-height:1.4}
 .sumtbl th{background:#0f463f;color:#ffffff;padding:0.25em 0.4em;border:0.05em solid #14564d;text-align:right}
