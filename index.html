@@ -436,12 +436,13 @@ function norm(v){return String(v??'').replace(/\u0640/g,'').replace(/[أإآ]/g,
    كل تعبير رياضي يُكتب في البنك كنص يونيكود بسيط بين علامتي $...$
    ويُخرَج داخل <span class="m" dir="ltr"> فيعزل اتجاهه ولا ينقلب داخل الجملة العربية.
    لا مكتبات ولا KaTeX. الدالة الواحدة هذه هي المرجع لكل شاشة. */
-const SUP_MAP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','n':'ⁿ','x':'ˣ'};
-function supify(s){return String(s).replace(/\^\{?([0-9+\-nx]+)\}?/g,(m,g)=>[...g].map(c=>SUP_MAP[c]||c).join(''))}
+const SUP_MAP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻',
+ 'n':'ⁿ','x':'ˣ','m':'ᵐ','k':'ᵏ','a':'ᵃ','b':'ᵇ','y':'ʸ','t':'ᵗ'};
+function supify(s){return String(s).replace(/\^\{?([0-9+\-a-zA-Z]+)\}?/g,(m,g)=>[...g].map(c=>SUP_MAP[c]||c).join(''))}
 function mathSpan(s){return '<span class="m" dir="ltr">'+escapeHTML(supify(s))+'</span>'}
 function mathBlock(s){return '<div class="m-block"><span class="m" dir="ltr">'+escapeHTML(supify(s))+'</span></div>'}
 /* محارف التعبير الرياضي: أرقام لاتينية وهندية، حروف لاتينية، عمليات، ورموز هندسية */
-const MATH_CH='0-9\u0660-\u0669A-Za-z+\\-\u2212\u00d7\u00f7*/=<>\\u2264\\u2265\\u2260\u00b1\u221a\u00b0\u00b2\u00b3\u2074\u2075\u207f\u00bd\u00bc\u00be.,:%^_|()\\[\\]{}';
+const MATH_CH='0-9\u0660-\u0669A-Za-z+\\-\u2212\u00d7\u00f7*/=<>\\u2264\\u2265\\u2260\u00b1\u221a\u221b\u00b0\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207a\u207b\u207f\u00bd\u00bc\u00be\u2208\u2209\u2282\u2286\u222a\u2229\u2205\u2032\u221e\u03c0.,:%^_|()\\[\\]{}';
 const MATH_RUN=new RegExp('['+MATH_CH+'](?:['+MATH_CH+']| (?=['+MATH_CH+']))*','g');
 const MATH_HAS=new RegExp('[0-9\u0660-\u0669A-Za-z]');
 /* يعزل كل تعبير رياضي كوحدة كاملة من أول محرف رياضي إلى آخره، بما فيه + أو - أو رقم في آخره.
@@ -664,8 +665,17 @@ function parseTF(raw,txt){const t=norm(txt),r=norm(raw);
 function splitAlternatives(v){const raw=String(v||'').trim();if(!raw)return [];let parts=raw.split(/\s*(?:\||\n|\s+or\s+)\s*/i).filter(Boolean);return parts.flatMap(p=>{const slash=p.split(/\s+\/\s+/);if(slash.length===2){const l=slash[0].trim(),r=slash[1].trim(),lw=l.split(/\s+/),rw=r.split(/\s+/);if(lw.length<=2&&rw.length>=3){const prefix=lw.slice(0,-1).join(' '),suffix=rw.slice(1).join(' ');return [p.replace(/\s*\/\s*/,' ').trim(),[prefix,lw.at(-1),suffix].filter(Boolean).join(' '),[prefix,rw[0],suffix].filter(Boolean).join(' ')]}return [l,r]}if(slash.length>1)return [slash.join(' ').trim()];return [p.trim()]})}
 function parseMarked(v){const raw=String(v||'').replace(/\r/g,'').trim(),out={};if(!raw)return out;
  const flat=raw.replace(/\n+/g,' ');
- const re=/\(?\s*(\d{1,2})\s*\)\s*[:.)\-\u2013]?\s*([\s\S]*?)(?=\(?\s*\d{1,2}\s*\)\s*[:.)\-\u2013]?|$)/g;
- let m;while((m=re.exec(flat))){const n=Number(m[1]),val=m[2].replace(/\s+/g,' ').replace(/[؛;,]\s*$/,'').trim();if(!val)continue;out[n]=(out[n]||[]).concat(splitAlternatives(val))}
+ /* العلامة هي (رقم) بين قوسين، في بداية النص أو بعد مسافة، ويليها مسافة أو نهاية النص.
+    هكذا لا تُقرأ الأقواس داخل التعبير نفسه علاماتٍ للخطوات، ولا تُفقد إشارة سالب في بداية الإجابة. */
+ const re=/(?:^|\s)\(\s*(\d{1,2})\s*\)(?=\s|$)\s*:?\s*/g;
+ const marks=[];let m;
+ while((m=re.exec(flat))){marks.push({n:Number(m[1]),beg:m.index,end:re.lastIndex})}
+ for(let i=0;i<marks.length;i++){
+  const to=i+1<marks.length?marks[i+1].beg:flat.length;
+  const val=flat.slice(marks[i].end,to).replace(/\s+/g,' ').replace(/[؛;,]\s*$/,'').trim();
+  if(!val)continue;
+  out[marks[i].n]=(out[marks[i].n]||[]).concat(splitAlternatives(val));
+ }
  return out}
 function parseNumberedAnswers(v){const lines=String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),out={};lines.forEach(line=>{const m=line.match(/^\(?\s*(\d+)\s*\)?\s*[:.)-]?\s*(.+)$/);if(m)out[Number(m[1])]=splitAlternatives(m[2])});return out}
 function parseQuestion(row,idx){
@@ -933,11 +943,22 @@ function normAr(v){return String(v??'')
 function markOk(given,accepted){const u=normAr(given);if(!u)return false;
  const list=(accepted||[]).map(normAr).filter(Boolean);
  if(list.some(x=>x===u))return true;
+ /* لا تُقبل إجابة ناقصة من كلمة واحدة مقابل إجابة من كلمتين: «نسبي» ليست «غير نسبي» */
  const ut=u.split(' ');
- return list.some(x=>{const xt=x.split(' ');return xt.length>ut.length&&ut.length>=1&&xt.slice(xt.length-ut.length).join(' ')===u&&ut.some(w=>w.length>=4)})}
+ if(ut.length<2)return false;
+ return list.some(x=>{const xt=x.split(' ');return xt.length>ut.length&&xt.slice(xt.length-ut.length).join(' ')===u&&ut.some(w=>w.length>=4)})}
+/* القاعدة الواحدة لقبول أي إجابة: تطابق رياضي، أو تكافؤ عددي، أو تطابق نصي عربي للكلمات فقط. */
+function answerOk(given,cands){
+ const g=String(given??'').trim();if(!g)return false;
+ const list=(cands||[]).flatMap(x=>splitAlternatives(String(x))).filter(Boolean);
+ if(!list.length)return false;
+ if(list.some(c=>normMath(c)===normMath(g)))return true;
+ if(list.some(c=>numEq(c,g)))return true;
+ if(!/[A-Za-z\u0621-\u064a]/.test(g))return false;
+ return markOk(g,list)}
 function markGrade(q,a){const given=Array.isArray(a)?a:[];
  const rows=(q.marks||[]).map(m=>{const g=String((given.find(x=>Number(x.n)===m.n)||{}).v||'').trim();
-  return {n:m.n,ok:markOk(g,q.itemAnswers[m.n]||[]),given:g,accepted:q.itemAnswers[m.n]||[]}});
+  return {n:m.n,ok:answerOk(g,q.itemAnswers[m.n]||[]),given:g,accepted:q.itemAnswers[m.n]||[]}});
  return {rows,correct:rows.filter(r=>r.ok).length,total:rows.length}}
 function toNum(v){const s=String(v??'').trim().replace(/[−–—]/g,'-').replace(/[×∗]/g,'*').replace(/٫/g,'.');
  const f=s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/);
@@ -950,11 +971,7 @@ function isCorrect(q,a){
  if(q.type==='mcq')return a===q.answerIndex;
  if(q.type==='tf')return a===q.answer;
  if(q.type==='short'){
-  const given=String(a??'').trim();if(!given)return false;
-  const cands=[q.answerText].concat(q.accepted||[]).flatMap(x=>splitAlternatives(x)).filter(Boolean);
-  if(cands.some(c=>normMath(c)===normMath(given)))return true;
-  if(cands.some(c=>numEq(c,given)))return true;
-  return markOk(given,cands);
+  return answerOk(a,[q.answerText].concat(q.accepted||[]));
  }
  if(q.type==='proof')return false;
  return false;
