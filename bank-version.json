@@ -1,13 +1,13 @@
 {
   "app": "sultan-math",
-  "version": 3,
-  "phase": 3,
+  "version": 4,
+  "phase": 4,
   "file": "math-question-bank-prep2-term1.xlsx",
-  "sha256": "cdb9b139e8df8c86648080bb4ff13edfa43403a591b09faed3f68892f753144f",
+  "sha256": "9629d17d68c9a0bc3a10458bf19a8d5243eb36c7fabb5d3ef6fb10d0cb8f2204",
   "updated": "2026-12-23",
   "units": 4,
-  "lessons": 15,
-  "rules": 62,
-  "questions": 800,
-  "note": "المرحلة ٣: الوحدات ١ و٢ و٣ كاملة، 800 سؤالًا، والوحدة الثالثة 330 سؤالًا على ٢٢ قاعدة."
+  "lessons": 17,
+  "rules": 68,
+  "questions": 911,
+  "note": "المرحلة ٤: الوحدات ١ و٢ و٣ و٤ كاملة، 911 سؤالًا، والوحدة الرابعة 110 سؤالًا على ٦ قواعد."
 }
