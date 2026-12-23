@@ -438,11 +438,11 @@ function norm(v){return String(v??'').replace(/\u0640/g,'').replace(/[أإآ]/g,
    لا مكتبات ولا KaTeX. الدالة الواحدة هذه هي المرجع لكل شاشة. */
 const SUP_MAP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻',
  'n':'ⁿ','x':'ˣ','m':'ᵐ','k':'ᵏ','a':'ᵃ','b':'ᵇ','y':'ʸ','t':'ᵗ'};
-function supify(s){return String(s).replace(/\^\{?([0-9+\-a-zA-Z]+)\}?/g,(m,g)=>[...g].map(c=>SUP_MAP[c]||c).join(''))}
+function supify(s){return String(s).replace(/\^(?:\(([^)]{1,12})\)|\{([^}]{1,12})\}|([0-9a-zA-Z+\-]{1,12}))/g,(m,a,b,c)=>[...(a||b||c)].map(ch=>SUP_MAP[ch]||ch).join(''))}
 function mathSpan(s){return '<span class="m" dir="ltr">'+escapeHTML(supify(s))+'</span>'}
 function mathBlock(s){return '<div class="m-block"><span class="m" dir="ltr">'+escapeHTML(supify(s))+'</span></div>'}
 /* محارف التعبير الرياضي: أرقام لاتينية وهندية، حروف لاتينية، عمليات، ورموز هندسية */
-const MATH_CH='0-9\u0660-\u0669A-Za-z+\\-\u2212\u00d7\u00f7*/=<>\\u2264\\u2265\\u2260\u00b1\u221a\u221b\u00b0\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207a\u207b\u207f\u00bd\u00bc\u00be\u2208\u2209\u2282\u2286\u222a\u2229\u2205\u2032\u221e\u03c0.,:%^_|()\\[\\]{}';
+const MATH_CH='0-9\u0660-\u0669A-Za-z+\\-\u2212\u00d7\u00f7*/=<>\u2264\u2265\u2260\u00b1\u221a\u221b\u00b0\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207a\u207b\u207f\u00bd\u00bc\u00be\u2208\u2209\u2282\u2286\u222a\u2229\u2205\u2032\u221e\u03c0.,:%^_|()\\[\\]{}';
 const MATH_RUN=new RegExp('['+MATH_CH+'](?:['+MATH_CH+']| (?=['+MATH_CH+']))*','g');
 const MATH_HAS=new RegExp('[0-9\u0660-\u0669A-Za-z]');
 /* يعزل كل تعبير رياضي كوحدة كاملة من أول محرف رياضي إلى آخره، بما فيه + أو - أو رقم في آخره.
