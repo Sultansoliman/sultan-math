@@ -1838,6 +1838,7 @@ window.toggleU=async(id,a)=>{if(me&&!localOn){try{await updateDoc(doc(db,C.users
 window.renderRelease=()=>{if(me&&!localOn)return cloudRenderRelease();return L.renderRelease()};
 window.setRel=el=>{if(me&&!localOn)return cloudSetRel(el);return L.setRel(el)};
 function authReady(){onAuthStateChanged(auth,async u=>{
+ if(localOn)return; /* حساب محلي مفتوح: لا تُغطِّ شاشة دخول السحابة على الجلسة */
  if(setupInFlight){try{await setupInFlight}catch(e){}}
  if(!u){me=null;await authScreen();return}
  try{
