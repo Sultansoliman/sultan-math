@@ -136,14 +136,18 @@ input,select,textarea{font-size:16px}
  #navBtns.open #who{grid-column:1/-1;justify-content:center}
 }
 
-/* جدول الفترات والتكرارات كما في الكتاب */
+/* جدول الفترات والتكرارات بترقيم الكتاب: سطران، التسمية على اليمين */
 .freq-stem{margin-bottom:8px}
-.freq-tbl{width:100%;max-width:26rem;margin:8px auto 10px;border-collapse:collapse;font-size:1.08rem;line-height:1.6}
-.freq-tbl th{background:#EAF4F4;color:#043A3B;font-weight:900;padding:9px 12px;border:1px solid #cfe0e0;text-align:center}
-.freq-tbl td{padding:9px 12px;border:1px solid #e2ebeb;text-align:center}
-.freq-int span{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums;font-weight:700;color:#043A3B}
-.freq-cnt{font-weight:800;color:#075A5C}
+.freq-wrap{overflow-x:auto;overflow-y:hidden;margin:8px 0 10px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#9dbfbf transparent}
+.freq-wrap::-webkit-scrollbar{height:6px}
+.freq-wrap::-webkit-scrollbar-thumb{background:#9dbfbf;border-radius:3px}
+.freq-tbl{width:100%;margin:0 auto;border-collapse:collapse;font-size:1rem;line-height:1.3}
+.freq-tbl th,.freq-tbl td{padding:7px 9px;border:1px solid #cfe0e0;text-align:center;white-space:nowrap;vertical-align:middle}
+.freq-lab{background:#EAF4F4;color:#043A3B;font-weight:900;position:sticky;right:0;z-index:1}
+.freq-grp span{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums;font-weight:700;color:#043A3B}
+.freq-cnt{font-weight:800;color:#075A5C;font-variant-numeric:tabular-nums}
 .freq-tail{margin-top:6px;font-weight:700}
+@media (max-width:480px){.freq-tbl{font-size:0.92rem}.freq-tbl th,.freq-tbl td{padding:6px 7px}}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -548,21 +552,27 @@ function autoMath(v){return mathHTML(v)}
 /* ===== جدول الفترات والتكرارات: يُعرض جدولًا كما في الكتاب ===== */
 function freqSplit(text){
  const raw=String(text??'');
- const mark=raw.search(/الفترات\s*و\s*التكرارات/);
+ const mark=raw.search(/(المجموعات|الفترات)\s*و\s*التكرارات/);
  if(mark<0)return null;
  const stem=raw.slice(0,mark).trim();
- const rest=raw.slice(mark).replace(/^الفترات\s*و\s*التكرارات\s*:?/,'');
+ const rest=raw.slice(mark).replace(/^(المجموعات|الفترات)\s*و\s*التكرارات\s*:?/,'');
  const re=/(\d+(?:\.\d+)?)\s*[–\-—]\s*(\d+(?:\.\d+)?)\s*:\s*(\d+)/g;
  const rows=[];let m,last=0;
  while((m=re.exec(rest))){rows.push([m[1],m[2],m[3]]);last=re.lastIndex}
  if(rows.length<2)return null;
  rows.sort((a,b)=>Number(a[0])-Number(b[0]));
  const tail=rest.slice(last).replace(/^[\s.،:]+/,'').trim();
- return {stem:stem,tail:tail,rows:rows};
+ const lab=/المجموعات/.test(raw.slice(mark,mark+40))?'المجموعات':'الفترات';
+ return {stem:stem,tail:tail,rows:rows,lab:lab};
 }
+/* سطران بترقيم الكتاب: كل مجموعة حدها الأدنى ثم شرطة، والتكرار تحتها، والتسمية على اليمين */
 function freqTableHTML(f){
- const body=f.rows.map(r=>'<tr><td class="freq-int"><span dir="ltr">'+escapeHTML(r[0]+' – '+r[1])+'</span></td><td class="freq-cnt">'+escapeHTML(r[2])+'</td></tr>').join('');
- return '<table class="freq-tbl"><thead><tr><th>الفترات</th><th>التكرارات</th></tr></thead><tbody>'+body+'</tbody></table>';
+ const groups=f.rows.map(r=>'<td class="freq-grp"><span dir="ltr">'+escapeHTML(r[0]+'\u00A0–')+'</span></td>').join('');
+ const counts=f.rows.map(r=>'<td class="freq-cnt">'+escapeHTML(r[2])+'</td>').join('');
+ return '<div class="freq-wrap"><table class="freq-tbl" dir="rtl"><tbody>'+
+  '<tr><th class="freq-lab" scope="row">'+escapeHTML(f.lab)+'</th>'+groups+'</tr>'+
+  '<tr><th class="freq-lab" scope="row">التكرار</th>'+counts+'</tr>'+
+  '</tbody></table></div>';
 }
 /* نص السؤال: إن كان فيه جدول فترات وتكرارات يُبنى جدولًا، وإلا يبقى كما هو */
 function questionHTML(text){
@@ -1122,7 +1132,7 @@ function finalize(q,correct,a,note){
  const partial=!!part&&part.correct>0&&part.correct<part.total;
  const fb=$('feedback');fb.classList.remove('hide');
  fb.className='rounded-2xl p-4 leading-8 '+(partial?'bg-amber-50 text-amber-900':correct?'bg-green-50 text-green-800':'bg-red-50 text-red-800');
- fb.innerHTML=`<b>${partial?'إجابة جزئية — راجع الخطوات التي لم تُصبها':correct?'أحسنت! إجابة صحيحة ✓':'ليست الإجابة الصحيحة ✕'}</b>${escapeHTML(note||'')}<div class="mt-1"><b>الإجابة النموذجية:</b> ${mathHTML(answerDisplay(q))}</div>${part?`<div class="mt-2 space-y-1">${part.rows.map(r=>`<div class="text-sm ${r.ok?'text-green-800':'text-red-700'}"><b>(${r.n})</b> ${r.ok?'✓':'✕'} إجابتك: ${autoMath(r.given||'—')} • الصحيح: ${autoMath((r.accepted||[]).join(' / '))}</div>`).join('')}</div>`:''}${q.explanation?`<div class="mt-1"><b>توضيح:</b> ${mathHTML(q.explanation)}</div>`:''}${q.review?'<div class="mt-1 text-xs">⚠ هذه الإجابة قيد المراجعة من المعلم.</div>':''}`;
+ fb.innerHTML=`<b>${partial?'إجابة جزئية — راجع الخطوات التي لم تُصبها':correct?'أحسنت! إجابة صحيحة ✓':'ليست الإجابة الصحيحة ✕'}</b>${escapeHTML(note||'')}<div class="mt-1"><b>الإجابة النموذجية:</b> ${questionHTML(answerDisplay(q))}</div>${part?`<div class="mt-2 space-y-1">${part.rows.map(r=>`<div class="text-sm ${r.ok?'text-green-800':'text-red-700'}"><b>(${r.n})</b> ${r.ok?'✓':'✕'} إجابتك: ${autoMath(r.given||'—')} • الصحيح: ${autoMath((r.accepted||[]).join(' / '))}</div>`).join('')}</div>`:''}${q.explanation?`<div class="mt-1"><b>توضيح:</b> ${questionHTML(q.explanation)}</div>`:''}${q.review?'<div class="mt-1 text-xs">⚠ هذه الإجابة قيد المراجعة من المعلم.</div>':''}`;
  $('answerArea').querySelectorAll('button,select,input,textarea').forEach(x=>x.disabled=true);
  if(q.type==='mcq')$('answerArea').querySelectorAll('button').forEach(b=>{if(Number(b.dataset.value)===q.answerIndex)b.classList.add('correct');else if(b.classList.contains('selected')&&!correct)b.classList.add('wrong')});
  $('checkBtn').classList.add('hide');$('nextBtn').classList.remove('hide');
@@ -1526,7 +1536,7 @@ function renderExamResult(res,auto){
    const tone=(essayItem&&!g.self)?'bg-amber-50 border-amber-200':full?'bg-green-50 border-green-200':none?'bg-red-50 border-red-200':'bg-amber-50 border-amber-200';
    const gradeHtml=essayItem?`<div class="mt-2 flex flex-wrap gap-2 items-center"><span class="text-xs font-bold">${g.self?'قيّمت إجابتك بنفسك':'سؤال مقالي: لم يُصحَّح آليًا — قيّم إجابتك مقابل النموذج'}</span><button onclick="examSelfGrade('${it.key}',true)" class="btn bg-green-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">إجابتي صحيحة ✓</button><button onclick="examSelfGrade('${it.key}',false)" class="btn bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">غير صحيحة ✕</button></div>`:'';
    const rowsHtml=(it.type==='image'||it.type==='steps')&&g.rows?`<div class="mt-2 space-y-1">${g.rows.map(x=>`<div class="text-sm ${x.ok?'text-green-800':'text-red-700'}"><b>(${x.n})</b> ${x.ok?'✓':'✕'} إجابتك: ${autoMath(x.given||'—')} • الصحيح: ${autoMath((x.accepted||[]).join(' / '))}</div>`).join('')}</div>`:'';
-   return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>سؤال ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${g.marks}/${g.total}</span></div><div class="mt-1 font-bold" dir="auto">${mathHTML(it.q.question||'')}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="صورة السؤال" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}<div class="mt-2 text-sm" dir="auto"><b>إجابتك:</b> ${autoMath(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>الإجابة النموذجية:</b> ${mathHTML(termModel(it))}</div>${gradeHtml}${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">توضيح: ${mathHTML(it.q.explanation)}</div>`:''}</div>`;
+   return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>سؤال ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${g.marks}/${g.total}</span></div><div class="mt-1 font-bold" dir="auto">${questionHTML(it.q.question||'')}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="صورة السؤال" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}<div class="mt-2 text-sm" dir="auto"><b>إجابتك:</b> ${autoMath(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>الإجابة النموذجية:</b> ${questionHTML(termModel(it))}</div>${gradeHtml}${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">توضيح: ${questionHTML(it.q.explanation)}</div>`:''}</div>`;
   }).join('');
  }
 }
