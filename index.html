@@ -238,14 +238,13 @@ input,select,textarea{font-size:16px}
  </div>
  <p class="text-sm leading-7 muted">محاكاة لورقة الرياضيات: 17 سؤالًا، 30 درجة، ساعتان، بمؤقّت ظاهر. لا تظهر أي إجابة أو تصحيح أو تلميح قبل التسليم.</p>
  <ul class="text-sm leading-8 space-y-1">
-  <li>🔢 <b>الأسئلة:</b> 6 اختيار من متعدد، 3 صح أو خطأ، 4 إجابة قصيرة، سؤالان بخطوات، برهان واحد، وشكل هندسي واحد.</li>
-  <li>⚖️ <b>الدرجات:</b> 30 درجة موزّعة على أنواع الأسئلة أعلاه، ومجموعها مظبوط قبل بدء الورقة.</li>
-  <li>🧮 <b>الأسئلة بخطوات:</b> تُصحَّح خطوة بخطوة، ولكل خطوة درجتها.</li>
-  <li>📐 <b>البرهان:</b> يُقيَّم ذاتيًا على النموذج، لأن التصحيح الآلي للبرهان غير موثوق.</li>
+  <li>🔢 <b>الأسئلة:</b> 17 سؤالًا — 9 موضوعية بدرجة واحدة (اختيار من متعدد وصح/خطأ)، و8 مقالية: 3 بدرجتين و5 بثلاث درجات.</li>
+  <li>⚖️ <b>الدرجات:</b> 30 درجة (9 + 6 + 15)، ولا تُبنى الورقة ناقصة أبدًا.</li>
+  <li>🧩 <b>الوحدات:</b> 5 من الوحدة الأولى، 3 من الثانية، 6 من الثالثة، 3 من الرابعة.</li>
+  <li>🧮 <b>السؤال بثلاث درجات:</b> ثلاث خطوات مرقّمة، لكل خطوة درجة، ويُصحَّح خطوة بخطوة.</li>
   <li>⏱ <b>الزمن:</b> ساعتان، والتسليم المبكر مسموح.</li>
-  <li>🔀 <b>التنقل:</b> حر بين كل الأسئلة، ويمكنك تغيير أي إجابة قبل التسليم.</li>
+  <li>🙈 <b>لا شيء يُكشف قبل التسليم:</b> لا إجابات ولا نماذج ولا تلميحات ولا تفسير.</li>
  </ul>
- <p class="text-xs muted leading-6">توزيع درجات الورقة الرسمية بالتفصيل يُثبَّت في المرحلة ٥ بعد مراجعة مواصفات ورقة 2026/2027، والبنك الحالي هو الذي يحدد إمكانية بناء الورقة.</p>
  <div id="termReady"></div>
  <div class="flex flex-wrap gap-3"><button id="termStart" onclick="startTermExam()" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">ابدأ ورقة الترم</button></div>
  <div id="termResume" class="hide"></div>
@@ -1045,60 +1044,141 @@ $('questionText').setAttribute('dir','auto');
 document.addEventListener('click',e=>{const p=e.target.closest('[data-practice]');if(p){const[a,bv]=String(p.dataset.practice).split('|');const o={mode:'adaptive',count:10};if(a==='unit')o.unit=decodeURIComponent(bv);else if(a==='skill')o.skill=decodeURIComponent(bv);else if(a==='type')o.type=decodeURIComponent(bv);startQuiz(o);return}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-skill]');if(b)startQuiz({mode:'adaptive',skill:b.dataset.skill})});
 /* ==================== اختبار الترم: ورقة كاملة على مواصفات آخر الترم ==================== */
-/* ==================== اختبار الترم: 17 سؤالًا، 30 درجة، ساعتان ==================== */
+/* ==================== اختبار الترم: مواصفات ورقة 2026/2027 ====================
+   17 سؤالًا، 30 درجة، ساعتان: 9 موضوعية بدرجة، 3 مقالية بدرجتين، 5 مقالية بثلاث درجات،
+   وتوزيع الوحدات 5/3/6/3. الورقة لا تُبنى ناقصة: إن لم تكتمل المواصفات تُرفض بالسبب. */
 const TERM={minutes:120,marks:30,items:17,key:K('exam'),
- mix:[{type:'mcq',count:6,marks:1,label:'اختيار من متعدد'},
-      {type:'tf',count:3,marks:1,label:'صح أو خطأ'},
-      {type:'short',count:4,marks:2,label:'إجابة قصيرة'},
-      {type:'steps',count:2,marks:3,label:'سؤال بخطوات'},
-      {type:'proof',count:1,marks:4,label:'برهان'},
-      {type:'image',count:1,marks:3,label:'شكل هندسي'}]};
+ unitTarget:{'الوحدة الأولى':5,'الوحدة الثانية':3,'الوحدة الثالثة':6,'الوحدة الرابعة':3},
+ buckets:[
+  {key:'obj',count:9,marks:1,types:['mcq','tf'],label:'موضوعية بدرجة',
+   title:'القسم الأول: أسئلة موضوعية (درجة لكل سؤال)',rule:'اختر الإجابة الصحيحة أو حدّد صح أو خطأ'},
+  {key:'w2',count:3,marks:2,types:['short','steps'],label:'مقالية بدرجتين',
+   title:'القسم الثاني: أسئلة مقالية (درجتان لكل سؤال)',rule:'إجابة قصيرة أو خطوتان مرقّمتان'},
+  {key:'w3',count:5,marks:3,types:['steps','image'],label:'مقالية بثلاث درجات',
+   title:'القسم الثالث: أسئلة مقالية (ثلاث درجات لكل سؤال)',rule:'ثلاث خطوات مرقّمة، لكل خطوة درجة'}
+ ]};
 let exam=null,examTimer=null,termDraft=null;
 
+/* درجة السؤال تأتي من بنيته: سؤال الخطوات بعدد عناصره، والإجابة القصيرة بدرجتين */
+function termItemCount(q){if(q.type==='steps'||q.type==='image')return (q.marks||[]).length;if(q.type==='short')return 2;return 1}
+function termEligible(q,b){
+ if(q.type==='proof')return false;            /* البرهان يُقيَّم ذاتيًا، فلا يدخل ورقة تُصحَّح آليًا */
+ if(b.types.indexOf(q.type)<0)return false;
+ if(b.marks===1)return true;
+ if(q.type==='short')return b.marks===2;
+ return termItemCount(q)===b.marks;           /* ٣ درجات = ثلاث خطوات، لا خطوة واحدة */
+}
 function termPools(){
  const pools={};
- bank.forEach(q=>{const u=unitKey(q.unit);if(UNIT_KEYS.indexOf(u)<0)return;(pools[q.type]=pools[q.type]||[]).push(q)});
+ UNIT_KEYS.forEach(u=>{pools[u]={};TERM.buckets.forEach(b=>pools[u][b.key]=[])});
+ bank.forEach(q=>{const u=unitKey(q.unit);if(!pools[u])return;TERM.buckets.forEach(b=>{if(termEligible(q,b))pools[u][b.key].push(q)})});
  return pools;
 }
-function buildTermPaper(){
- const pools=termPools(),issues=[],sections=[];
- TERM.mix.forEach((m,si)=>{
-  const avail=(pools[m.type]||[]).filter(q=>q.type!=='image'||((q.marks||[]).length>=2));
-  if(avail.length<m.count){issues.push('البنك به '+avail.length+' سؤال «'+m.label+'» والورقة تحتاج '+m.count+'.');return}
-  const used={};UNIT_KEYS.forEach(u=>used[u]=0);
-  const picked=[];
-  shuffle(avail).forEach(q=>{if(picked.length>=m.count)return;const u=unitKey(q.unit);const cap=Math.ceil(m.count/UNIT_KEYS.length)+1;if((used[u]||0)>=cap)return;picked.push(q);used[u]=(used[u]||0)+1});
-  if(picked.length<m.count)shuffle(avail).forEach(q=>{if(picked.length<m.count&&picked.indexOf(q)<0)picked.push(q)});
-  sections.push({key:'s'+(si+1),title:'س'+(si+1)+' — '+m.label,type:m.type,marks:m.count*m.marks,
-   items:picked.map((q,i)=>({key:'s'+(si+1)+'i'+(i+1),qid:q.id,type:q.type,unit:unitKey(q.unit),marks:m.type==='image'?Math.max(1,(q.marks||[]).length):m.marks,q}))});
- });
- if(issues.length)return {ok:false,issues};
- const total=sections.reduce((a,s)=>a+s.marks,0);
- const count=sections.reduce((a,s)=>a+s.items.length,0);
- if(total!==TERM.marks||count!==TERM.items)return {ok:false,issues:['مجموع الورقة '+count+' سؤالًا و'+total+' درجة، والمطلوب '+TERM.items+' سؤالًا و'+TERM.marks+' درجة.']};
- return {ok:true,issues:[],paper:{sections,total,count,createdAt:Date.now()}};
+/* اختيار عدد الأسئلة من كل وحدة ومن كل نوع بحيث تتحقق المواصفات كلها معًا */
+function termCounts(pools){
+ const units=UNIT_KEYS.filter(u=>TERM.unitTarget[u]||TERM.unitTarget[u]===0);
+ const B=TERM.buckets.map(b=>b.key);
+ const need={};TERM.buckets.forEach(b=>need[b.key]=b.count);
+ const out=[];
+ (function rec(i,acc,rem){
+  if(out.length)return;
+  if(i===units.length){if(B.every(k=>rem[k]===0))out.push(acc);return}
+  const u=units[i],target=TERM.unitTarget[u]||0;
+  const pick=new Array(B.length).fill(0);
+  (function walk(j,left,rem2){
+   if(out.length)return;
+   if(j===B.length){if(left===0){const nxt=Object.assign({},acc);nxt[u]=pick.slice();rec(i+1,nxt,rem2)}return}
+   const cap=Math.min(rem2[B[j]],(pools[u][B[j]]||[]).length);
+   for(let n=Math.min(cap,left);n>=0;n--){
+    pick[j]=n;const nr=Object.assign({},rem2);nr[B[j]]-=n;walk(j+1,left-n,nr);
+   }
+   pick[j]=0;
+  })(0,target,rem);
+ })(0,{},need);
+ return out.length?{matrix:out[0],units,B}:null;
 }
-function termUnitTotals(paper){
- const o={};UNIT_KEYS.forEach(u=>o[u]=0);
- paper.sections.forEach(s=>s.items.forEach(it=>{o[it.unit]=(o[it.unit]||0)+it.marks}));
- return o;
+function termDistribution(paper){
+ const byUnit={},totals={obj:0,w2:0,w3:0};
+ UNIT_KEYS.forEach(u=>byUnit[u]={obj:0,w2:0,w3:0,count:0,marks:0});
+ paper.sections.forEach(sec=>sec.items.forEach(it=>{
+  const r=byUnit[it.unit];if(!r)return;
+  r[sec.type]=(r[sec.type]||0)+1;r.count++;r.marks+=it.marks;totals[sec.type]=(totals[sec.type]||0)+1;
+ }));
+ return {byUnit,totals};
+}
+function buildTermPaper(){
+ const pools=termPools(),issues=[];
+ const solved=termCounts(pools);
+ if(!solved){
+  issues.push('لا يوجد توزيع يحقق المواصفات: '+TERM.items+' سؤالًا و'+TERM.marks+' درجة، وتوزيع الوحدات ٥/٣/٦/٣.');
+  UNIT_KEYS.forEach(u=>{const want=TERM.unitTarget[u]||0;if(!want)return;
+   const have=TERM.buckets.reduce((a,b)=>a+(pools[u][b.key]||[]).length,0);
+   if(have<want)issues.push(unitLong(u)+': متاح '+have+' سؤالًا صالحًا ويحتاج '+want+'.');});
+  TERM.buckets.forEach(b=>{
+   const have=UNIT_KEYS.reduce((a,u)=>a+(pools[u][b.key]||[]).length,0);
+   if(have<b.count)issues.push('أسئلة '+b.label+': متاح '+have+' ويحتاج '+b.count+'.');});
+  return {ok:false,issues};
+ }
+ const sections=TERM.buckets.map((b,bi)=>({key:'s'+(bi+1),title:b.title,rule:b.rule,type:b.key,marks:b.count*b.marks,items:[]}));
+ const ruleUse={};
+ let seq=0;
+ solved.units.forEach(u=>{
+  const take=solved.matrix[u]||[];
+  TERM.buckets.forEach((b,bi)=>{
+   const n=take[bi]||0;if(!n)return;
+   const pool=(pools[u][b.key]||[]).slice();
+   shuffle(pool);
+   pool.sort((x,y)=>((ruleUse[x.rule]||0)-(ruleUse[y.rule]||0)));  /* تنويع القواعد */
+   const picked=pool.slice(0,n);
+   if(picked.length<n)issues.push(unitLong(u)+' — '+b.label+': المطلوب '+n+' والمتاح '+picked.length+'.');
+   picked.forEach(q=>{
+    ruleUse[q.rule]=(ruleUse[q.rule]||0)+1;
+    seq++;
+    sections[bi].items.push({key:'q'+seq,qid:q.id,type:q.type,unit:u,marks:b.marks,q});
+   });
+  });
+ });
+ const count=sections.reduce((a,x)=>a+x.items.length,0);
+ const total=sections.reduce((a,x)=>a+x.items.reduce((y,it)=>y+it.marks,0),0);
+ TERM.buckets.forEach((b,bi)=>{if(sections[bi].items.length!==b.count)issues.push('أسئلة '+b.label+': '+sections[bi].items.length+' والمطلوب '+b.count+'.')});
+ if(count!==TERM.items)issues.push('عدد الأسئلة '+count+' والمطلوب '+TERM.items+'.');
+ if(total!==TERM.marks)issues.push('مجموع الدرجات '+total+' والمطلوب '+TERM.marks+'.');
+ const paper={sections,total,count,createdAt:Date.now()};
+ const dist=termDistribution(paper);
+ paper.distribution=dist;
+ UNIT_KEYS.forEach(u=>{const want=TERM.unitTarget[u]||0;const got=dist.byUnit[u]?dist.byUnit[u].count:0;
+  if(got!==want)issues.push(unitLong(u)+': '+got+' سؤالًا والمطلوب '+want+'.')});
+ if(issues.length)return {ok:false,issues};
+ return {ok:true,issues:[],paper};
+}
+function termUnitTotals(paper){const o={};UNIT_KEYS.forEach(u=>o[u]=0);paper.sections.forEach(s=>s.items.forEach(it=>{o[it.unit]=(o[it.unit]||0)+it.marks}));return o}
+function termDistTable(paper){
+ const d=paper.distribution||termDistribution(paper);
+ const rows=UNIT_KEYS.filter(u=>TERM.unitTarget[u]).map(u=>{const r=d.byUnit[u]||{obj:0,w2:0,w3:0,count:0,marks:0};
+  return '<tr class="border-b border-slate-200"><td class="p-1.5">'+escapeHTML(unitLong(u))+'</td><td class="p-1.5 text-center">'+r.obj+'</td><td class="p-1.5 text-center">'+r.w2+'</td><td class="p-1.5 text-center">'+r.w3+'</td><td class="p-1.5 text-center font-bold">'+r.count+'</td><td class="p-1.5 text-center">'+r.marks+'</td></tr>'}).join('');
+ return '<table class="w-full text-xs mt-2 border border-slate-200 rounded-lg overflow-hidden"><thead class="bg-slate-50"><tr><th class="p-1.5 text-right">الوحدة</th><th class="p-1.5">موضوعية ١</th><th class="p-1.5">مقالية ٢</th><th class="p-1.5">مقالية ٣</th><th class="p-1.5">الأسئلة</th><th class="p-1.5">الدرجات</th></tr></thead><tbody>'+rows+'<tr class="bg-teal-bg font-bold"><td class="p-1.5">الإجمالي</td><td class="p-1.5 text-center">'+(d.totals.obj||0)+'</td><td class="p-1.5 text-center">'+(d.totals.w2||0)+'</td><td class="p-1.5 text-center">'+(d.totals.w3||0)+'</td><td class="p-1.5 text-center">'+paper.count+'</td><td class="p-1.5 text-center">'+paper.total+'</td></tr></tbody></table>';
 }
 function prepareTermCard(){
  const box=$('termReady'),btn=$('termStart'),res=$('termResume'),sum=$('termSummary');
  if(!box||!btn)return;
  const r=buildTermPaper();termDraft=r.ok?r.paper:null;
  if(r.ok){
-  box.innerHTML=`<div class="rounded-xl bg-green-50 border border-green-200 p-3 text-sm leading-7"><b>البنك جاهز لبناء ورقة كاملة.</b><div class="mt-1">${TERM.mix.map(m=>m.count+' × '+m.label+' ('+m.marks+' درجة)').join(' • ')}</div><div class="mt-1">الإجمالي: <b>${TERM.marks}</b> درجة في <b>${TERM.items}</b> سؤالًا.</div></div>`;
+  const p=r.paper;
+  box.innerHTML='<div class="rounded-xl bg-green-50 border border-green-200 p-3 text-sm leading-7"><b>الورقة جاهزة على المواصفات.</b>'
+   +'<div class="mt-1">'+p.count+' سؤالًا • '+p.total+' درجة • '+TERM.minutes/60+' ساعتان</div>'
+   +'<div class="mt-1">'+TERM.buckets.map(b=>b.count+' × '+b.label).join(' • ')+'</div>'
+   +termDistTable(p)
+   +'<div class="text-xs muted mt-2">التوزيع أعلاه هو ما بُني فعلًا من بنكك، لا وصفًا نظريًا.</div></div>';
   btn.disabled=false;btn.classList.remove('opacity-50');
-  if(sum)sum.textContent='جاهز: '+TERM.marks+' درجة • '+TERM.minutes/60+' ساعة';
+  if(sum)sum.textContent='جاهز: '+p.total+' درجة • '+p.count+' سؤالًا';
  }else{
-  box.innerHTML=`<div class="rounded-xl bg-red-50 border border-red-200 p-3 text-sm leading-7"><b>البنك الحالي لا يكفي لبناء ورقة الترم.</b><ul class="list-disc pr-5 mt-1">${r.issues.map(i=>'<li>'+escapeHTML(i)+'</li>').join('')}</ul><p class="mt-1">لن يُنشئ التطبيق ورقة ناقصة. ارفع البنك من زر «تحديث بنك Excel» ثم أعد المحاولة.</p></div>`;
+  box.innerHTML='<div class="rounded-xl bg-red-50 border border-red-200 p-3 text-sm leading-7"><b>البنك الحالي لا يحقق مواصفات ورقة الترم، فلن تُبنى ورقة ناقصة.</b><ul class="list-disc pr-5 mt-1">'+r.issues.map(i=>'<li>'+escapeHTML(i)+'</li>').join('')+'</ul><p class="mt-1">ارفع بنكًا مكتملًا من زر «تحديث بنك Excel» ثم أعد المحاولة.</p></div>';
   btn.disabled=true;btn.classList.add('opacity-50');
-  if(sum)sum.textContent='البنك غير مكتمل';
+  if(sum)sum.textContent='البنك لا يحقق المواصفات';
  }
  if(res){
-  if(exam&&!exam.submitted){res.classList.remove('hide');res.innerHTML=`<button onclick="resumeExam()" class="btn w-full bg-amber-400 hover:bg-amber-300 text-teal-dark font-black py-3 rounded-xl">⏳ استئناف الورقة الجارية</button>`}
-  else if(exam&&exam.submitted&&exam.result){res.classList.remove('hide');res.innerHTML=`<button onclick="showView('examResult')" class="btn w-full border border-teal-300 text-teal-dark font-black py-3 rounded-xl">عرض نتيجة آخر اختبار ترم</button>`}
+  if(exam&&!exam.submitted){res.classList.remove('hide');res.innerHTML='<button onclick="resumeExam()" class="btn w-full bg-amber-400 hover:bg-amber-300 text-teal-dark font-black py-3 rounded-xl">⏳ استئناف الورقة الجارية</button>'}
+  else if(exam&&exam.submitted&&exam.result){res.classList.remove('hide');res.innerHTML='<button onclick="showView(\'examResult\')" class="btn w-full border border-teal-300 text-teal-dark font-black py-3 rounded-xl">عرض نتيجة آخر اختبار ترم</button>'}
   else{res.classList.add('hide');res.innerHTML=''}
  }
 }
