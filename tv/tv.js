@@ -412,6 +412,14 @@
       else { lo = mid + 1; }
     }
     box.style.fontSize = (best >= 0 ? sizes[best] : sizes[sizes.length - 1]) + 'px';
+    /* حارس أخير: آخر كتلة يجب أن تكون داخل الصندوق كاملة */
+    var body = $('sumBody'), guard = 0;
+    while (guard < 12 && body.getBoundingClientRect().bottom > box.getBoundingClientRect().bottom - 2) {
+      var cur = parseFloat(box.style.fontSize) || 20;
+      if (cur <= 20) break;
+      box.style.fontSize = (cur - 2) + 'px';
+      guard++;
+    }
   }
 
   function renderSum(ui, li, page) {
@@ -590,6 +598,22 @@
     }
     if (document.addEventListener) document.addEventListener('keydown', onKey, false);
     else if (document.attachEvent) document.attachEvent('onkeydown', onKey);
+
+    /* إن حملت الخطوط بعد أول رسم، تُعاد القياسات كلها على المقاس الصحيح:
+       تقسيم صفحات الملخص يُحسب من جديد لأن مقاسات الخط البديل تختلف */
+    try {
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(function () {
+          try {
+            sumCache = {};
+            if (S.screen === 'sum') renderSum(S.unit, S.lesson, S.sumPage);
+            else if (S.screen === 'q') fit();
+            else if (S.screen === 'lessons') fitList('l');
+            else if (S.screen === 'home') fitList('u');
+          } catch (e) {}
+        });
+      }
+    } catch (e2) {}
 
     /* hashchange أسرع، والفحص الدوري يعمل حتى لو لم يصل أي حدث */
     try { if (window.addEventListener) window.addEventListener('hashchange', sync, false); } catch (e1) {}
