@@ -467,9 +467,12 @@ function wrapRuns(text){
   if(!MATH_HAS.test(run))continue;
   let head='',tail='';
   /* قوس فتح في آخر التعبير يخصّ النص العربي بعده، وقوس إغلاق في أوله يخصّ ما قبله */
-  const tl=run.match(/[.,:;\u060c(]+$/);if(tl){tail=tl[0];run=run.slice(0,run.length-tail.length)}
-  const tw=run.match(/\s+$/);if(tw){tail=tw[0]+tail;run=run.slice(0,run.length-tw[0].length)}
   const hd=run.match(/^[.,:;\u060c)]+/);if(hd){head=hd[0];run=run.slice(head.length)}
+  /* ثلاث نقاط أو أكثر في آخر التعبير تعني «وهكذا» فتبقى داخل التعبير، وليست علامة نهاية جملة */
+  if(!/\.{2,}$/.test(run)){
+   const tl=run.match(/[.,:;\u060c(]+$/);if(tl){tail=tl[0];run=run.slice(0,run.length-tail.length)}
+   const tw=run.match(/\s+$/);if(tw){tail=tw[0]+tail;run=run.slice(0,run.length-tw[0].length)}
+  }
   if(!run)continue;
   out+=escapeHTML(supify(text.slice(last,m.index)))+escapeHTML(head)+mathSpan(run)+escapeHTML(tail);
   last=m.index+m[0].length;
