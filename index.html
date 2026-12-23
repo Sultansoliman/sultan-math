@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#043A3B">
+<title>السلطان للرياضيات | الرياضيات – الصف الثاني الإعدادي – الترم الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="summaries-data.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#F0EAD8',300:'#E5DBC1'},teal:{dark:'#043A3B',primary:'#075A5C',light:'#0E7070',soft:'#158B8C',accent:'#1FB5B7',bg:'#EAF4F4'},purple:{accent:'#6366F1',light:'#818CF8',soft:'#EEF2FF'},gold:{primary:'#D97706',light:'#F59E0B',bg:'#FEF3C7'}},fontFamily:{tajawal:['Tajawal','sans-serif'],outfit:['Outfit','sans-serif']}}}};
+</script>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{background:#F8F5EC;color:#1E293B;font-family:'Tajawal',sans-serif}.font-outfit{font-family:'Outfit',sans-serif}.glass{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid rgba(14,112,112,.13);box-shadow:0 10px 30px -5px rgba(7,90,92,.06)}.hero{background:linear-gradient(135deg,#075A5C,#043A3B)}.btn{transition:.18s}.btn:disabled{opacity:.45;cursor:not-allowed}.choice{border:1px solid #d8e5e5;background:#fff;transition:.15s}.choice:hover{border-color:#0E7070;background:#EAF4F4}.choice.selected{border-color:#075A5C;background:#EAF4F4;box-shadow:inset 0 0 0 1px #075A5C}.choice.correct{border-color:#16a34a;background:#f0fdf4}.choice.wrong{border-color:#dc2626;background:#fef2f2}.progress{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#0E7070,#1FB5B7);border-radius:99px}.progress>span[style*="width:0%"]{display:none}.hide{display:none!important}input,select,textarea{outline-color:#0E7070}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}.muted{color:#64748b}.tag{font-size:12px;padding:4px 9px;border-radius:999px;background:#EEF2FF;color:#4f46e5}.toast{position:fixed;bottom:20px;left:20px;z-index:100;max-width:min(92vw,440px);box-shadow:0 10px 30px #0002}.ltr{direction:ltr;unicode-bidi:plaintext}
+/* ===== عرض الرياضيات: كل تعبير داخل عزل اتجاه من الشمال لليمين ===== */
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'Outfit','Tajawal',sans-serif;white-space:nowrap;padding:0 3px;font-variant-numeric:tabular-nums}
+.m-ans{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'Outfit','Tajawal',sans-serif;padding:0 3px}
+body{font-size:16.5px}@media(max-width:640px){.hero h1{font-size:1.8rem}.mobile-stack{flex-direction:column;align-items:stretch}}
+
+.role-student .teacher-only,.role-student .t-only,.role-admin .nonadmin{display:none!important}
+#exam .teacher-only,#exam .t-only{display:none!important}
+#login{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 20% 10%,#0E7070,#043A3B 60%);display:flex;align-items:center;justify-content:center;padding:16px}
+#login input{width:100%;border:1px solid #cbd5e1;border-radius:14px;padding:12px 14px;margin-top:6px;font-size:16px}
+
+/* ===== تكبير الخط في كل التطبيق ===== */
+body{font-size:16.5px}
+.text-xs{font-size:13px!important;line-height:1.6!important}
+.text-sm{font-size:15.5px!important;line-height:1.7!important}
+.text-base{font-size:17px!important}
+.text-lg{font-size:19px!important}
+.text-xl{font-size:21px!important}
+.text-2xl{font-size:25px!important}
+input,select,textarea{font-size:16px}
+.leading-7{line-height:2rem!important}
+.leading-8{line-height:2.15rem!important}
+@media(max-width:640px){body{font-size:17px}.text-sm{font-size:16px!important}}
+/* ===== ملخصات الدروس ===== */
+.sum-sheet{line-height:2;font-size:1.06rem}
+.sum-sheet.sum-zoom{font-size:1.24rem}
+.sum-sec h2{margin-bottom:4px}
+.sum-lead{border-right-width:4px;font-size:1.02rem}
+.sum-sheet ul li{margin-bottom:2px}
+.sum-fig{margin:16px 0 8px;border:1px solid #d9e7e7;border-radius:14px;background:#fff;padding:10px 12px;break-inside:avoid;page-break-inside:avoid}
+.sum-fig-cap{font-weight:900;color:#043A3B;font-size:.97rem;margin-bottom:8px;display:block}
+.sum-fig-note{font-size:.8rem;color:#64748b;margin-top:6px;line-height:1.7}
+.sum-fig-img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #d9e7e7;background:#fff}
+.sum-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sum-tbl{width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.75;min-width:430px}
+.sum-tbl th{background:#EAF4F4;color:#043A3B;font-weight:900;padding:7px 8px;border:1px solid #cfe0e0;text-align:right;vertical-align:top}
+.sum-tbl td{padding:7px 8px;border:1px solid #e2ebeb;vertical-align:top}
+.sum-tbl tbody tr:nth-child(even){background:#FAFCFC}
+.sum-tbl td.sum-tbl-k{font-weight:800;color:#075A5C;background:#F4FAFA}
+.sum-bars-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;font-weight:800;margin-bottom:8px}
+.sum-bars-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px;vertical-align:-1px}
+.sum-bar-row{display:grid;grid-template-columns:minmax(88px,30%) 1fr;gap:8px;align-items:center;margin:7px 0}
+.sum-bar-label{font-size:.86rem;font-weight:800;color:#1E293B}
+.sum-bar-track{display:flex;flex-direction:column;gap:3px}
+.sum-bar-line{display:flex;align-items:center;gap:6px}
+.sum-bar{height:16px;border-radius:4px;min-width:2px}
+.sum-bar-val{font-size:.8rem;font-weight:800;color:#334155;white-space:nowrap}
+.bg-b0{background:#0E7070}.bg-b1{background:#F59E0B}
+.sum-flow{list-style:none;padding:0;margin:0}
+.sum-flow li{display:flex;gap:10px;position:relative;padding-bottom:12px}
+.sum-flow li:not(:last-child):before{content:"";position:absolute;right:13px;top:26px;bottom:0;width:2px;background:#cfe0e0}
+.sum-flow-n{flex:0 0 26px;height:26px;border-radius:50%;background:#0E7070;color:#fff;font-weight:900;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.sum-flow b{display:block;color:#043A3B;font-size:.97rem}
+.sum-flow .sum-flow-d{display:block;font-size:.92rem;line-height:1.85;color:#334155}
+.sum-tree-root{display:inline-block;background:#075A5C;color:#fff;font-weight:900;border-radius:10px;padding:6px 14px;font-size:.94rem;margin-bottom:8px}
+.sum-tree-branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.sum-tree-branch{border:1px solid #d9e7e7;border-radius:12px;padding:8px 10px;background:#F8FBFB}
+.sum-tree-branch>b{display:block;color:#075A5C;font-size:.92rem;margin-bottom:4px}
+.sum-tree-branch ul{margin:0;padding-right:16px;list-style:disc;font-size:.88rem;line-height:1.8;color:#334155}
+@media(max-width:640px){
+ .sum-tbl{min-width:0;font-size:.96rem}
+ .sum-tbl thead{display:none}
+ .sum-tbl,.sum-tbl tbody,.sum-tbl tr,.sum-tbl td{display:block;width:100%}
+ .sum-tbl tr{border:1px solid #cfe0e0;border-radius:10px;margin-bottom:8px;overflow:hidden;background:#fff}
+ .sum-tbl td{border:0;border-bottom:1px dashed #e2ebeb;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+ .sum-tbl tr td:last-child{border-bottom:0}
+ .sum-tbl td:before{content:attr(data-label);flex:0 0 38%;font-size:.74rem;font-weight:900;color:#075A5C;margin:0}
+ .sum-tbl td.sum-tbl-k{background:#F4FAFA;font-size:1.02rem;font-weight:900}
+ .sum-tbl td.sum-tbl-k:before{display:none}
+ .sum-tbl-wrap{overflow:visible}
+}
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ html,body{background:#fff!important}
+ header,#toast,#login,.noprint{display:none!important}
+ main{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+ section:not(#summaries){display:none!important}
+ #summaries{display:block!important;max-width:none!important}
+ #sumUnits,#sumLessons{display:none!important}
+ #sumPage{display:block!important}
+ .glass{box-shadow:none!important;border:0!important;background:#fff!important}
+ .sum-sheet{padding:0!important;border-radius:0!important}
+ .sum-print-head{border-bottom:2px solid #043A3B!important;margin-bottom:10px!important}
+ .sum-term,.sum-q,.sum-lead{break-inside:avoid;page-break-inside:avoid}
+ .sum-sec h2{break-after:avoid;page-break-after:avoid}
+ .sum-q{page-break-inside:avoid}
+ body{font-size:12pt;color:#111!important}
+ .sum-sheet{font-size:11.8pt!important;line-height:1.85!important}
+ .sum-lead,.sum-sheet li,.sum-sheet p{font-size:11.5pt!important;line-height:1.85!important}
+ .sum-sheet h1{font-size:20pt!important}
+ .sum-sheet h2{font-size:15pt!important;color:#043A3B!important}
+ .sum-fig{border:1px solid #94a3b8!important;background:#fff!important;padding:8px!important;margin:10px 0!important}
+ .sum-fig-cap{font-size:11.5pt!important}
+ .sum-fig-note{font-size:9pt!important}
+ .sum-tbl-wrap{overflow:visible!important}
+ .sum-tbl{display:table!important}
+ .sum-tbl thead{display:table-header-group!important}
+ .sum-tbl tbody{display:table-row-group!important}
+ .sum-tbl tr{display:table-row!important;border:0!important;margin:0!important}
+ .sum-tbl td,.sum-tbl th{display:table-cell!important;width:auto!important}
+ .sum-tbl td:before{display:none!important}
+ .sum-tbl{font-size:9.8pt!important;min-width:0!important;line-height:1.6!important}
+ .sum-tbl th,.sum-tbl td{padding:4px 5px!important}
+ .sum-tbl th,.sum-tbl tbody tr:nth-child(even),.sum-tbl td.sum-tbl-k,.sum-tree-root,.sum-flow-n,.sum-bar,.sum-bars-legend i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sum-bar-row{margin:4px 0!important}
+ .sum-tree-branch ul{font-size:9.6pt!important}
+ .sum-lead{background:#F1F7F7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sum-q .bg-teal-bg{background:#F1F7F7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sum-term{border:1px solid #cbd5e1!important}
+ .sum-q{border:1px solid #cbd5e1!important}
+}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+<div id="login"><div class="glass rounded-3xl p-7 w-full max-w-sm space-y-4 text-center">
+ <span class="inline-block bg-gradient-to-tr from-purple-accent to-teal-accent text-white font-outfit font-extrabold text-3xl px-4 py-2 rounded-2xl">س</span>
+ <h1 class="font-black text-2xl text-teal-dark">السلطان للرياضيات</h1>
+ <p class="text-sm font-bold text-teal-primary">الرياضيات – الصف الثاني الإعدادي – الترم الأول</p>
+ <div id="lstatus" class="muted">جارٍ التحميل…</div>
+ <div id="lform" class="hide space-y-3 text-right">
+  <label class="block font-bold text-sm">اسم المستخدم<input id="lu" dir="ltr" autocomplete="username" autocapitalize="none"></label>
+  <label class="block font-bold text-sm">كلمة السر<input id="lp" type="password" dir="ltr" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></label>
+  <div id="lerr" class="text-red-600 text-sm font-bold"></div>
+  <button onclick="doLogin()" class="btn w-full bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-2xl">دخول</button>
+  <p class="text-xs muted leading-6">الحسابات محفوظة في هذا المتصفح فقط. لا يوجد سيرفر ولا إنترنت مطلوب للحساب.</p>
+ </div>
+ <div id="lsetup" class="hide space-y-3 text-right">
+  <p class="text-sm font-bold text-teal-dark">أول تشغيل: أنشئ حساب المعلم</p>
+  <label class="block font-bold text-sm">الاسم<input id="su" placeholder="اسم المعلم"></label>
+  <label class="block font-bold text-sm">اسم المستخدم<input id="suser" dir="ltr" autocomplete="username" autocapitalize="none" placeholder="teacher"></label>
+  <label class="block font-bold text-sm">كلمة السر<input id="spw" type="password" dir="ltr" placeholder="6 أحرف أو أكثر"></label>
+  <label class="block font-bold text-sm">تأكيد كلمة السر<input id="spw2" type="password" dir="ltr"></label>
+  <div id="serr" class="text-red-600 text-sm font-bold"></div>
+  <button onclick="createTeacher()" class="btn w-full bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-2xl">إنشاء الحساب والبدء</button>
+ </div></div></div>
+<script>window.__ready=0;setTimeout(()=>{if(!window.__ready)document.getElementById('lstatus').textContent='تعذر التحميل. تحقق من الاتصال بالإنترنت وأعد فتح الصفحة.'},9000)</script>
+<header class="bg-teal-dark text-white sticky top-0 z-40 shadow-lg">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 h-auto min-h-20 py-3 flex flex-wrap items-center justify-between gap-3">
+  <button onclick="showView('dashboard')" class="flex items-center gap-3 text-right">
+   <span class="bg-gradient-to-tr from-purple-accent to-teal-accent font-outfit font-extrabold text-2xl px-3.5 py-1.5 rounded-2xl border border-white/20">س</span>
+   <span><span class="font-black text-xl block">السلطان للرياضيات</span><span class="text-xs text-teal-bg/80">الرياضيات – الصف الثاني الإعدادي – الترم الأول</span></span>
+  </button>
+  <div class="flex flex-wrap items-center gap-2">
+   <label class="teacher-only nonadmin cursor-pointer bg-amber-400 hover:bg-amber-300 text-teal-dark font-extrabold px-3 py-2 rounded-xl text-sm btn">📁 تحديث بنك Excel<input id="excelFile" type="file" accept=".xlsx,.xls,.csv" class="hidden"></label>
+   <button onclick="exportBackup()" class="teacher-only nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">⬇ نسخة احتياطية</button>
+   <button onclick="showView('people')" class="t-only bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">👥 <span id="pplLbl">الطلاب</span></button><button onclick="showView('release')" class="t-only nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">🔓 إتاحة الأسئلة</button><button onclick="showView('dashboard')" class="nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">الرئيسية</button><span id="who" class="text-xs px-2 text-teal-bg/90"></span><button onclick="changePw()" title="تغيير كلمة السر" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">🔑</button><button onclick="doLogout()" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">خروج</button>
+  </div>
+ </div>
+</header>
+<main class="max-w-7xl mx-auto w-full flex-1 px-4 sm:px-6 py-7">
+ <section id="dashboard" class="space-y-6">
+  <div class="hero rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden">
+   <div class="relative max-w-3xl space-y-4">
+    <span class="inline-block bg-white/10 border border-white/20 text-amber-200 px-4 py-1.5 rounded-full text-sm font-bold">✨ تدريب واختبارات ومتابعة تقدمك</span>
+    <h1 class="text-3xl sm:text-5xl font-black leading-tight">طريقك للتفوق في الرياضيات</h1>
+    <p class="text-teal-50 leading-8">تدرّب على مسائل بنكك، اختبر مستواك، وتابع القواعد التي تحتاج إلى مزيد من الممارسة. الإتقان يُحسب من أسئلة مختلفة، لا من تكرار سؤال واحد.</p>
+    <div class="flex flex-wrap gap-3 pt-2">
+     <button onclick="openSetup('adaptive')" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-6 py-3 rounded-2xl">🎯 اختبار تكيفي</button>
+     <button onclick="showView('setup')" class="btn bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl">⚙️ تخصيص اختبار</button>
+     <button onclick="openTermExam()" class="btn bg-white text-teal-dark hover:bg-teal-bg font-black px-6 py-3 rounded-2xl">📝 اختبار الترم</button>
+     <button onclick="openSummaries()" class="btn bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl">📖 ملخصات الدروس</button>
+    </div>
+   </div>
+  </div>
+  <div id="examResume" class="hide"></div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">إجمالي الأسئلة</div><div id="statQuestions" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">الاختبارات المكتملة</div><div id="statAttempts" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">متوسط الدرجات</div><div id="statAverage" class="text-3xl font-black text-teal-dark mt-1">—</div><div id="statAvgNote" class="text-xs muted mt-1">—</div></div>
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">التغطية والإتقان</div><div class="mt-2 space-y-2"><div><div class="flex justify-between text-xs font-bold text-slate-600"><span>التغطية</span><span id="statCoverage" class="ltr">—</span></div><div class="progress mt-1"><span id="statCoverageBar" style="width:0%;background:#94a3b8"></span></div></div><div><div class="flex justify-between text-xs font-bold text-slate-600"><span>الإتقان</span><span id="statMastery" class="ltr">—</span></div><div class="progress mt-1"><span id="statMasteryBar" style="width:0%"></span></div></div></div><div id="statStates" class="text-xs muted mt-2">—</div><div id="statDef" class="text-[11px] muted mt-1 leading-5">الإتقان = الأسئلة التي أجبتها إجابة صحيحة في آخر محاولة، من بين الأسئلة التي جرّبتها. التكرار لا يُحتسب.</div></div>
+  </div>
+  <div class="grid lg:grid-cols-3 gap-5">
+   <div class="glass rounded-2xl p-5 lg:col-span-2">
+    <div class="flex items-center justify-between gap-3 mb-4"><h2 class="font-black text-xl text-teal-dark">📚 بنك الأسئلة</h2><span id="bankStatus" class="tag">لم يتم تحميل بنك بعد</span></div>
+    <p class="text-sm leading-7 muted mb-4">ارفع ملف Excel لتحديث البنك. الاستيراد يستبدل البنك الحالي بالكامل بعد معاينة البيانات وتأكيدك. الوحدات الأربع والمهارات تُقرأ من ملفك مباشرة، وأسئلة الشكل الهندسي تُقرأ من عمودي «صورة السؤال» و«إجابات العناصر».</p>
+    <p class="text-xs leading-6 text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">✏️ الرياضيات تُكتب في البنك بنص يونيكود بسيط: <span dir="ltr" class="font-bold">x² + 5x + 6</span>، والجذر <span dir="ltr" class="font-bold">√</span>، والكسر <span dir="ltr" class="font-bold">a/b</span>. كل تعبير رياضي يوضع بين علامتي <span dir="ltr" class="font-bold">$</span> داخل الجملة العربية، فيظهر من الشمال لليمين ولا ينقلب اتجاهه. الأشكال الهندسية تُخزَّن كمراجع في مجلد <span dir="ltr" class="font-bold">images/</span> أو تُرسم داخل التطبيق.</p>
+    <div class="flex flex-wrap gap-2"><button onclick="document.getElementById('excelFile').click()" class="btn bg-teal-primary hover:bg-teal-light text-white font-bold px-4 py-2.5 rounded-xl">رفع ملف الأسئلة</button><button onclick="downloadTemplate()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-4 py-2.5 rounded-xl">تنزيل قالب Excel</button><button onclick="clearBank()" class="btn border border-red-200 text-red-700 hover:bg-red-50 font-bold px-4 py-2.5 rounded-xl">حذف البنك</button></div>
+    <div id="lastImport" class="text-xs muted mt-4">لا توجد عملية استيراد مسجلة في هذا المتصفح.</div>
+    <div id="bankSrc" class="text-xs muted mt-1"></div>
+   </div>
+   <div class="glass rounded-2xl p-5">
+    <h2 class="font-black text-xl text-teal-dark mb-3">🧭 ابدأ التدريب</h2>
+    <div class="space-y-2">
+     <button onclick="openTermExam()" class="w-full text-right border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 rounded-xl p-3 font-black">📝 اختبار الترم (ورقة كاملة 30 درجة)</button>
+     <button onclick="openSummaries()" class="w-full text-right border-2 border-teal-300 bg-teal-bg hover:bg-teal-bg/70 rounded-xl p-3 font-black">📖 ملخصات الدروس (17 درسًا + طباعة)</button>
+     <button onclick="startQuiz({mode:'all'})" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار من البنك بالكامل</button>
+     <button onclick="startQuiz({mode:'balanced'})" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار متوازن حسب أوزان المهارات</button>
+     <button onclick="showView('setup')" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار حسب الوحدة والنوع</button>
+     <button onclick="startQuiz({mode:'weak'})" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">مراجعة الأسئلة الأضعف</button>
+         </div>
+   </div>
+  </div>
+  <div class="grid lg:grid-cols-3 gap-5">
+   <div class="glass rounded-2xl p-5 lg:col-span-2"><h2 class="font-black text-xl text-teal-dark">📉 تقدمك عبر الزمن</h2><div id="progressChart" class="mt-3"></div></div>
+   <div class="glass rounded-2xl p-5"><h2 class="font-black text-xl text-teal-dark">🎯 ركّز على</h2><div id="focusBox" class="mt-3 text-sm leading-7"></div></div>
+  </div>
+  <div class="glass rounded-2xl p-5"><h2 class="font-black text-xl text-teal-dark">🧠 الأداء حسب المهارة</h2><div id="skillProgress" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div></div>
+  <div class="glass rounded-2xl p-5">
+   <h2 class="font-black text-xl text-teal-dark mb-4">📈 الأداء حسب الوحدة</h2>
+   <div id="unitProgress" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"><p class="muted text-sm">ستظهر إحصاءات الوحدات بعد حل بعض الاختبارات.</p></div>
+  </div>
+  <div class="glass rounded-2xl p-5">
+   <div class="flex flex-wrap justify-between gap-2 items-center mb-3"><h2 class="font-black text-xl text-teal-dark">📋 آخر المحاولات</h2><button onclick="clearHistory()" class="text-sm text-red-600 underline">مسح السجل</button></div>
+   <div id="history" class="text-sm muted">لا توجد محاولات حتى الآن.</div>
+  </div>
+ </section>
+
+ <section id="summaries" class="hide max-w-3xl mx-auto">
+  <div id="sumUnits"></div>
+  <div id="sumLessons" class="hide"></div>
+  <div id="sumPage" class="hide"></div>
+ </section>
+
+ <section id="setup" class="hide max-w-2xl mx-auto">
+<div id="termCard" class="glass rounded-3xl p-6 sm:p-8 space-y-4 border-2 border-amber-300 mb-5">
+ <div class="flex flex-wrap items-start justify-between gap-3">
+  <div><span class="tag" style="background:#FEF3C7;color:#92400E">ورقة امتحان كاملة</span><h2 class="text-2xl font-black text-teal-dark mt-2">📝 اختبار الترم</h2></div>
+  <div id="termSummary" class="text-xs font-bold muted"></div>
+ </div>
+ <p class="text-sm leading-7 muted">محاكاة لورقة الرياضيات: 17 سؤالًا، 30 درجة، ساعتان، بمؤقّت ظاهر. لا تظهر أي إجابة أو تصحيح أو تلميح قبل التسليم.</p>
+ <ul class="text-sm leading-8 space-y-1">
+  <li>🔢 <b>الأسئلة:</b> 6 اختيار من متعدد، 3 صح أو خطأ، 4 إجابة قصيرة، سؤالان بخطوات، برهان واحد، وشكل هندسي واحد.</li>
+  <li>⚖️ <b>الدرجات:</b> 30 درجة موزّعة على أنواع الأسئلة أعلاه، ومجموعها مظبوط قبل بدء الورقة.</li>
+  <li>🧮 <b>الأسئلة بخطوات:</b> تُصحَّح خطوة بخطوة، ولكل خطوة درجتها.</li>
+  <li>📐 <b>البرهان:</b> يُقيَّم ذاتيًا على النموذج، لأن التصحيح الآلي للبرهان غير موثوق.</li>
+  <li>⏱ <b>الزمن:</b> ساعتان، والتسليم المبكر مسموح.</li>
+  <li>🔀 <b>التنقل:</b> حر بين كل الأسئلة، ويمكنك تغيير أي إجابة قبل التسليم.</li>
+ </ul>
+ <p class="text-xs muted leading-6">توزيع درجات الورقة الرسمية بالتفصيل يُثبَّت في المرحلة ٥ بعد مراجعة مواصفات ورقة 2026/2027، والبنك الحالي هو الذي يحدد إمكانية بناء الورقة.</p>
+ <div id="termReady"></div>
+ <div class="flex flex-wrap gap-3"><button id="termStart" onclick="startTermExam()" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">ابدأ ورقة الترم</button></div>
+ <div id="termResume" class="hide"></div>
+</div>
+  <div class="glass rounded-3xl p-6 sm:p-8 space-y-5">
+   <div><span class="tag">إعداد الاختبار</span><h2 class="text-2xl font-black text-teal-dark mt-2">خصص تدريبك</h2></div>
+   <div class="grid sm:grid-cols-2 gap-4">
+    <div class="sm:col-span-2"><span class="font-bold text-sm">الوحدات (يمكن اختيار أكثر من وحدة)</span>
+     <div class="flex flex-wrap items-center gap-2 mt-2 text-sm"><span>من</span><select id="unitFrom" class="border border-slate-300 rounded-lg p-2 bg-white"></select><span>إلى</span><select id="unitTo" class="border border-slate-300 rounded-lg p-2 bg-white"></select><button type="button" onclick="applyUnitRange()" class="btn bg-teal-bg text-teal-dark font-bold px-3 py-2 rounded-lg">تحديد النطاق</button><button type="button" onclick="setUnitChecks(true)" class="btn border border-slate-300 px-3 py-2 rounded-lg">الكل</button><button type="button" onclick="setUnitChecks(false)" class="btn border border-slate-300 px-3 py-2 rounded-lg">مسح</button></div>
+     <div id="unitChecks" class="flex flex-wrap gap-2 mt-3"></div></div>
+    <label class="block"><span class="font-bold text-sm">نوع الاختبار</span><select id="modeFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="custom">عادي (عشوائي)</option><option value="adaptive">تكيفي (يركّز على نقاط ضعفك)</option></select></label>
+    <label class="block"><span class="font-bold text-sm">نوع الأسئلة</span><select id="typeFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل الأنواع</option><option value="mcq">اختيار من متعدد</option><option value="tf">صح أو خطأ</option><option value="short">إجابة قصيرة</option><option value="steps">سؤال بخطوات</option><option value="proof">برهان</option><option value="image">شكل هندسي</option></select></label>
+    <label class="block"><span class="font-bold text-sm">مستوى الصعوبة</span><select id="diffFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل المستويات</option><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></label>
+    <label class="block"><span class="font-bold text-sm">المهارة</span><select id="skillFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل المهارات</option></select></label>
+    <label class="block"><span class="font-bold text-sm">حجم الجلسة (بالدرجات)</span><select id="countFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="10" selected>10 درجات — جلسة قصيرة</option><option value="20">20 درجة — جلسة متوسطة</option><option value="30">30 درجة — جلسة كاملة</option><option value="all">كل الأسئلة المتاحة</option></select></label>
+    </div>
+   <div class="flex gap-3"><button onclick="startConfigured()" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">ابدأ الاختبار</button><button onclick="showView('dashboard')" class="btn border border-slate-300 px-5 rounded-xl">رجوع</button></div>
+   <p id="setupHint" class="text-xs muted"></p>
+  </div>
+ </section>
+
+ <section id="quiz" class="hide max-w-3xl mx-auto space-y-4">
+  <div class="glass rounded-2xl p-4">
+   <div class="flex justify-between gap-3 items-center text-sm font-bold"><span id="quizUnit" class="tag">الوحدة</span><span>السؤال <b id="qNum">1</b> من <b id="qTotal">10</b></span><button onclick="quitQuiz()" class="text-red-600">إنهاء الاختبار</button></div>
+   <div id="quizMix" class="hide text-xs font-bold text-teal-dark mt-2"></div>
+   <div class="progress mt-3"><span id="quizProgress" style="width:0%"></span></div>
+  </div>
+  <div class="glass rounded-3xl p-5 sm:p-8 space-y-5">
+   <div class="flex flex-wrap gap-2"><span id="qType" class="tag">اختيار من متعدد</span><span id="qDiff" class="tag">متوسط</span><span id="qSkill" class="tag"></span><span id="qPage" class="tag hide"></span></div>
+   <div id="passageBox" class="hide bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm leading-7"></div>
+   <h2 id="questionText" class="text-xl sm:text-2xl font-extrabold leading-10"></h2>
+   <div id="answerArea" class="space-y-3"></div>
+   <div id="feedback" class="hide rounded-2xl p-4 leading-8"></div>
+   <div class="flex flex-wrap gap-3 pt-2"><button id="checkBtn" onclick="checkAnswer()" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">تحقق من الإجابة</button><button id="nextBtn" onclick="nextQuestion()" class="hide btn flex-1 bg-amber-400 hover:bg-amber-300 text-teal-dark font-black py-3 rounded-xl">السؤال التالي ←</button></div>
+  </div>
+ </section>
+
+ <section id="result" class="hide max-w-3xl mx-auto">
+  <div class="glass rounded-3xl p-6 sm:p-8 space-y-5 text-center">
+   <div class="text-5xl">🏆</div><h2 class="text-3xl font-black text-teal-dark">انتهى الاختبار!</h2>
+   <div class="text-5xl font-black text-teal-primary"><span id="resultPercent">0</span><span class="text-2xl">%</span></div>
+   <p id="resultSummary" class="muted"></p>
+   <div class="grid grid-cols-3 gap-2 text-center">
+    <div class="bg-green-50 rounded-xl p-3"><div id="resultCorrect" class="text-2xl font-black text-green-700">0</div><div class="text-xs">صحيح</div></div>
+    <div class="bg-red-50 rounded-xl p-3"><div id="resultWrong" class="text-2xl font-black text-red-700">0</div><div class="text-xs">خطأ</div></div>
+    <div class="bg-slate-100 rounded-xl p-3"><div id="resultTotal" class="text-2xl font-black">0</div><div class="text-xs">الإجمالي</div></div>
+   </div>
+   <div id="resultReview" class="text-right space-y-2"></div>
+   <div class="flex flex-wrap gap-3"><button onclick="showView('dashboard')" class="btn flex-1 bg-teal-primary text-white font-bold p-3 rounded-xl">العودة للرئيسية</button><button onclick="startQuiz({mode:'mistakes'})" class="btn flex-1 border border-teal-300 text-teal-dark font-bold p-3 rounded-xl">تدرب على أخطاء هذا الاختبار</button></div>
+  </div>
+ </section>
+<section id="exam" class="hide max-w-3xl mx-auto space-y-4">
+ <div class="glass rounded-2xl p-4 sticky top-24 z-30">
+  <div class="flex flex-wrap justify-between gap-3 items-center">
+   <div class="flex items-center gap-2">
+    <span class="text-2xl">⏱</span>
+    <div><div id="examClock" class="font-outfit font-black text-xl text-teal-dark ltr">02:00:00</div><div class="text-xs muted">الوقت المتبقي من ساعتين</div></div>
+   </div>
+   <div class="text-sm font-bold text-teal-dark"><span id="examAnswered">0</span> / <span id="examCount">0</span> تمت الإجابة</div>
+   <button onclick="submitExam(false)" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-4 py-2.5 rounded-xl">تسليم الورقة</button>
+  </div>
+  <div class="progress mt-3"><span id="examClockBar" style="width:100%"></span></div>
+ </div>
+ <div class="glass rounded-2xl p-4">
+  <div class="flex justify-between items-center gap-2 mb-2"><span id="examSection" class="tag"></span><button onclick="leaveExam()" class="text-red-600 text-xs font-bold">إنهاء والخروج</button></div>
+  <div id="examNav" class="space-y-2"></div>
+ </div>
+ <div class="glass rounded-3xl p-5 sm:p-8 space-y-5">
+  <div class="flex flex-wrap gap-2 items-center"><span id="examItemNo" class="tag"></span><span id="examItemMarks" class="tag" style="background:#FEF3C7;color:#92400E"></span></div>
+  <h2 id="examText" dir="auto" class="text-xl sm:text-2xl font-extrabold leading-10"></h2>
+  <div id="examArea" class="space-y-3"></div>
+  <div class="flex flex-wrap gap-3 pt-2"><button id="examPrev" class="btn border border-slate-300 px-5 py-3 rounded-xl">→ السابق</button><button id="examNext" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">السؤال التالي ←</button></div>
+ </div>
+</section>
+
+<section id="examResult" class="hide max-w-3xl mx-auto">
+ <div class="glass rounded-3xl p-6 sm:p-8 space-y-5">
+  <div class="text-center space-y-2">
+   <div class="text-4xl">📄</div>
+   <h2 class="text-2xl font-black text-teal-dark">نتيجة اختبار الترم</h2>
+   <div class="text-5xl font-black text-teal-primary"><span id="termScore">0</span><span class="text-2xl">/30</span></div>
+   <div id="termPercent" class="text-lg font-bold text-teal-primary"></div>
+   <p id="termResultSummary" class="muted text-sm leading-7"></p>
+  </div>
+  <div id="termSections" class="grid sm:grid-cols-2 gap-3"></div>
+  <div><h3 class="font-black text-lg text-teal-dark mb-2">توزيع الدرجات على الوحدات</h3><div id="termUnits"></div></div>
+  <div id="termReview" class="space-y-2"></div>
+  <div class="flex flex-wrap gap-3"><button onclick="openTermExam()" class="btn flex-1 bg-teal-primary text-white font-bold p-3 rounded-xl">اختبار ترم جديد</button><button onclick="showView('dashboard')" class="btn flex-1 border border-teal-300 text-teal-dark font-bold p-3 rounded-xl">العودة للرئيسية</button></div>
+ </div>
+</section>
+
+<section id="people" class="hide space-y-5">
+ <div class="glass rounded-2xl p-5"><h2 id="pTitle" class="font-black text-xl text-teal-dark mb-2">الطلاب</h2>
+  <p class="text-sm muted mb-3">أضف حسابات الطلاب، كل سطر: <b>الاسم , اسم المستخدم , كلمة السر</b> (اسم المستخدم حروف إنجليزية وأرقام من 3 إلى 20، وكلمة السر 6 أحرف أو أكثر). الحسابات محفوظة في هذا المتصفح، وتقدم كل طالب محفوظ على حدة.</p>
+  <textarea id="pBulk" rows="4" dir="auto" class="w-full border rounded-xl p-3" placeholder="أحمد علي, ahmed01, 123456"></textarea>
+  <button onclick="addPeople()" class="btn bg-teal-primary hover:bg-teal-light text-white font-bold px-4 py-2.5 rounded-xl mt-2">➕ إنشاء الحسابات</button><div id="pMsg" class="text-sm mt-2 leading-7"></div></div>
+ <div class="glass rounded-2xl p-5 overflow-x-auto"><table id="pTbl" class="w-full text-sm text-right"></table></div>
+</section>
+<section id="release" class="hide"><div class="glass rounded-2xl p-5"><h2 class="font-black text-xl text-teal-dark mb-1">🔓 إتاحة الأسئلة للطلاب</h2>
+ <p class="text-sm muted mb-4">الوحدات المحدّدة فقط هي التي يراها طلابك. الوحدات الجديدة تكون مغلقة افتراضيًا.</p><div id="relList" class="space-y-2"></div></div></section>
+</main>
+<footer class="text-center text-xs muted py-5">السلطان للرياضيات • الرياضيات – الصف الثاني الإعدادي – الترم الأول — تُحفظ البيانات محليًا في هذا المتصفح</footer>
+<div id="toast" class="toast hide bg-teal-dark text-white px-5 py-3 rounded-xl text-sm"></div>
+
+<!-- Excel preview modal -->
+<div id="previewModal" class="hide fixed inset-0 z-50 bg-slate-950/60 p-3 sm:p-8 overflow-y-auto">
+ <div class="max-w-5xl mx-auto bg-white rounded-2xl p-5 sm:p-7 space-y-4">
+  <div class="flex justify-between items-center gap-3"><h2 class="text-xl font-black text-teal-dark">معاينة بنك الأسئلة قبل التحديث</h2><button onclick="closePreview()" class="text-2xl">×</button></div>
+  <p id="previewSummary" class="text-sm leading-7"></p>
+  <div id="previewErrors" class="text-sm"></div>
+  <div class="overflow-x-auto"><table class="w-full text-sm text-right border-collapse"><thead class="bg-teal-bg"><tr><th class="p-2">#</th><th class="p-2">الوحدة</th><th class="p-2">النوع</th><th class="p-2">السؤال</th><th class="p-2">الإجابة</th></tr></thead><tbody id="previewRows"></tbody></table></div>
+  <div class="flex flex-wrap gap-3"><button id="confirmImport" onclick="confirmImport()" class="btn bg-teal-primary text-white font-bold px-5 py-3 rounded-xl">تأكيد واستبدال البنك الحالي</button><button onclick="closePreview()" class="btn border px-5 py-3 rounded-xl">إلغاء</button></div>
+  <p class="text-xs text-red-600">تنبيه: عند التأكيد سيتم استبدال بنك الأسئلة الحالي بالكامل بالأسئلة الصالحة في الملف الجديد. سجل المحاولات لا يُحذف.</p>
+ </div>
+</div>
+
+<script>
+'use strict';
+/* ===== مفاتيح التخزين: كلها sultan-math:* ومستقلة تمامًا عن تطبيقي الدراسات والإنجليزي ===== */
+const APP_KEY='sultan-math';
+const K=n=>APP_KEY+':'+n;
+const KEYS={bank:K('bank'),import:K('import'),release:K('release'),users:K('users'),session:K('session'),history:K('history'),stats:K('stats'),statsArch:K('stats_arch'),exam:K('exam')};
+const BRAND='السلطان للرياضيات';
+const SUBTITLE='الرياضيات – الصف الثاني الإعدادي – الترم الأول';
+let UID='';
+function userKeys(uid){return {history:APP_KEY+':u:'+uid+':history',stats:APP_KEY+':u:'+uid+':stats',statsArch:APP_KEY+':u:'+uid+':stats_arch',exam:APP_KEY+':u:'+uid+':exam'}}
+function bindUser(uid){UID=uid;Object.assign(KEYS,userKeys(uid));TERM.key=KEYS.exam}
+function noBankMsg(){if(window.ROLE==='student'){notify('لا توجد أسئلة متاحة الآن. سيتيحها لك معلمك قريبًا.')}else{notify('ارفع ملف Excel أولًا لتحميل بنك الأسئلة.');document.getElementById('excelFile').click()}}
+let bank=[],history=[],qStats={},statsArchive={},pendingImport=null,quiz=null,toastTimer=null;
+const $=id=>document.getElementById(id);
+function safeParse(s,fallback){try{return s?JSON.parse(s):fallback}catch{return fallback}}
+function save(key,value){if(window.cloudSave&&window.cloudSave(key,value))return true;try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){notify('تعذر الحفظ. قد تكون مساحة التخزين ممتلئة.');return false}}
+/* ================= آخر نسخة من بنك الأسئلة ================= */
+const BANK_SRC={manifest:'bank-version.json',file:'math-question-bank-prep2-term1.xlsx'};
+const SRC_KEY=K('bank_src');
+let applyAuto=false,lastAutoCount=0;
+async function sha256Hex(buf){const d=await crypto.subtle.digest('SHA-256',buf);return Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+function srcState(){return safeParse(localStorage.getItem(SRC_KEY),null)}
+function showBankSrc(txt,btn){const el=$('bankSrc');if(!el)return;el.innerHTML=escapeHTML(txt)+(btn?' · <button onclick="pullLatestBank(true)" class="text-teal-primary underline font-bold">تحقق من التحديث</button>':'')}
+function applyPending(autoLabel){
+ if(!pendingImport||!pendingImport.valid.length)return false;
+ bank=pendingImport.valid;
+ save(KEYS.bank,bank);
+ save(KEYS.import,{date:new Date().toLocaleString('ar-EG-u-nu-latn'),count:bank.length,sheet:autoLabel||pendingImport.sheet});
+ closePreview();
+ if(autoLabel){lastAutoCount=bank.length;renderDashboard()}
+ return true;
+}
+async function pullLatestBank(manual){
+ lastAutoCount=0;
+ if(!window.XLSX){if(manual)notify('مكتبة Excel لم تُحمَّل. تحقق من الاتصال وأعد فتح الصفحة.');return}
+ try{
+  if(manual)showBankSrc('جارٍ التحقق من آخر نسخة منشورة…',false);
+  const mr=await fetch(BANK_SRC.manifest+'?t='+Date.now(),{cache:'no-store'});
+  if(!mr.ok)throw new Error('manifest '+mr.status);
+  const man=await mr.json();
+  if(!man||!man.sha256||!man.file){showBankSrc('لا يوجد بنك منشور على الموقع بعد — المرحلة ٠ بلا محتوى. ارفع ملف Excel للبدء.',false);return}
+  const cur=srcState();
+  if(cur&&cur.sha256===man.sha256&&bank.length){showBankSrc('البنك محدَّث على آخر نسخة منشورة'+(man.updated?' ('+man.updated+')':''),true);if(manual)notify('البنك محدَّث بالفعل على آخر نسخة منشورة.');return}
+  const fr=await fetch(man.file+'?v='+man.sha256,{cache:'no-store'});
+  if(!fr.ok)throw new Error('file '+fr.status);
+  const buf=await fr.arrayBuffer();
+  const sha=await sha256Hex(buf);
+  if(sha!==man.sha256){showBankSrc('النسخة الجديدة على الموقع لم تكتمل بعد، أعد المحاولة بعد قليل',true);return}
+  const own=bank.filter(q=>q.type!=='listening').length;
+  if(own&&!cur&&!manual){showBankSrc('توجد نسخة أحدث من البنك على الموقع، اضغط للتحديث',true);return}
+  applyAuto=true;
+  processWorkbook(XLSX.read(buf,{type:'array'}));
+  applyAuto=false;
+  if(lastAutoCount){
+   save(SRC_KEY,{sha256:sha,file:man.file,count:lastAutoCount,updated:man.updated||'',at:new Date().toISOString()});
+   showBankSrc('البنك مقروء من آخر نسخة منشورة على الموقع'+(man.updated?' ('+man.updated+')':''),true);
+   notify('تم تحميل آخر نسخة من بنك الأسئلة: '+lastAutoCount+' سؤالًا');
+  }
+ }catch(e){showBankSrc('تعذر التحقق من نسخة البنك المنشورة',true);if(manual)notify('تعذر التحديث: '+e.message)}
+}
+function notify(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hide');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hide'),3800)}
+function cellLike(row,prefix){for(const k of Object.keys(row)){if(String(k).trim().startsWith(prefix)&&String(row[k]??'').trim()!=='')return row[k]}return ''}
+function isImageRef(v){const s=String(v||'').trim();if(!s)return false;
+ if(/^https?:\/\//i.test(s))return true;
+ if(/^[a-z][a-z0-9+.-]*:/i.test(s))return false;
+ if(s.startsWith('//')||s.includes('\\'))return false;
+ if(s.split('/').includes('..'))return false;
+ return /\.(png|jpe?g|webp|gif|svg)(\?|#|$)/i.test(s)}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function norm(v){return String(v??'').replace(/\u0640/g,'').replace(/[أإآ]/g,'ا').replace(/\s+/g,' ').trim().toLowerCase()}
+/* ==================== عرض الرياضيات ====================
+   كل تعبير رياضي يُكتب في البنك كنص يونيكود بسيط بين علامتي $...$
+   ويُخرَج داخل <span class="m" dir="ltr"> فيعزل اتجاهه ولا ينقلب داخل الجملة العربية.
+   لا مكتبات ولا KaTeX. الدالة الواحدة هذه هي المرجع لكل شاشة. */
+const SUP_MAP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','n':'ⁿ','x':'ˣ'};
+function supify(s){return String(s).replace(/\^\{?([0-9+\-nx]+)\}?/g,(m,g)=>[...g].map(c=>SUP_MAP[c]||c).join(''))}
+function mathSpan(s){return '<span class="m" dir="ltr">'+escapeHTML(supify(s))+'</span>'}
+function hasArabic(s){return /[\u0600-\u06FF]/.test(String(s||''))}
+function mathHTML(v){
+ const raw=String(v??'');let out='',i=0;const re=/\$([^$]+)\$/g;let m;
+ while((m=re.exec(raw))){out+=escapeHTML(supify(raw.slice(i,m.index)));out+=mathSpan(m[1]);i=re.lastIndex}
+ out+=escapeHTML(supify(raw.slice(i)));
+ return out;
+}
+/* للخيارات والإجابات: النص الخالي من العربية تعبير رياضي كامل، فيُعزل كله */
+function autoMath(v){const s=String(v??'');if(s.includes('$'))return mathHTML(s);return hasArabic(s)?escapeHTML(supify(s)):mathSpan(s)}
+/* تطبيع إجابة رياضية: مسافات وعلامات متكافئة */
+function normMath(v){return String(v??'').replace(/[\u0660-\u0669]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+ .replace(/[−–—]/g,'-').replace(/[×∗]/g,'*').replace(/÷/g,'/').replace(/[\u064B-\u0652\u0640]/g,'')
+ .replace(/\s+/g,'').replace(/,/g,'').toLowerCase()}
+function showView(name){if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','exam','examResult','people','release','summaries'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();if(name==='summaries'&&window.renderSummaries)renderSummaries();window.scrollTo({top:0,behavior:'smooth'})}
+/* ===== وحدات منهج الرياضيات — الصف الثاني الإعدادي — الترم الأول ===== */
+const UNITS=[
+ {key:'الوحدة الأولى',title:'الأعداد والعمليات عليها',lessons:5},
+ {key:'الوحدة الثانية',title:'الجبر والتحليل',lessons:4},
+ {key:'الوحدة الثالثة',title:'الهندسة',lessons:6},
+ {key:'الوحدة الرابعة',title:'الإحصاء',lessons:2}];
+const UNIT_KEYS=UNITS.map(x=>x.key);
+const SKILLS=['حساب','جبر','هندسة','إحصاء'];
+const SKILL_WEIGHTS={'حساب':27,'جبر':24,'هندسة':36,'إحصاء':12};
+const LESSON_COUNT=UNITS.reduce((a,u)=>a+(u.lessons||0),0);
+function unitKey(u){let s=String(u??'').trim();if(!s)return UNIT_KEYS[0];
+ const n=s.replace(/[\u0660-\u0669]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).toLowerCase();
+ const m=n.match(/^(?:ال)?وحدة\s*(?:ال)?(\d+)$/)||n.match(/^u\s*(\d+)$/)||n.match(/^unit\s*(\d+)$/)||n.match(/^(\d+)$/);
+ if(m){const i=Number(m[1])-1;if(UNIT_KEYS[i])return UNIT_KEYS[i]}
+ if(/اضافي|إضافي|extra/.test(s))return 'أسئلة إضافية';return s.replace(/ Question Bank/,'')}
+function unitName(u){return unitKey(u)}
+function unitLong(u){const k=unitKey(u),x=UNITS.find(y=>y.key===k);return x?x.key+' — '+x.title:k}
+const withText=()=>true;
+function setWT(v){}
+let lastMistakes=[];
+function unitList(){return [...new Set(bank.map(q=>q.unit))]}
+function skillStats(){const o={};bank.forEach(q=>{const k=q.skill||'عام',s=qStats[q.id],x=o[k]||(o[k]={seen:0,correct:0,total:0});x.total++;if(s){x.seen+=s.seen||0;x.correct+=s.correct||0}});return o}
+function normEn(v){let s=String(v??'').toLowerCase().replace(/[’‘`]/g,"'");[["can't","cannot"],["won't","will not"],["shan't","shall not"],["n't"," not"],["'m"," am"],["'re"," are"],["'ve"," have"],["'ll"," will"],["'d"," would"],["'s"," is"]].forEach(([a,b])=>{s=s.split(a).join(b)});return s.replace(/[.,!?;:"“”()\-]/g,' ').replace(/\bcan not\b/g,'cannot').replace(/\s+/g,' ').trim()}
+function typeName(t){return ({mcq:'اختيار من متعدد',tf:'صح أو خطأ',short:'إجابة قصيرة',steps:'سؤال بخطوات',proof:'برهان',image:'شكل هندسي'})[t]||t}
+function diffName(d){return ({easy:'سهل',medium:'متوسط',hard:'صعب'})[d]||'متوسط'}
+function loadData(){const c=window.CS;if(c){bank=c.bank||[];history=c.history||[];qStats=c.stats||{};statsArchive=c.statsArchive||{};return}
+ const b=safeParse(localStorage.getItem(KEYS.bank),[]),h=safeParse(localStorage.getItem(KEYS.history),[]),st=safeParse(localStorage.getItem(KEYS.stats),{}),ar=safeParse(localStorage.getItem(KEYS.statsArch),{});
+ bank=Array.isArray(b)?b:[];history=Array.isArray(h)?h:[];qStats=st&&typeof st==='object'?st:{};statsArchive=ar&&typeof ar==='object'?ar:{};
+ if(window.ROLE==='student'){const rel=relState();bank=bank.filter(q=>rel[unitKey(q.unit)])}}
+
+/* ============ مؤشرات التقدم: تغطية، إتقان، حالة كل سؤال ============ */
+const PROG={MIN_Q:3,MASTERED_MIN:3,STRONG:0.8,KEEP:6,MIN_TOTAL:12};
+const STATE_LABEL={solid:'راسخ',shaky:'متذبذب',weak:'ضعيف',new:'لم يُجرَّب'};
+function recordAttempt(qid,score){
+ const s=Math.max(0,Math.min(1,Number(score)||0));
+ const st=qStats[qid]||(qStats[qid]={seen:0,correct:0});
+ st.seen=(Number(st.seen)||0)+1;
+ st.correct=Math.round(((Number(st.correct)||0)+s)*100)/100;
+ st.last=s>=PROG.STRONG?1:0;
+ st.res=((Array.isArray(st.res)?st.res:[]).concat([Math.round(s*100)/100])).slice(-PROG.KEEP);
+ st.at=Date.now();
+ return st;
+}
+function unrecordAttempt(qid,score){
+ const st=qStats[qid];if(!st||!st.seen)return;
+ const s=Math.max(0,Math.min(1,Number(score)||0));
+ st.seen=Math.max(0,(Number(st.seen)||0)-1);
+ st.correct=Math.max(0,Math.round(((Number(st.correct)||0)-s)*100)/100);
+ if(Array.isArray(st.res)&&st.res.length){const r=[...st.res];const i=r.lastIndexOf(Math.round(s*100)/100);if(i>=0)r.splice(i,1);st.res=r}
+ const last=Array.isArray(st.res)&&st.res.length?st.res[st.res.length-1]:null;
+ st.last=last!==null&&last>=PROG.STRONG?1:0;
+ if(!st.seen)delete qStats[qid];
+}
+function qAcc(st){return st&&st.seen?(Number(st.correct)||0)/st.seen:null}
+function qState(qid){
+ const st=qStats[qid];if(!st||!st.seen)return 'new';
+ const n=Number(st.seen)||0,acc=qAcc(st),res=Array.isArray(st.res)?st.res:[];
+ let streak=0;for(let i=res.length-1;i>=0;i--){if(res[i]>=PROG.STRONG)streak++;else break}
+ if(n>=2&&acc<0.5)return 'weak';
+ if(n>=3&&streak>=2&&acc>=0.75)return 'solid';
+ return 'shaky';
+}
+function reconcileStats(){
+ const ids=new Set(bank.map(q=>String(q.id)));let moved=0;
+ Object.keys(qStats).forEach(k=>{if(!ids.has(String(k))){statsArchive[k]=qStats[k];delete qStats[k];moved++}});
+ Object.keys(statsArchive).forEach(k=>{if(ids.has(String(k))){qStats[k]=statsArchive[k];delete statsArchive[k]}});
+ const keys=Object.keys(statsArchive);
+ if(keys.length>400){keys.sort((a,b)=>((statsArchive[a].at||0)-(statsArchive[b].at||0)));keys.slice(0,keys.length-400).forEach(k=>delete statsArchive[k])}
+ return moved;
+}
+function progStats(list){
+ const out={total:0,attempted:0,seen:0,correct:0,solved:0,solid:0,shaky:0,weak:0};
+ (list||bank).forEach(q=>{
+  out.total++;
+  const st=qStats[q.id];if(!st||!st.seen)return;
+  out.attempted++;out.seen+=Number(st.seen)||0;out.correct+=Number(st.correct)||0;if(st.last===1)out.solved++;
+  const s=qState(q.id);if(s==='solid')out.solid++;else if(s==='weak')out.weak++;else out.shaky++;
+ });
+ out.coverage=out.total?out.attempted/out.total:0;
+ out.mastery=out.attempted?out.solved/out.attempted:0;
+ out.mastered=out.solved>=PROG.MASTERED_MIN;
+ out.accuracy=out.seen?out.correct/out.seen:null;
+ return out;
+}
+function groupBy(list,keyFn,labelFn){
+ const m=new Map();
+ (list||bank).forEach(q=>{const k=keyFn(q);if(k==null||k==='')return;let g=m.get(k);if(!g){g={key:k,label:labelFn?labelFn(q):String(k),list:[]};m.set(k,g)}g.list.push(q)});
+ return [...m.values()].map(g=>({key:g.key,label:g.label,...progStats(g.list)}));
+}
+function rankWeak(groups,limit){
+ const ok=groups.filter(g=>g.attempted>=PROG.MIN_Q&&!g.mastered);
+ ok.sort((a,b)=>(a.mastery-b.mastery)||(b.attempted-a.attempted));
+ return ok.slice(0,limit||3);
+}
+function masteredGroups(groups,limit){
+ const ok=groups.filter(g=>g.mastered);
+ ok.sort((a,b)=>b.solved-a.solved||b.attempted-a.attempted);
+ return ok.slice(0,limit||3);
+}
+function pctv(x){return Math.round((Number(x)||0)*100)}
+function weightedAverage(h){
+ const rows=(h||[]).filter(x=>x&&isFinite(x.percent));
+ if(!rows.length)return null;
+ let num=0,den=0;
+ rows.forEach(x=>{const m=Number(x.marks)||Number(x.outOf)||Number(x.total)||1;const e=(x.earned!=null?Number(x.earned):(Number(x.percent)/100*m));num+=e;den+=m});
+ return den?Math.round(num/den*100):null;
+}
+
+function renderDashboard(){
+ $('statQuestions').textContent=bank.length;$('statAttempts').textContent=history.length;
+ const avg=weightedAverage(history);
+ $('statAverage').textContent=avg===null?'—':avg+'%';
+ if($('statAvgNote'))$('statAvgNote').textContent=history.length?'موزون بعدد درجات كل اختبار':'';
+ const all=progStats(bank);
+ $('statCoverage').textContent=all.total?(all.attempted+' من '+all.total+' ('+pctv(all.coverage)+'%)'):'—';
+ $('statCoverageBar').style.width=pctv(all.coverage)+'%';
+ $('statMastery').textContent=all.attempted?(all.solved+' من '+all.attempted+' جرّبتها ('+pctv(all.solved/all.attempted)+'%)'):'—';
+ $('statMasteryBar').style.width=pctv(all.mastery)+'%';
+ $('statStates').textContent=all.attempted?('حالة كل سؤال على حدة: راسخ '+all.solid+' • متذبذب '+all.shaky+' • ضعيف '+all.weak):'لم تُجب عن أي سؤال بعد.';
+ const nt=bank.filter(q=>q.needsText).length;
+ $('bankStatus').textContent=bank.length?`${bank.length} سؤال محفوظ${nt?' • '+nt+' مبنية على نص':''}`:'لم يتم تحميل بنك بعد';
+ const imp=safeParse(localStorage.getItem(KEYS.import),null);$('lastImport').textContent=imp?`آخر تحديث: ${imp.date} • ${imp.count} سؤال • الورقة: ${imp.sheet}`:'لا توجد عملية استيراد مسجلة في هذا المتصفح.';
+ setWT(withText());
+ const units=unitList();
+ $('unitProgress').innerHTML=units.length?units.map(u=>{const qs=bank.filter(q=>q.unit===u),g=progStats(qs);return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(unitLong(u))}</span><span>${g.attempted?pctv(g.mastery)+'% إتقان':'لم يُختبر بعد'}</span></div><div class="text-xs muted mt-2">التغطية: ${g.attempted} من ${g.total} سؤالًا (${pctv(g.coverage)}%)</div><div class="progress mt-1"><span style="width:${pctv(g.coverage)}%;background:#94a3b8"></span></div><div class="text-xs muted mt-2">الإتقان: ${g.solved} من ${g.attempted} سؤالًا جرّبته (${pctv(g.mastery)}%)</div><div class="progress mt-1"><span style="width:${pctv(g.mastery)}%"></span></div><div class="text-xs muted mt-2">دقة الإجابات ${g.accuracy==null?'—':pctv(g.accuracy)+'%'} • ${g.seen} محاولة</div></div>`}).join(''):'<p class="muted text-sm">ستظهر إحصاءات الوحدات بعد تحميل البنك وحل بعض الاختبارات.</p>';
+ $('history').innerHTML=history.length?`<div class="space-y-2">${history.slice(0,8).map(h=>`<div class="flex justify-between gap-3 border-b border-slate-100 py-2"><span>${escapeHTML(h.date)} • ${h.mode==='term'?('اختبار الترم • '+h.score+'/'+h.outOf):h.total+' سؤال'}</span><b class="${h.percent>=50?'text-teal-primary':'text-red-600'}">${h.percent}%</b></div>`).join('')}</div>`:'لا توجد محاولات حتى الآن.';
+ renderProgress();
+}
+function renderProgress(){
+ const rows=groupBy(bank,q=>q.skill||'عام').sort((a,b)=>(a.mastery-b.mastery)||(b.seen-a.seen));
+ $('skillProgress').innerHTML=rows.length?rows.map(r=>{const col=r.attempted?(r.mastery>=0.6?'#0E7070':r.mastery>=0.3?'#D97706':'#dc2626'):'#cbd5e1';return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span>${escapeHTML(r.label)}</span><span>${r.attempted?pctv(r.mastery)+'% إتقان':'لم تُختبر'}</span></div><div class="text-xs muted mt-2">التغطية: ${r.attempted} من ${r.total} سؤالًا (${pctv(r.coverage)}%)</div><div class="progress mt-1"><span style="width:${pctv(r.coverage)}%;background:#94a3b8"></span></div><div class="text-xs muted mt-2">الإتقان: ${r.solved} من ${r.attempted} سؤالًا • دقة الإجابات ${r.accuracy==null?'—':pctv(r.accuracy)+'%'}</div><div class="progress mt-1"><span style="width:${pctv(r.mastery)}%;background:${col}"></span></div>${SKILL_WEIGHTS[r.key]?`<div class="text-xs muted mt-1">الوزن المستهدف ${SKILL_WEIGHTS[r.key]}%</div>`:''}<div class="flex justify-between text-xs muted mt-2"><span>${r.total} سؤال • ${r.seen} محاولة</span><button data-skill="${escapeHTML(r.key)}" class="text-teal-primary font-bold underline">تدرّب</button></div></div>`}).join(''):'<p class="muted text-sm">حمّل بنك الأسئلة لتظهر المهارات.</p>';
+ const h=history.slice(0,20).reverse();
+ if(h.length<2)$('progressChart').innerHTML='<p class="muted text-sm">يلزم اختباران على الأقل لرسم منحنى التقدم.</p>';
+ else{const W=600,H=170,P=30,xs=i=>P+i*(W-2*P)/(h.length-1),ys=p=>H-P-(p/100)*(H-2*P);
+  $('progressChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="w-full ltr" role="img" aria-label="تقدم الدرجات عبر الاختبارات">${[0,50,100].map(v=>`<line x1="${P}" x2="${W-P}" y1="${ys(v)}" y2="${ys(v)}" stroke="#e5e7eb"/><text x="2" y="${ys(v)+4}" font-size="11" fill="#64748b">${v}%</text>`).join('')}<polyline points="${h.map((x,i)=>xs(i).toFixed(1)+','+ys(x.percent).toFixed(1)).join(' ')}" fill="none" stroke="#0E7070" stroke-width="3"/>${h.map((x,i)=>`<circle cx="${xs(i).toFixed(1)}" cy="${ys(x.percent).toFixed(1)}" r="4.5" fill="#F59E0B"><title>${escapeHTML(x.date)}: ${x.percent}%</title></circle>`).join('')}</svg><div class="text-xs muted">من الأقدم (يسار) إلى الأحدث (يمين)</div>`}
+ const all=progStats(bank);
+ const dims=[['الوحدات',groupBy(bank,q=>q.unit,q=>unitLong(q.unit)),'unit'],['المهارات',groupBy(bank,q=>q.skill||'عام',q=>q.skill||'عام'),'skill'],['أنواع الأسئلة',groupBy(bank,q=>q.type,q=>typeName(q.type)),'type']];
+ const rankable=dims.some(([t,g])=>g.some(x=>x.attempted>=PROG.MIN_Q));
+ let f='';
+ if(!rankable){
+  f='<p class="muted">لا توجد بيانات كافية بعد. تحتاج '+PROG.MIN_Q+' أسئلة مختلفة على الأقل في وحدة أو مهارة واحدة لتحليل نقاط الضعف — جرّبت حتى الآن '+all.attempted+' سؤالًا مختلفًا.</p>';
+ }else{
+  f=dims.map(([t,g,k])=>{
+   const r=rankWeak(g,3),m=masteredGroups(g,3);
+   const rows=r.map(x=>`<div class="flex items-start justify-between gap-2 border-b border-slate-100 py-2"><span class="min-w-0"><b class="block leading-6">${escapeHTML(x.label)}</b><span class="text-xs muted">متقن ${x.solved} من ${x.attempted} سؤالًا • دقة الإجابات ${x.accuracy==null?'—':pctv(x.accuracy)+'%'}</span></span><button data-practice="${k}|${encodeURIComponent(String(x.key))}" class="btn bg-teal-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">تدرّب</button></div>`).join('')
+    +m.map(x=>`<div class="flex items-start justify-between gap-2 border-b border-slate-100 py-2"><span class="min-w-0"><b class="block leading-6 text-green-800">${escapeHTML(x.label)} ✓</b><span class="text-xs muted">متقن — ${x.solved} من ${x.attempted} سؤالًا</span></span></div>`).join('');
+   const empty=rows?'':'<div class="text-xs muted mt-1">لا توجد بيانات كافية بعد في هذه المجموعة — تحتاج '+PROG.MIN_Q+' أسئلة مختلفة.</div>';
+   return '<div class="mt-3"><div class="font-black text-teal-dark text-sm">'+t+'</div>'+rows+empty+'</div>';
+  }).join('');
+  f+='<div class="text-xs muted mt-3">الترتيب من الأقل إتقانًا، والإتقان هنا عدد الأسئلة المختلفة التي أجبتها صحيحة في آخر محاولة — التكرار لا يُحتسب. تحتاج المجموعة إلى '+PROG.MIN_Q+' أسئلة مختلفة لتظهر، و'+PROG.MASTERED_MIN+' أسئلة صحيحة لتُعدّ متقنة.</div>';
+ }
+ $('focusBox').innerHTML=f;
+ renderExamResume();
+}
+function prepareSetup(){
+ const ul=unitList(),opt=ul.map(u=>`<option>${escapeHTML(unitName(u))}</option>`).join('');$('unitFrom').innerHTML=opt;$('unitTo').innerHTML=opt;if(ul.length)$('unitTo').selectedIndex=Math.min(2,ul.length-1);
+ $('unitChecks').innerHTML=ul.map(u=>`<label class="flex items-center gap-1 border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-sm"><input type="checkbox" value="${escapeHTML(u)}" checked> <span dir="auto">${escapeHTML(unitLong(u))}</span></label>`).join('');
+ $('skillFilter').innerHTML='<option value="all">كل المهارات</option>'+Object.keys(skillStats()).map(k=>`<option value="${escapeHTML(k)}">${escapeHTML(k)}</option>`).join('');
+ $('setupHint').textContent=`المتاح حاليًا: ${bank.length} سؤالًا. الجلسة الافتراضية 10 درجات، نصفها موضوعي ونصفها كتابي.`;setWT(withText());prepareTermCard();
+}
+function cell(row,...names){for(const n of names){if(Object.prototype.hasOwnProperty.call(row,n)&&row[n]!==undefined&&row[n]!==null&&String(row[n]).trim()!=='')return row[n]}return ''}
+function parseUnit(v){return unitKey(v)}
+function parseDiff(v){let s=norm(v);if(/سهل|easy|beginner/.test(s))return'easy';if(/صعب|متقدم|hard|advanced/.test(s))return'hard';return'medium'}
+function parseType(v,row){
+ const s=norm(v);
+ if(/برهان|اثبات|إثبات|proof/.test(s))return'proof';
+ if(/خطوات|خطوه|خطوة|steps/.test(s))return'steps';
+ if(/شكل|اشكال|أشكال|هندسي|رسم|figure|image|svg/.test(s))return'image';
+ if(/صح|خطا|true.false|true false/.test(s))return'tf';
+ if(/اجابة قصيرة|اجابه قصيره|قصيرة|قصيره|short|fill/.test(s))return'short';
+ if(/اختيار|mcq|multiple/.test(s))return'mcq';
+ if(cell(row,'(A)','A')!==''||cell(row,'(B)','B')!=='')return'mcq';
+ return'UNKNOWN';
+}
+function parsePairs(v){if(Array.isArray(v))return v;return String(v||'').split(/\r?\n|;|؛/).map(x=>x.trim()).filter(Boolean).map(x=>{let p=x.split(/\s*(?:=|->|→|:)\s*/);return p.length>=2?{left:p[0],right:p.slice(1).join(':')}:{left:x,right:''}})}
+function parseTF(raw,txt){const t=norm(txt),r=norm(raw);
+ if(/^(true|صح)/.test(t)||/^(true|صح|صحيح|1)$/.test(r))return true;
+ if(/^(false|خطا|غلط)/.test(t)||/^(false|خطا|غلط|0)$/.test(r))return false;
+ if(r==='a')return true;if(r==='b')return false;return null}
+function splitAlternatives(v){const raw=String(v||'').trim();if(!raw)return [];let parts=raw.split(/\s*(?:\||\n|\s+or\s+)\s*/i).filter(Boolean);return parts.flatMap(p=>{const slash=p.split(/\s+\/\s+/);if(slash.length===2){const l=slash[0].trim(),r=slash[1].trim(),lw=l.split(/\s+/),rw=r.split(/\s+/);if(lw.length<=2&&rw.length>=3){const prefix=lw.slice(0,-1).join(' '),suffix=rw.slice(1).join(' ');return [p.replace(/\s*\/\s*/,' ').trim(),[prefix,lw.at(-1),suffix].filter(Boolean).join(' '),[prefix,rw[0],suffix].filter(Boolean).join(' ')]}return [l,r]}if(slash.length>1)return [slash.join(' ').trim()];return [p.trim()]})}
+function parseMarked(v){const raw=String(v||'').replace(/\r/g,'').trim(),out={};if(!raw)return out;
+ const flat=raw.replace(/\n+/g,' ');
+ const re=/\(?\s*(\d{1,2})\s*\)\s*[:.)\-\u2013]?\s*([\s\S]*?)(?=\(?\s*\d{1,2}\s*\)\s*[:.)\-\u2013]?|$)/g;
+ let m;while((m=re.exec(flat))){const n=Number(m[1]),val=m[2].replace(/\s+/g,' ').replace(/[؛;,]\s*$/,'').trim();if(!val)continue;out[n]=(out[n]||[]).concat(splitAlternatives(val))}
+ return out}
+function parseNumberedAnswers(v){const lines=String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),out={};lines.forEach(line=>{const m=line.match(/^\(?\s*(\d+)\s*\)?\s*[:.)-]?\s*(.+)$/);if(m)out[Number(m[1])]=splitAlternatives(m[2])});return out}
+function parseQuestion(row,idx){
+ const rawQuestion=String(cell(row,'نص السؤال','السؤال','Question','question')).trim();
+ const type=parseType(cell(row,'نوع السؤال','Type','type'),row);
+ if(type==='UNKNOWN')return {error:'نوع السؤال غير معروف. الأنواع المدعومة: اختيار من متعدد، صح أو خطأ، إجابة قصيرة، سؤال بخطوات، برهان، شكل هندسي'};
+ if(!rawQuestion&&type!=='image')return {error:'نص السؤال فارغ'};
+ const id=String(cell(row,'الرمز','معرف السؤال','ID','Id','Code','م')||`q_${idx}`).trim();
+ const rawAns=String(cell(row,'الإجابة (حرف)','الإجابة','الإجابة الصحيحة','Answer','answer')).trim();
+ const ansText=String(cell(row,'الإجابة النموذجية','نص الإجابة')).trim();
+ const status=String(cell(row,'حالة الإجابة'));
+ const q={id,source:String(cell(row,'المصدر','Source')).trim(),unit:parseUnit(cell(row,'الوحدة','Unit','unit')),
+  lesson:String(cell(row,'الدرس','Lesson')).trim(),skill:String(cell(row,'المهارة','Skill','skill')||'عام').trim(),
+  rule:String(cell(row,'القاعدة','المهارة الفرعية','Rule')||'').trim(),
+  page:String(cell(row,'صفحة الكتاب','Page')).trim(),diff:parseDiff(cell(row,'مستوى الصعوبة','الصعوبة','Difficulty','difficulty')),
+  type,question:rawQuestion,originalQuestion:rawQuestion,
+  explanation:String(cell(row,'التفسير','الشرح','Explanation')||'').trim(),needsText:false,review:/منخفضة/.test(status)};
+ if(type==='mcq'){
+  q.options=['A','B','C','D'].map(L=>String(cell(row,'('+L+')',L,'اختيار '+L)).trim());
+  const m=rawAns.toUpperCase().match(/^[\s(]*([ABCD])[\s).]*$/);
+  if(!m)return {error:'إجابة الاختيار من متعدد لازم تكون حرفًا من A إلى D'};
+  q.answerIndex='ABCD'.indexOf(m[1]);
+  if(!q.options[q.answerIndex])return {error:'الاختيار '+m[1]+' فارغ رغم أنه محدد كإجابة صحيحة'};
+  if(q.options.filter(Boolean).length<2)return {error:'يجب توفير اختيارين على الأقل'};
+  if(q.options.filter(Boolean).length<4)q.review=true;
+ }else if(type==='tf'){
+  const a=parseTF(rawAns,ansText);if(a===null)return {error:'إجابة الصح والخطأ غير مفهومة'};q.answer=a;
+ }else if(type==='steps'){
+  const stepsRaw=String(cell(row,'الخطوات','عناصر الخطوات','Steps','steps')||cellLike(row,'الخطوات')).trim();
+  const answersRaw=String(cell(row,'إجابات الخطوات','إجابات العناصر','Step answers')||cellLike(row,'إجابات الخطوات')).trim();
+  const prompts=parseMarked(stepsRaw),answers=parseMarked(answersRaw);
+  const nums=[...new Set([...Object.keys(prompts),...Object.keys(answers)].map(Number))].filter(n=>n>0).sort((a,b)=>a-b);
+  if(nums.length<2)return {error:'سؤال الخطوات يحتاج خطوتين مرقّمتين على الأقل بصيغة (1) ... (2) ...'};
+  if(nums.length>10)return {error:'عدد الخطوات أكثر من 10؛ راجع عمود الخطوات'};
+  const missing=nums.filter(n=>!answers[n]||!answers[n].length);
+  if(missing.length)return {error:'لا توجد إجابة للخطوة رقم '+missing.join('، ')+' في عمود «إجابات الخطوات»'};
+  q.marks=nums.map(n=>({n,prompt:(prompts[n]||[]).join(' / ').trim()}));
+  q.itemAnswers=answers;q.score=nums.length;
+ }else if(type==='proof'){
+  q.answerText=ansText;if(!q.answerText)return {error:'البرهان يحتاج نموذج إجابة في عمود «الإجابة النموذجية»'};
+ }else if(type==='image'){
+  q.image=String(cell(row,'صورة السؤال','رابط الصورة','صورة السؤال (الرابط)','Image URL','Image','image','صورة')||cellLike(row,'صورة السؤال')).trim();
+  const marksRaw=String(cell(row,'العناصر المرقّمة على الصورة','العناصر المرقّمة','عناصر الشكل','العناصر','Marks','marks')||cellLike(row,'العناصر المرقّمة')).trim();
+  const answersRaw=String(cell(row,'إجابات العناصر','إجابات العلامات','إجابات العناصر المرقّمة','Item answers')||cellLike(row,'إجابات العناصر')).trim();
+  if(!q.image)return {error:'سؤال الشكل الهندسي يحتاج رابط الصورة في عمود «صورة السؤال»'};
+  if(!isImageRef(q.image))return {error:'صورة الشكل لازم تكون رابط https أو مسارًا نسبيًا داخل الموقع زي images/fig-1.svg (بامتداد صورة، ومن غير ../ أو //)'};
+  const prompts=parseMarked(marksRaw),answers=parseMarked(answersRaw);
+  const nums=[...new Set([...Object.keys(prompts),...Object.keys(answers)].map(Number))].filter(n=>n>0).sort((a,b)=>a-b);
+  if(nums.length<2)return {error:'سؤال الشكل يحتاج عنصرين مرقّمين على الأقل بصيغة (1) ... (2) ...'};
+  if(nums.length>8)return {error:'عدد العناصر المرقّمة أكثر من 8؛ راجع عمود إجابات العناصر'};
+  const missing=nums.filter(n=>!answers[n]||!answers[n].length);
+  if(missing.length)return {error:'لا توجد إجابة للعنصر رقم '+missing.join('، ')+' في عمود «إجابات العناصر»'};
+  q.marks=nums.map(n=>({n,prompt:(prompts[n]||[]).join(' / ').trim()}));
+  q.itemAnswers=answers;q.score=nums.length;
+  q.question=q.question||'اكتب المطلوب عند كل رقم على الشكل.';
+ }else{
+  q.answerText=ansText||String(cell(row,'الإجابة')).trim();
+  if(!q.answerText)return {error:'الإجابة النموذجية فارغة'};
+  q.accepted=splitAlternatives(cell(row,'إجابات مقبولة','Accepted answers','accepted'));
+ }
+ return {question:q};
+}
+function importExcel(event){
+ const file=event.target.files?.[0];if(!file)return;
+ const ext=file.name.split('.').pop().toLowerCase();
+ const read=async()=>{
+  try{
+   if(ext==='csv'){const txt=await file.text();if(!window.XLSX)throw Error('مكتبة Excel غير متاحة');const wb=XLSX.read(txt,{type:'string'});return processWorkbook(wb)}
+   if(!window.XLSX)throw Error('مكتبة قراءة Excel لم تُحمّل. اتصل بالإنترنت ثم أعد فتح الصفحة.');
+   const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});processWorkbook(wb);
+  }catch(err){notify('تعذر قراءة الملف: '+err.message)}
+  finally{event.target.value=''}
+ };
+ read();
+}
+function processWorkbook(wb){
+ const sheet=wb.SheetNames.includes('بنك الأسئلة')?'بنك الأسئلة':wb.SheetNames[0];if(!sheet){notify('الملف لا يحتوي على أوراق عمل.');return}
+ const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{defval:'',raw:false});
+ const isMapSheet=/خرائط|صور/.test(sheet);
+ if(!rows.length&&!isMapSheet){notify('ورقة العمل المختارة فارغة.');return}
+ const valid=[],errors=[];let mapImported=0,mapSkipped=0,mapSheetName='';
+ if(!isMapSheet)rows.forEach((r,i)=>{const result=parseQuestion(r,i+2);if(result.error)errors.push({row:i+2,error:result.error});else valid.push(result.question)});
+ // ورقة الخرائط والصور (تخطيط أعمدة مستقل) تُستورد مع البنك الأساسي.
+ mapSheetName=wb.SheetNames.find(n=>/خرائط|صور/.test(n)&&n!==sheet)||(isMapSheet?sheet:'');
+ if(mapSheetName){
+  const mr=XLSX.utils.sheet_to_json(wb.Sheets[mapSheetName],{defval:'',raw:false});
+  mr.forEach((r,i)=>{
+   const img=String(cell(r,'صورة السؤال (الرابط أو اسم الملف)','صورة السؤال','رابط الصورة','Image URL','Image')||cellLike(r,'صورة السؤال')).trim();
+   const marks=String(cell(r,'العناصر المرقّمة على الصورة','العناصر المرقّمة','العناصر','Marks')||cellLike(r,'العناصر')).trim();
+   const ans=String(cell(r,'إجابات العناصر','إجابات العلامات','Item answers')||cellLike(r,'إجابات العناصر')).trim();
+   if(!marks&&!ans)return;
+   if(!isImageRef(img)){mapSkipped++;return}
+   const row={'الرمز':String(cell(r,'الرمز','ID')).trim()||`map_${i+1}`,
+    'الوحدة':String(cell(r,'الوحدة')).trim(),
+    'المهارة':String(cell(r,'المهارة')||'خرائط ورسوم').trim(),
+    'صفحة الكتاب':String(cell(r,'صفحة الكتاب')).trim(),
+    'مستوى الصعوبة':String(cell(r,'مستوى الصعوبة')||'متوسط').trim(),
+    'نوع السؤال':'خريطة',
+    'نص السؤال':String(cell(r,'نص السؤال','السؤال')||'اكتب اسم كل عنصر مرقّم على الصورة.').trim(),
+    'صورة السؤال':img,'العناصر المرقّمة على الصورة':marks,'إجابات العناصر':ans,
+    'التفسير':String(cell(r,'التفسير','ملاحظات')).trim()};
+   const res=parseQuestion(row,i+2);
+   if(res.error)errors.push({row:'«'+mapSheetName+'» صف '+(i+1),error:res.error});else{valid.push(res.question);mapImported++}
+  });
+ }
+ // Join the companion reading/dialogue sheets by stable question ID, never by row order.
+ const readSheet=wb.Sheets['فهم المقروء (Reading)'];
+ if(readSheet){
+  const rr=XLSX.utils.sheet_to_json(readSheet,{defval:'',raw:false});
+  const passageByCode=new Map();
+  rr.forEach(r=>{const code=String(cell(r,'رمز القطعة','Passage ID')).trim(),p=String(cell(r,'نص قطعة الفهم (Reading Passage)','Reading Passage','Passage')).trim();if(code&&p&&!/^\(تابع قطعة/.test(p))passageByCode.set(code,p)});
+  const byId=new Map(rr.map(r=>[String(cell(r,'رمز السؤال','Question ID')).trim(),r]));
+  valid.forEach(q=>{const r=byId.get(q.id);if(!r)return;const code=String(cell(r,'رمز القطعة','Passage ID')).trim();const p=String(cell(r,'نص قطعة الفهم (Reading Passage)','Reading Passage','Passage')).trim();q.passage=p&&!/^\(تابع قطعة/.test(p)?p:(passageByCode.get(code)||q.passage);const sub=String(cell(r,'نص السؤال','Question')).trim();if(sub)q.question=sub;if(q.type==='reading'){const a=String(cell(r,'الإجابة النموذجية','Model Answer')).trim();if(a)q.answerText=a;}});
+ }
+ const dialogueSheet=wb.Sheets['المحادثات (Dialogues)'];
+ if(dialogueSheet){const dr=XLSX.utils.sheet_to_json(dialogueSheet,{defval:'',raw:false});const byId=new Map(dr.map(r=>[String(cell(r,'الرمز','ID')).trim(),r]));valid.forEach(q=>{const r=byId.get(q.id);if(!r)return;const dialogue=String(cell(r,'نص المحادثة (Complete the following dialogue)','نص المحادثة','Dialogue')).trim();const context=String(cell(r,'الموقف التمهيدي (Context)','Context')).trim();const answers=String(cell(r,'الإجابة النموذجية (Model Answers)','الإجابة النموذجية')).trim();if(dialogue)q.question=dialogue;if(context)q.context=context;if(answers){q.gapAnswers=parseNumberedAnswers(answers);q.gapNums=[...new Set([...dialogue.matchAll(/\((\d+)\)\s*\.{2,}/g)].map(m=>Number(m[1])))].sort((a,b)=>a-b);}});
+ }
+ const ids=new Set(),dups=[];valid.forEach(q=>{if(ids.has(q.id))dups.push(q.id);ids.add(q.id)});
+ if(dups.length){notify('توجد معرفات أسئلة مكررة: '+dups.slice(0,4).join('، '));return}
+ if(!valid.length){notify('لم يتم استيراد أي سؤال صالح؛ لم يتم تغيير البنك الحالي.');return}
+ const typeCounts={};valid.forEach(q=>typeCounts[q.type]=(typeCounts[q.type]||0)+1);
+ pendingImport={valid,errors,sheet,fileName:'ملف Excel',typeCounts};
+ $('previewSummary').innerHTML=`تمت قراءة <b>${isMapSheet?0:rows.length}</b> صفًا: <b class="text-green-700">${valid.length}</b> سؤال صالح، و<b class="text-red-700">${errors.length}</b> صف غير صالح. توزيع الأنواع: ${Object.entries(typeCounts).map(([k,v])=>escapeHTML(typeName(k))+': '+v).join(' • ')}. سيتم استبدال البنك بالصفوف الصالحة فقط بعد تأكيدك.${mapSheetName?` ورقة «${escapeHTML(mapSheetName)}»: ${mapImported} سؤال خريطة/صورة مستورد${mapSkipped?` — وتم تجاهل ${mapSkipped} صفًا لعدم وجود رابط صورة عام يعمل (العمود يحتاج رابط https)`:''}.`:''}`;
+ $('previewErrors').innerHTML=errors.length?`<div class="bg-red-50 text-red-700 rounded-xl p-3 max-h-32 overflow-auto"><b>الصفوف التي تحتاج مراجعة:</b><br>${errors.slice(0,15).map(e=>`الصف ${e.row}: ${escapeHTML(e.error)}`).join('<br>')}${errors.length>15?`<br>... و${errors.length-15} أخطاء أخرى`:''}</div>`:'<div class="bg-green-50 text-green-700 rounded-xl p-3">لم يتم اكتشاف أخطاء في الصفوف.</div>';
+ $('previewRows').innerHTML=valid.slice(0,12).map((q,i)=>`<tr class="border-b"><td class="p-2">${i+1}</td><td class="p-2">${escapeHTML(unitName(q.unit))}</td><td class="p-2">${escapeHTML(typeName(q.type))}</td><td class="p-2">${escapeHTML(q.question.slice(0,90))}</td><td class="p-2">${escapeHTML(q.type==='mcq'?q.options[q.answerIndex]:q.type==='tf'?(q.answer?'صح':'خطأ'):q.type==='matching'?'توصيل محفوظ':q.type==='ordering'?'ترتيب محفوظ':q.type==='image'?((q.marks||[]).length+' عناصر • '+answerDisplay(q)):q.answerText)}</td></tr>`).join('');
+  if(applyAuto){applyAuto=false;applyPending('نسخة الموقع');return}
+ $('confirmImport').disabled=!valid.length;$('previewModal').classList.remove('hide');
+}
+function closePreview(){$('previewModal').classList.add('hide');pendingImport=null}
+function confirmImport(){
+ if(!pendingImport||!pendingImport.valid.length)return;
+ if(!confirm(`سيتم استبدال بنك الأسئلة الحالي (${bank.length} سؤال) بـ ${pendingImport.valid.length} سؤال. هل تريد المتابعة؟`))return;
+ applyPending();
+ notify(`تم تحديث بنك الأسئلة بنجاح: ${bank.length} سؤال.`);renderDashboard();
+}
+function clearBank(){if(!bank.length){notify('لا يوجد بنك لحذفه.');return}if(confirm('هل أنت متأكد من حذف بنك الأسئلة المحفوظ؟ لن يتم حذف سجل المحاولات.')){bank=[];save(KEYS.bank,bank);renderDashboard();notify('تم حذف بنك الأسئلة.')}}
+function downloadTemplate(){
+ if(!window.XLSX){notify('يلزم الاتصال بالإنترنت لتنزيل قالب Excel.');return}
+ const data=[
+ {'الرمز':'M001','الوحدة':'الوحدة الأولى','الدرس':'الأعداد النسبية','القاعدة':'قوى العدد','المهارة':'حساب','صفحة الكتاب':'12','مستوى الصعوبة':'سهل','نوع السؤال':'اختيار من متعدد','نص السؤال':'قيمة $2^3 + 5$ تساوي:','(A)':'$8$','(B)':'$13$','(C)':'$11$','(D)':'$16$','الإجابة (حرف)':'B','التفسير':'$2^3 = 8$ ثم $8 + 5 = 13$.'},
+ {'الرمز':'M002','الوحدة':'الوحدة الأولى','الدرس':'الجذور التربيعية','القاعدة':'الجذر التربيعي','المهارة':'حساب','صفحة الكتاب':'20','مستوى الصعوبة':'متوسط','نوع السؤال':'صح أو خطأ','نص السؤال':'$√16 = 4$','الإجابة':'صح','التفسير':'$4 × 4 = 16$.'},
+ {'الرمز':'M003','الوحدة':'الوحدة الثانية','الدرس':'التحليل','القاعدة':'تحليل ثلاثي الحدود','المهارة':'جبر','صفحة الكتاب':'45','مستوى الصعوبة':'متوسط','نوع السؤال':'إجابة قصيرة','نص السؤال':'حلل: $x² + 5x + 6$','الإجابة النموذجية':'$(x+2)(x+3)$','إجابات مقبولة':'(x+3)(x+2)','التفسير':'عددان حاصل ضربهما 6 ومجموعهما 5 هما 2 و3.'},
+ {'الرمز':'M004','الوحدة':'الوحدة الثانية','الدرس':'المعادلات','القاعدة':'حل معادلة من الدرجة الأولى','المهارة':'جبر','صفحة الكتاب':'52','مستوى الصعوبة':'متوسط','نوع السؤال':'سؤال بخطوات','نص السؤال':'حل المعادلة $2x + 3 = 11$','الخطوات':'(1) اطرح 3 من الطرفين\n(2) اقسم الطرفين على 2','إجابات الخطوات':'(1) $2x = 8$\n(2) $x = 4$','التفسير':'نعزل $x$ في طرف لوحده.'},
+ {'الرمز':'M005','الوحدة':'الوحدة الثالثة','الدرس':'زوايا المثلث','القاعدة':'مجموع زوايا المثلث','المهارة':'هندسة','صفحة الكتاب':'78','مستوى الصعوبة':'صعب','نوع السؤال':'برهان','نص السؤال':'برهن أن مجموع قياسات زوايا أي مثلث يساوي $180°$','الإجابة النموذجية':'نرسم مستقيمًا موازيًا لأحد الأضلاع من الرأس المقابل، ثم نستخدم التبادل الداخلي والزوايا المستقيمة لتكوين مجموع $180°$.','التفسير':'برهان مدرسي معتمد على التوازي.'},
+ {'الرمز':'M006','الوحدة':'الوحدة الثالثة','الدرس':'المثلث المتساوي الساقين','القاعدة':'خصائص المثلث المتساوي الساقين','المهارة':'هندسة','صفحة الكتاب':'82','مستوى الصعوبة':'متوسط','نوع السؤال':'شكل هندسي','نص السؤال':'اكتب المطلوب عند كل رقم على الشكل.','صورة السؤال':'images/fig-triangle.svg','العناصر المرقّمة على الصورة':'(1) الضلعان المتساويان\n(2) زاوية الرأس\n(3) القاعدة','إجابات العناصر':'(1) الساقان (2) الزاوية المحصورة بين الساقين (3) الضلع الثالث','التفسير':'خصائص المثلث المتساوي الساقين.'}
+ ];
+ const ws=XLSX.utils.json_to_sheet(data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'بنك الأسئلة');XLSX.writeFile(wb,'قالب_بنك_أسئلة_الرياضيات.xlsx');
+}
+function exportBackup(){const payload={app:'SS',version:1,exportedAt:new Date().toISOString(),bank,history,qStats,statsArchive};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});downloadBlob(blob,'SS_backup_'+new Date().toISOString().slice(0,10)+'.json')}
+function downloadBlob(blob,name){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function clearHistory(){if(confirm('مسح سجل المحاولات والإحصاءات؟')){history=[];qStats={};statsArchive={};save(KEYS.history,history);save(KEYS.stats,qStats);save(KEYS.statsArch,statsArchive);renderDashboard();notify('تم مسح السجل والإحصاءات.')}}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function openSetup(m){showView('setup');$('modeFilter').value=m}
+function setUnitChecks(v){document.querySelectorAll('#unitChecks input').forEach(x=>x.checked=v)}
+function applyUnitRange(){const u=unitList(),a=Math.min($('unitFrom').selectedIndex,$('unitTo').selectedIndex),b=Math.max($('unitFrom').selectedIndex,$('unitTo').selectedIndex);document.querySelectorAll('#unitChecks input').forEach((x,i)=>x.checked=i>=a&&i<=b)}
+function startConfigured(){const sel=[...document.querySelectorAll('#unitChecks input:checked')].map(x=>x.value);startQuiz({mode:$('modeFilter').value,unit:sel.length&&sel.length<unitList().length?sel:'all',type:$('typeFilter').value,diff:$('diffFilter').value,skill:$('skillFilter').value,marks:$('countFilter').value})}
+function balancedPick(list,count){
+ const groups={};list.forEach(q=>{const k=SKILLS.includes(q.skill)?q.skill:'فهم واستنتاج';(groups[k]=groups[k]||[]).push(q)});
+ const keys=SKILLS.filter(k=>groups[k]&&groups[k].length);
+ if(!keys.length)return shuffle(list).slice(0,count);
+ const wsum=keys.reduce((a,k)=>a+(SKILL_WEIGHTS[k]||0),0)||keys.length;
+ const picks=[];keys.forEach(k=>{const n=Math.round(count*(SKILL_WEIGHTS[k]||0)/wsum);picks.push(...shuffle(groups[k]).slice(0,n))});
+ let out=shuffle(picks);
+ if(out.length<count){const used=new Set(out.map(q=>q.id));out=out.concat(shuffle(list.filter(q=>!used.has(q.id))).slice(0,count-out.length))}
+ return out.slice(0,count)}
+/* نسبة الموضوعي/الكتابي في جلسات التدريب — تُضبط على أوزان الورقة الرسمية في المرحلة ٥ */
+const PAPER={objShare:50,essayShare:50,essayMarks:2,objMarks:1,defaultMarks:10};
+function isEssayType(t){return ['short','steps','proof'].includes(t)}
+function isEssayQ(q){return !!q&&q.type==='proof'}
+function qMarks(q){if(q.type==='image'||q.type==='steps')return (q.marks||[]).length||3;return isEssayType(q.type)?PAPER.essayMarks:PAPER.objMarks}
+function paperMixPick(list,marksTarget){
+ const target=Number(marksTarget)||PAPER.defaultMarks;
+ const obj=list.filter(q=>q.type!=='image'&&!isEssayType(q.type));
+ const ess=list.filter(q=>isEssayType(q.type));
+ if(!obj.length||!ess.length)return {list:list.slice(0,target),mix:null};
+ const objMarks=Math.round(target*PAPER.objShare/100),essMarks=target-objMarks;
+ const wantO=Math.max(1,Math.round(objMarks/PAPER.objMarks)),wantE=Math.max(1,Math.round(essMarks/PAPER.essayMarks));
+ let oc=Math.min(obj.length,wantO),ec=Math.min(ess.length,wantE);
+ const shortO=wantO-oc,shortE=wantE-ec;
+ if(shortO>0&&ess.length>ec)ec=Math.min(ess.length,ec+Math.ceil(shortO*PAPER.objMarks/PAPER.essayMarks));
+ if(shortE>0&&obj.length>oc)oc=Math.min(obj.length,oc+Math.ceil(shortE*PAPER.essayMarks/PAPER.objMarks));
+ const picks=obj.slice(0,oc).concat(ess.slice(0,ec));
+ const om=oc*PAPER.objMarks,em=ec*PAPER.essayMarks,tm=om+em||1;
+ return {list:shuffle(picks),mix:{objCount:oc,essCount:ec,objMarks:om,essMarks:em,total:om+em,objPct:Math.round(om/tm*100),essPct:100-Math.round(om/tm*100)}};
+}
+function renderQuizMix(){
+ const el=$('quizMix');if(!el)return;
+ if(quiz&&quiz.mix){const m=quiz.mix;el.textContent='الجلسة: '+m.objMarks+' درجة موضوعية ('+m.objPct+'٪) • '+m.essMarks+' درجة كتابية ('+m.essPct+'٪) • الإجمالي '+m.total+' درجة';el.classList.remove('hide')}
+ else el.classList.add('hide');
+}
+function startQuiz(opts={}){
+ if(!bank.length){noBankMsg();return}
+ let list=[...bank];
+ if(opts.mode==='mistakes'){const s=new Set(lastMistakes);list=list.filter(q=>s.has(q.id));if(!list.length){notify('لا توجد أخطاء من آخر اختبار.');return}}
+ else{
+  if(Array.isArray(opts.unit))list=list.filter(q=>opts.unit.includes(q.unit));else if(opts.unit&&opts.unit!=='all')list=list.filter(q=>q.unit===opts.unit);
+  if(opts.type&&opts.type!=='all')list=list.filter(q=>q.type===opts.type);
+  if(opts.diff&&opts.diff!=='all')list=list.filter(q=>q.diff===opts.diff);
+  if(opts.skill&&opts.skill!=='all')list=list.filter(q=>q.skill===opts.skill);
+  if(!(opts.withText??withText()))list=list.filter(q=>!q.needsText||!!q.passage||/Passage|Question:/i.test(q.originalQuestion||q.question));
+  if(opts.mode==='weak')list=list.filter(q=>{const s=qState(q.id);return s==='weak'||s==='shaky'})
+ }
+ if(!list.length){notify(opts.mode==='weak'?'لا توجد أسئلة ضعيفة مسجلة بعد.':'لا توجد أسئلة تطابق الفلاتر المختارة (جرّب تضمين الأسئلة المبنية على نص).');return}
+ list=shuffle(list);
+ const acc=x=>x?.seen?x.correct/x.seen:null;
+ if(opts.mode==='weak')list.sort((a,b)=>(acc(qStats[a.id])??1)-(acc(qStats[b.id])??1));
+ else if(opts.mode==='adaptive'){
+  const ss=skillStats(),sk=q=>{const x=ss[q.skill];return x&&x.seen>=3?1-x.correct/x.seen:0.35};
+  const score=q=>{const s=qStats[q.id];return (s?.seen?(1-s.correct/s.seen)+(s.last===0?0.2:0):0.65)+0.4*sk(q)};
+  list.sort((a,b)=>score(b)-score(a));
+ }
+ const size=opts.marks??opts.count;
+ const mixedMode=(!opts.mode||opts.mode==='custom'||opts.mode==='adaptive');
+ let mix=null;
+ if(size==='all'||opts.mode==='all'){/* الجلسة كلها بلا خلط */}
+ else if(mixedMode&&(!opts.type||opts.type==='all')){
+  const picked=paperMixPick(list,size);list=picked.list;mix=picked.mix;
+ }else{
+  const n=Number(size)||PAPER.defaultMarks;
+  if(opts.mode==='balanced')list=balancedPick(list,n);else list=list.slice(0,n);
+ }
+ quiz={questions:list,index:0,answers:[],locked:false,pending:false,mode:opts.mode||'custom',mix,started:Date.now()};
+ showView('quiz');renderQuizMix();renderQuestion();
+}
+function renderQuestion(){
+ const q=quiz.questions[quiz.index];quiz.locked=false;quiz.pending=false;
+ $('quizUnit').textContent=unitName(q.unit);$('qNum').textContent=quiz.index+1;$('qTotal').textContent=quiz.questions.length;
+ $('quizProgress').style.width=(quiz.index/quiz.questions.length*100)+'%';$('qType').textContent=typeName(q.type);$('qDiff').textContent=diffName(q.diff);$('qSkill').textContent=q.skill;
+ const pg=$('qPage');if(q.page){pg.textContent='📖 صفحة '+q.page+' بالكتاب';pg.classList.remove('hide')}else pg.classList.add('hide');
+ const pb=$('passageBox');
+ if(q.passage||q.context){pb.innerHTML=(q.context?'<b>الموقف:</b><div dir="auto" class="mt-1 text-base leading-7">'+escapeHTML(q.context)+'</div>':'')+(q.passage?'<b>النص المرتبط بالسؤال:</b><div dir="auto" class="mt-1 text-base leading-8 whitespace-pre-wrap">'+escapeHTML(q.passage)+'</div>':'');pb.classList.remove('hide')}
+ else if(q.needsText){pb.innerHTML='📖 هذا السؤال مبني على نص من الكتاب'+(q.page?` — افتح صفحة <b>${escapeHTML(q.page)}</b> واقرأ النص قبل الإجابة.`:'.');pb.classList.remove('hide')}
+ else pb.classList.add('hide');
+ $('questionText').innerHTML=mathHTML(q.question);
+ $('feedback').className='hide rounded-2xl p-4 leading-8';$('checkBtn').classList.remove('hide');$('nextBtn').classList.add('hide');
+ const area=$('answerArea');
+ if(q.type==='mcq'||q.type==='tf'){
+  const opts=q.type==='mcq'?q.options.map((v,i)=>({v,idx:i})).filter(x=>x.v):[{v:'صح',idx:true},{v:'خطأ',idx:false}];
+  area.innerHTML=opts.map((o,i)=>`<button type="button" data-value="${String(o.idx)}" class="choice w-full text-right rounded-xl p-4 flex gap-3 items-center"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${q.type==='mcq'?'ABCD'[o.idx]:i+1}</span><span>${autoMath(o.v)}</span></button>`).join('');
+  area.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(quiz.locked)return;area.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');quiz.currentAnswer=q.type==='mcq'?Number(b.dataset.value):b.dataset.value==='true'}));
+ }else if(q.type==='short'){
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">اكتب إجابتك</label><textarea id="shortAnswer" dir="auto" rows="1" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="اكتب الإجابة هنا..."></textarea><p class="text-xs muted">تُقبل البدائل المسجلة، وتُقبل الإجابات الرقمية المتكافئة (3/4 = 0.75).</p>`;
+ }else if(q.type==='proof'){
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">اكتب البرهان</label><textarea id="shortAnswer" dir="auto" rows="7" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="اكتب خطوات البرهان..."></textarea><div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm leading-7"><b>البرهان يُقيَّم ذاتيًا</b><p class="text-xs mt-1">اكتب برهانك، ثم قارنه بالنموذج وقيّم نفسك بصراحة. التطبيق لا يدّعي تصحيح البرهان آليًا.</p></div>`;
+ }else if(q.type==='steps'){
+  const rows=(q.marks||[]).map(m=>`<div class="grid grid-cols-[46px_1fr] gap-3 items-start"><span class="w-11 h-11 shrink-0 rounded-xl bg-teal-dark text-white font-black flex items-center justify-center">${m.n}</span><div><div class="font-bold text-sm leading-6">${m.prompt?mathHTML(m.prompt):'الخطوة '+m.n}</div><input data-mark="${m.n}" dir="auto" class="mt-1 w-full border border-slate-300 rounded-xl p-3 text-lg" placeholder="إجابة الخطوة ${m.n}"></div></div>`).join('');
+  area.innerHTML=`<p class="text-xs muted">لكل خطوة درجتها. اكتب إجابة كل خطوة على حدة.</p><div class="space-y-3">${rows}</div>`;
+ }else if(q.type==='image'){
+  const rows=(q.marks||[]).map(m=>`<div class="grid grid-cols-[46px_1fr] gap-3 items-start"><span class="w-11 h-11 shrink-0 rounded-xl bg-teal-dark text-white font-black flex items-center justify-center">${m.n}</span><div><div class="font-bold text-sm leading-6">${m.prompt?mathHTML(m.prompt):('العنصر رقم '+m.n)}</div><input data-mark="${m.n}" dir="auto" class="mt-1 w-full border border-slate-300 rounded-xl p-3 text-lg" placeholder="${m.prompt?'اكتب الإجابة':'اكتب المطلوب عند '+m.n}"></div></div>`).join('');
+  area.innerHTML=`<figure class="bg-slate-50 border border-slate-200 rounded-2xl p-2"><img src="${escapeHTML(q.image)}" alt="الشكل" class="w-full max-h-[620px] object-contain rounded-xl bg-white"><figcaption class="text-xs muted p-2 text-center">الشكل • ${(q.marks||[]).length} عناصر مرقّمة</figcaption></figure><p class="text-xs muted">أجب عن كل رقم على حدة. لكل عنصر درجته وتُقبل بدائله المسجلة.</p><div class="space-y-3">${rows}</div>`;
+ }
+ delete quiz.currentAnswer;
+}
+function getCurrentAnswer(q){
+ if(q.type==='mcq'||q.type==='tf')return quiz.currentAnswer;
+ if(q.type==='short'||q.type==='proof')return $('shortAnswer')?.value.trim()||'';
+ if(q.type==='steps'||q.type==='image')return [...$('answerArea').querySelectorAll('[data-mark]')].map(x=>({n:Number(x.dataset.mark),v:x.value.trim()}));
+ return undefined;
+}
+function flexibleTextMatch(answer,accepted,user){const n=x=>normEn(x).replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();const u=n(user);const choices=[answer,...(accepted||[])].flatMap(x=>splitAlternatives(x)).map(n).filter(Boolean);if(choices.some(x=>x===u))return true;const target=n(answer);const stop=new Set(['the','and','for','with','that','this','from','they','them','their','there','what','when','where','which','who','how','why','are','was','were','is','am','be','been','being','have','has','had','does','did','do','can','could','should','would','will','to','of','in','on','at','by','as','it','its','a','an','or','but','if','because']);const words=[...new Set(target.split(' ').filter(w=>w.length>2&&!stop.has(w)))];if(words.length>=2){const hits=words.filter(w=>u.includes(w)).length;return hits/words.length>=0.65}return false}
+function normAr(v){return String(v??'')
+ .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+ .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+ .replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim().toLowerCase()}
+function markOk(given,accepted){const u=normAr(given);if(!u)return false;
+ const list=(accepted||[]).map(normAr).filter(Boolean);
+ if(list.some(x=>x===u))return true;
+ const ut=u.split(' ');
+ return list.some(x=>{const xt=x.split(' ');return xt.length>ut.length&&ut.length>=1&&xt.slice(xt.length-ut.length).join(' ')===u&&ut.some(w=>w.length>=4)})}
+function markGrade(q,a){const given=Array.isArray(a)?a:[];
+ const rows=(q.marks||[]).map(m=>{const g=String((given.find(x=>Number(x.n)===m.n)||{}).v||'').trim();
+  return {n:m.n,ok:markOk(g,q.itemAnswers[m.n]||[]),given:g,accepted:q.itemAnswers[m.n]||[]}});
+ return {rows,correct:rows.filter(r=>r.ok).length,total:rows.length}}
+function toNum(v){const s=String(v??'').trim().replace(/[−–—]/g,'-').replace(/[×∗]/g,'*').replace(/٫/g,'.');
+ const f=s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/);
+ if(f)return Number(f[2])?Number(f[1])/Number(f[2]):null;
+ if(/^-?\d+(?:\.\d+)?$/.test(s))return Number(s);
+ return null}
+function numEq(a,b){const x=toNum(a),y=toNum(b);if(x===null||y===null)return false;return Math.abs(x-y)<=Math.max(1e-9,Math.abs(y)*1e-6)}
+function isCorrect(q,a){
+ if(q.type==='image'||q.type==='steps'){const g=markGrade(q,a);return g.total>0&&g.correct===g.total}
+ if(q.type==='mcq')return a===q.answerIndex;
+ if(q.type==='tf')return a===q.answer;
+ if(q.type==='short'){
+  const given=String(a??'').trim();if(!given)return false;
+  const cands=[q.answerText].concat(q.accepted||[]).flatMap(x=>splitAlternatives(x)).filter(Boolean);
+  if(cands.some(c=>normMath(c)===normMath(given)))return true;
+  if(cands.some(c=>numEq(c,given)))return true;
+  return markOk(given,cands);
+ }
+ if(q.type==='proof')return false;
+ return false;
+}
+function answerDisplay(q){
+ if(q.type==='image'||q.type==='steps')return (q.marks||[]).map(m=>'('+m.n+') '+((q.itemAnswers[m.n]||[]).join(' / '))).join('   ');
+ if(q.type==='mcq')return q.options[q.answerIndex];
+ if(q.type==='tf')return q.answer?'صح':'خطأ';
+ if(q.type==='short'||q.type==='proof')return q.answerText||'راجع النموذج';
+ return '';
+}
+function checkAnswer(){
+ if(quiz.locked||quiz.pending)return;
+ const q=quiz.questions[quiz.index],a=getCurrentAnswer(q);
+ const empty=a===undefined||a===''||(Array.isArray(a)&&a.some(x=>x===''||!x||Number.isNaN(x)||x.v===''));
+ if(empty){notify('أجب عن السؤال أولًا.');return}
+ if(q.type==='proof'){
+  quiz.pending=true;quiz.pendingAns=a;$('checkBtn').classList.add('hide');
+  const fb=$('feedback');fb.className='rounded-2xl p-4 leading-8 bg-amber-50 text-amber-900';
+  fb.innerHTML=`<b>قارن برهانك بالنموذج، ثم قيّم نفسك:</b><div class="mt-1"><b>النموذج:</b> ${mathHTML(answerDisplay(q))}</div><div class="mt-1"><b>برهانك:</b> <span dir="auto">${escapeHTML(a)}</span></div><div class="text-sm mt-1">هل ذكرت الخطوات الأساسية كاملة؟</div><div class="flex gap-2 mt-2"><button onclick="selfGrade(true)" class="btn bg-green-600 text-white font-bold px-4 py-2 rounded-xl">برهاني صحيح ✓</button><button onclick="selfGrade(false)" class="btn bg-red-600 text-white font-bold px-4 py-2 rounded-xl">غير صحيح ✕</button></div>`;
+  $('answerArea').querySelectorAll('textarea').forEach(x=>x.disabled=true);return;
+ }
+ const ok=isCorrect(q,a);
+ let note='';
+ if(q.type==='steps'||q.type==='image'){
+  const g=markGrade(q,a);note=' — '+g.correct+' من '+g.total+' خطوات صحيحة';
+  $('answerArea').querySelectorAll('[data-mark]').forEach(x=>{const r=g.rows.find(y=>y.n===Number(x.dataset.mark));x.style.borderColor=r&&r.ok?'#16a34a':'#dc2626'});
+ }
+ finalize(q,ok,a,note);
+}
+function selfGrade(c){if(!quiz.pending||quiz.locked)return;finalize(quiz.questions[quiz.index],c,quiz.pendingAns,' (تقييم ذاتي)')}
+function finalize(q,correct,a,note){
+ quiz.locked=true;quiz.pending=false;
+ const part=(q.type==='image'||q.type==='steps')?markGrade(q,a):null;
+ const sc01=part?(part.correct/Math.max(1,part.total)):(correct?1:0);
+ quiz.answers.push({id:q.id,correct,answer:a,score:Math.round(sc01*100)});
+ recordAttempt(q.id,sc01);save(KEYS.stats,qStats);
+ const partial=!!part&&part.correct>0&&part.correct<part.total;
+ const fb=$('feedback');fb.classList.remove('hide');
+ fb.className='rounded-2xl p-4 leading-8 '+(partial?'bg-amber-50 text-amber-900':correct?'bg-green-50 text-green-800':'bg-red-50 text-red-800');
+ fb.innerHTML=`<b>${partial?'إجابة جزئية — راجع الخطوات التي لم تُصبها':correct?'أحسنت! إجابة صحيحة ✓':'ليست الإجابة الصحيحة ✕'}</b>${escapeHTML(note||'')}<div class="mt-1"><b>الإجابة النموذجية:</b> ${mathHTML(answerDisplay(q))}</div>${part?`<div class="mt-2 space-y-1">${part.rows.map(r=>`<div class="text-sm ${r.ok?'text-green-800':'text-red-700'}"><b>(${r.n})</b> ${r.ok?'✓':'✕'} إجابتك: ${autoMath(r.given||'—')} • الصحيح: ${autoMath((r.accepted||[]).join(' / '))}</div>`).join('')}</div>`:''}${q.explanation?`<div class="mt-1"><b>توضيح:</b> ${mathHTML(q.explanation)}</div>`:''}${q.review?'<div class="mt-1 text-xs">⚠ هذه الإجابة قيد المراجعة من المعلم.</div>':''}`;
+ $('answerArea').querySelectorAll('button,select,input,textarea').forEach(x=>x.disabled=true);
+ if(q.type==='mcq')$('answerArea').querySelectorAll('button').forEach(b=>{if(Number(b.dataset.value)===q.answerIndex)b.classList.add('correct');else if(b.classList.contains('selected')&&!correct)b.classList.add('wrong')});
+ $('checkBtn').classList.add('hide');$('nextBtn').classList.remove('hide');
+ $('nextBtn').textContent=quiz.index===quiz.questions.length-1?'عرض النتيجة':'السؤال التالي ←';
+}
+function nextQuestion(){if(!quiz.locked)return;if(quiz.index<quiz.questions.length-1){quiz.index++;renderQuestion()}else finishQuiz()}
+function finishQuiz(){
+ const wt=q=>(q.type==='image'||q.type==='steps')?Math.max(1,(q.marks||[]).length):q.type==='proof'?4:(q.type==='short'?2:1);
+ const marksTotal=quiz.questions.reduce((s,q)=>s+wt(q),0)||1;
+ const earned=quiz.answers.reduce((s,x,i)=>{const q=quiz.questions[i]||{};const sc=Number.isFinite(x.score)?x.score/100:(x.correct?1:0);return s+sc*wt(q)},0);
+ const correct=quiz.answers.filter(x=>x.correct).length,total=quiz.questions.length,percent=Math.round(earned/marksTotal*100);
+ $('resultPercent').textContent=percent;$('resultCorrect').textContent=correct;$('resultWrong').textContent=total-correct;$('resultTotal').textContent=total;
+ $('resultSummary').textContent=percent>=90?'ممتاز! أداء رائع، واصل التقدم.':percent>=75?'أداء جيد جدًا. راجع الأخطاء لتثبيت المهارات.':percent>=50?'بداية جيدة، تحتاج إلى مزيد من التدريب.':'لا تقلق، استخدم مراجعة الأخطاء وأعد التدريب.';
+ const mistakes=quiz.questions.map((q,i)=>({q,a:quiz.answers[i]})).filter(x=>!x.a?.correct);lastMistakes=mistakes.map(x=>x.q.id);
+ const by={};quiz.questions.forEach((q,i)=>{const o=by[q.skill]||(by[q.skill]={c:0,t:0});o.t++;if(quiz.answers[i]?.correct)o.c++});
+ const skills=`<h3 class="font-black text-lg text-teal-dark mt-4">أداؤك حسب المهارة</h3><div class="flex flex-wrap gap-2">${Object.entries(by).map(([k,o])=>`<span class="tag">${escapeHTML(k)}: ${o.c}/${o.t}</span>`).join('')}</div>`;
+ $('resultReview').innerHTML=skills+(mistakes.length?`<h3 class="font-black text-lg text-teal-dark mt-4">الأسئلة التي تحتاج إلى مراجعة</h3>`+mistakes.map(x=>`<div class="border border-red-100 bg-red-50 rounded-xl p-3"><b dir="auto">${escapeHTML(x.q.type==='cloze'?'(إكمال) '+x.q.question.slice(0,80)+'…':x.q.question)}</b><span class="tag">${STATE_LABEL[qState(x.q.id)]}</span><div class="text-sm mt-1" dir="auto">الصحيح: ${escapeHTML(answerDisplay(x.q))}</div></div>`).join(''):'<p class="text-green-700 font-bold mt-4">لم تخطئ في أي سؤال. رائع!</p>');
+ history.unshift({date:new Date().toLocaleString('ar-EG-u-nu-latn'),ts:Date.now(),total,correct,percent,mode:quiz.mode,earned:Math.round(earned*100)/100,marks:marksTotal});history=history.slice(0,100);save(KEYS.history,history);showView('result');
+}
+function quitQuiz(){if(confirm('هل تريد إنهاء الاختبار دون حفظ نتيجة؟')){quiz=null;showView('dashboard')}}
+function loadBankOnStartup(){loadData();bank.forEach(q=>{q.skill=q.skill||'عام'});const moved=reconcileStats();if(moved){save(KEYS.stats,qStats);save(KEYS.statsArch,statsArchive)}restoreExamState();renderDashboard();setTimeout(function(){pullLatestBank(false)},400)}
+$('excelFile').addEventListener('change',importExcel);
+$('questionText').setAttribute('dir','auto');
+document.addEventListener('click',e=>{const p=e.target.closest('[data-practice]');if(p){const[a,bv]=String(p.dataset.practice).split('|');const o={mode:'adaptive',count:10};if(a==='unit')o.unit=decodeURIComponent(bv);else if(a==='skill')o.skill=decodeURIComponent(bv);else if(a==='type')o.type=decodeURIComponent(bv);startQuiz(o);return}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-skill]');if(b)startQuiz({mode:'adaptive',skill:b.dataset.skill})});
+/* ==================== اختبار الترم: ورقة كاملة على مواصفات آخر الترم ==================== */
+/* ==================== اختبار الترم: 17 سؤالًا، 30 درجة، ساعتان ==================== */
+const TERM={minutes:120,marks:30,items:17,key:K('exam'),
+ mix:[{type:'mcq',count:6,marks:1,label:'اختيار من متعدد'},
+      {type:'tf',count:3,marks:1,label:'صح أو خطأ'},
+      {type:'short',count:4,marks:2,label:'إجابة قصيرة'},
+      {type:'steps',count:2,marks:3,label:'سؤال بخطوات'},
+      {type:'proof',count:1,marks:4,label:'برهان'},
+      {type:'image',count:1,marks:3,label:'شكل هندسي'}]};
+let exam=null,examTimer=null,termDraft=null;
+
+function termPools(){
+ const pools={};
+ bank.forEach(q=>{const u=unitKey(q.unit);if(UNIT_KEYS.indexOf(u)<0)return;(pools[q.type]=pools[q.type]||[]).push(q)});
+ return pools;
+}
+function buildTermPaper(){
+ const pools=termPools(),issues=[],sections=[];
+ TERM.mix.forEach((m,si)=>{
+  const avail=(pools[m.type]||[]).filter(q=>q.type!=='image'||((q.marks||[]).length>=2));
+  if(avail.length<m.count){issues.push('البنك به '+avail.length+' سؤال «'+m.label+'» والورقة تحتاج '+m.count+'.');return}
+  const used={};UNIT_KEYS.forEach(u=>used[u]=0);
+  const picked=[];
+  shuffle(avail).forEach(q=>{if(picked.length>=m.count)return;const u=unitKey(q.unit);const cap=Math.ceil(m.count/UNIT_KEYS.length)+1;if((used[u]||0)>=cap)return;picked.push(q);used[u]=(used[u]||0)+1});
+  if(picked.length<m.count)shuffle(avail).forEach(q=>{if(picked.length<m.count&&picked.indexOf(q)<0)picked.push(q)});
+  sections.push({key:'s'+(si+1),title:'س'+(si+1)+' — '+m.label,type:m.type,marks:m.count*m.marks,
+   items:picked.map((q,i)=>({key:'s'+(si+1)+'i'+(i+1),qid:q.id,type:q.type,unit:unitKey(q.unit),marks:m.type==='image'?Math.max(1,(q.marks||[]).length):m.marks,q}))});
+ });
+ if(issues.length)return {ok:false,issues};
+ const total=sections.reduce((a,s)=>a+s.marks,0);
+ const count=sections.reduce((a,s)=>a+s.items.length,0);
+ if(total!==TERM.marks||count!==TERM.items)return {ok:false,issues:['مجموع الورقة '+count+' سؤالًا و'+total+' درجة، والمطلوب '+TERM.items+' سؤالًا و'+TERM.marks+' درجة.']};
+ return {ok:true,issues:[],paper:{sections,total,count,createdAt:Date.now()}};
+}
+function termUnitTotals(paper){
+ const o={};UNIT_KEYS.forEach(u=>o[u]=0);
+ paper.sections.forEach(s=>s.items.forEach(it=>{o[it.unit]=(o[it.unit]||0)+it.marks}));
+ return o;
+}
+function prepareTermCard(){
+ const box=$('termReady'),btn=$('termStart'),res=$('termResume'),sum=$('termSummary');
+ if(!box||!btn)return;
+ const r=buildTermPaper();termDraft=r.ok?r.paper:null;
+ if(r.ok){
+  box.innerHTML=`<div class="rounded-xl bg-green-50 border border-green-200 p-3 text-sm leading-7"><b>البنك جاهز لبناء ورقة كاملة.</b><div class="mt-1">${TERM.mix.map(m=>m.count+' × '+m.label+' ('+m.marks+' درجة)').join(' • ')}</div><div class="mt-1">الإجمالي: <b>${TERM.marks}</b> درجة في <b>${TERM.items}</b> سؤالًا.</div></div>`;
+  btn.disabled=false;btn.classList.remove('opacity-50');
+  if(sum)sum.textContent='جاهز: '+TERM.marks+' درجة • '+TERM.minutes/60+' ساعة';
+ }else{
+  box.innerHTML=`<div class="rounded-xl bg-red-50 border border-red-200 p-3 text-sm leading-7"><b>البنك الحالي لا يكفي لبناء ورقة الترم.</b><ul class="list-disc pr-5 mt-1">${r.issues.map(i=>'<li>'+escapeHTML(i)+'</li>').join('')}</ul><p class="mt-1">لن يُنشئ التطبيق ورقة ناقصة. ارفع البنك من زر «تحديث بنك Excel» ثم أعد المحاولة.</p></div>`;
+  btn.disabled=true;btn.classList.add('opacity-50');
+  if(sum)sum.textContent='البنك غير مكتمل';
+ }
+ if(res){
+  if(exam&&!exam.submitted){res.classList.remove('hide');res.innerHTML=`<button onclick="resumeExam()" class="btn w-full bg-amber-400 hover:bg-amber-300 text-teal-dark font-black py-3 rounded-xl">⏳ استئناف الورقة الجارية</button>`}
+  else if(exam&&exam.submitted&&exam.result){res.classList.remove('hide');res.innerHTML=`<button onclick="showView('examResult')" class="btn w-full border border-teal-300 text-teal-dark font-black py-3 rounded-xl">عرض نتيجة آخر اختبار ترم</button>`}
+  else{res.classList.add('hide');res.innerHTML=''}
+ }
+}
+function openTermExam(){showView('setup');prepareTermCard();setTimeout(()=>{const c=$('termCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},80)}
+function startTermExam(){
+ if(!termDraft){prepareTermCard()}
+ if(!termDraft){notify('البنك الحالي لا يكفي لبناء ورقة الترم.');return}
+ if(exam&&!exam.submitted&&!confirm('لديك ورقة جارية. هل تريد إلغاءها وبدء ورقة جديدة؟'))return;
+ exam={paper:termDraft,index:0,answers:{},startedAt:Date.now(),deadline:Date.now()+TERM.minutes*60000,submitted:false,result:null};
+ saveExamState();showView('exam');renderExam();startExamTimer();
+}
+function resumeExam(){if(!exam)return;if(exam.submitted){showView('examResult');if(exam.result)renderExamResult(exam.result,false);return}showView('exam');renderExam();startExamTimer()}
+function examItems(){const out=[];if(!exam)return out;(exam.paper.sections||[]).forEach(s=>s.items.forEach(it=>out.push(it)));return out}
+function examCurrent(){const a=examItems();return a[exam.index]||a[0]}
+function isAnswered(it){
+ const a=exam&&exam.answers?exam.answers[it.key]:undefined;
+ if(a===undefined||a===null)return false;
+ if(it.type==='image'||it.type==='steps')return Array.isArray(a)&&(it.q?.marks||[]).length>0&&(it.q.marks||[]).every(m=>String((a.find(x=>Number(x.n)===m.n)||{}).v||'').trim()!=='');
+ if(it.type==='mcq'||it.type==='tf')return a!==''&&a!==undefined&&a!==null;
+ return String(a||'').trim()!=='';
+}
+function answeredCount(){return examItems().filter(isAnswered).length}
+function saveExamState(){
+ try{
+  if(!exam){localStorage.removeItem(TERM.key);return}
+  const copy=JSON.parse(JSON.stringify(exam));
+  copy.paper.sections.forEach(s=>s.items.forEach(it=>{delete it.q}));
+  if(copy.result)copy.result=null;
+  localStorage.setItem(TERM.key,JSON.stringify(copy));
+ }catch(e){}
+}
+function restoreExamState(){
+ try{
+  const raw=localStorage.getItem(TERM.key);
+  if(!raw||exam)return;
+  const st=JSON.parse(raw);
+  if(!st||!st.paper||!st.paper.sections)return;
+  const byId=new Map(bank.map(q=>[String(q.id),q]));
+  let ok=true;
+  st.paper.sections.forEach(s=>s.items.forEach(it=>{const q=byId.get(String(it.qid));if(!q){ok=false}else it.q=q}));
+  if(!ok){localStorage.removeItem(TERM.key);return}
+  exam=st;
+  if(!exam.submitted&&Date.now()>=exam.deadline){submitExam(true,true)}
+ }catch(e){}
+}
+function fmtClock(ms){const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function startExamTimer(){
+ clearInterval(examTimer);
+ const tick=()=>{
+  if(!exam||exam.submitted){clearInterval(examTimer);examTimer=null;return}
+  const left=Math.max(0,exam.deadline-Date.now());
+  const c=$('examClock');
+  if(c){c.textContent=fmtClock(left);c.style.color=left<10*60000?'#dc2626':'#043A3B'}
+  const bar=$('examClockBar');
+  if(bar)bar.style.width=(left/(TERM.minutes*60000)*100)+'%';
+  if(left<=0){submitExam(true)}
+ };
+ tick();examTimer=setInterval(tick,1000);
+}
+function examChanged(){saveExamState();renderExamNav();renderExamAnswered()}
+function renderExamAnswered(){
+ const n=answeredCount(),t=examItems().length;
+ if($('examAnswered'))$('examAnswered').textContent=n;
+ if($('examCount'))$('examCount').textContent=t;
+}
+function renderExamNav(){
+ const el=$('examNav');if(!el||!exam)return;
+ const all=examItems(),parts=[];
+ exam.paper.sections.forEach(sec=>{
+  const chips=sec.items.map(it=>{const i=all.indexOf(it),done=isAnswered(it);
+   const cls=i===exam.index?'bg-amber-300 border-amber-500 text-teal-dark':(done?'bg-teal-primary border-teal-primary text-white':'bg-white border-slate-300 text-slate-500');
+   return `<button type="button" data-i="${i}" title="${escapeHTML(sec.title)}" class="w-9 h-9 rounded-lg text-sm font-bold border ${cls}">${i+1}</button>`}).join('');
+  parts.push(`<div class="w-full"><div class="text-xs font-bold muted mb-1">${escapeHTML(sec.title.split(':')[0])} • ${sec.marks} درجات</div><div class="flex flex-wrap gap-1.5">${chips}</div></div>`);
+ });
+ el.innerHTML=parts.join('');
+ el.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>gotoExamItem(Number(b.dataset.i))));
+}
+function gotoExamItem(i){
+ const n=examItems().length;
+ if(i<0||i>=n)return;
+ exam.index=i;saveExamState();renderExam();
+}
+function renderExam(){
+ const it=examCurrent();if(!it||!it.q)return;
+ const sec=exam.paper.sections.find(s=>s.items.indexOf(it)>=0)||{title:'',marks:0};
+ const all=examItems(),q=it.q;
+ if($('examSection'))$('examSection').textContent=sec.title+' • '+sec.marks+' درجات';
+ if($('examItemNo'))$('examItemNo').textContent='السؤال '+(exam.index+1)+' من '+all.length;
+ if($('examItemMarks'))$('examItemMarks').textContent=it.marks+' درجة';
+ if($('examText'))$('examText').innerHTML=mathHTML(q.question||'');
+ const area=$('examArea');
+ if(q.type==='image'||q.type==='steps'){
+  const saved=Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[];
+  const rows=(q.marks||[]).map(m=>{const v=String((saved.find(x=>Number(x.n)===m.n)||{}).v||'');
+   return `<div class="grid grid-cols-[46px_1fr] gap-3 items-start"><span class="w-11 h-11 shrink-0 rounded-xl bg-teal-dark text-white font-black flex items-center justify-center">${m.n}</span><div><div class="font-bold text-sm leading-6">${m.prompt?mathHTML(m.prompt):('الخطوة '+m.n)}</div><input data-mark="${m.n}" value="${escapeHTML(v)}" dir="auto" class="mt-1 w-full border border-slate-300 rounded-xl p-3 text-lg" placeholder="إجابة ${m.n}"></div></div>`}).join('');
+  const fig=q.type==='image'?`<figure class="bg-slate-50 border border-slate-200 rounded-2xl p-2"><img src="${escapeHTML(q.image)}" alt="الشكل" class="w-full max-h-[560px] object-contain rounded-xl bg-white"><figcaption class="text-xs muted p-2 text-center">الشكل • ${(q.marks||[]).length} عناصر مرقّمة</figcaption></figure>`:'';
+  area.innerHTML=fig+`<div class="space-y-3">${rows}</div>`;
+  area.querySelectorAll('[data-mark]').forEach(inp=>inp.addEventListener('input',()=>{
+   const cur=(Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[]).filter(x=>Number(x.n)!==Number(inp.dataset.mark));
+   cur.push({n:Number(inp.dataset.mark),v:inp.value});exam.answers[it.key]=cur;examChanged();
+  }));
+ }else if(q.type==='mcq'||q.type==='tf'){
+  const opts=q.type==='mcq'?q.options.map((v,i)=>({v,idx:i})).filter(x=>x.v):[{v:'صح',idx:true},{v:'خطأ',idx:false}];
+  const saved=exam.answers[it.key];
+  area.innerHTML=opts.map((o,i)=>`<button type="button" data-value="${String(o.idx)}" class="choice w-full text-right rounded-xl p-4 flex gap-3 items-center ${String(saved)===String(o.idx)?'selected':''}"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${q.type==='mcq'?'ABCD'[o.idx]:i+1}</span><span>${autoMath(o.v)}</span></button>`).join('');
+  area.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+   area.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+   exam.answers[it.key]=q.type==='mcq'?Number(b.dataset.value):b.dataset.value==='true';examChanged();
+  }));
+ }else{
+  const saved=String(exam.answers[it.key]||'');
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">${q.type==='proof'?'اكتب البرهان':'اكتب إجابتك'}</label><textarea id="examShort" dir="auto" rows="${q.type==='proof'?6:2}" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="اكتب الإجابة هنا...">${escapeHTML(saved)}</textarea>`;
+  $('examShort').addEventListener('input',e=>{exam.answers[it.key]=e.target.value;examChanged()});
+ }
+ if($('examPrev'))$('examPrev').disabled=exam.index===0;
+ if($('examNext')){
+  $('examNext').textContent=exam.index===all.length-1?'تسليم الورقة ←':'السؤال التالي ←';
+  $('examNext').onclick=()=>{if(exam.index===all.length-1)submitExam(false);else gotoExamItem(exam.index+1)};
+ }
+ renderExamNav();renderExamAnswered();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function stripAl(s){return normAr(s).replace(/(^|\s)ال(?=\S)/g,'$1')}
+function shortMarks(q,given){
+ const g=stripAl(given||'');if(!g)return 0;
+ const cands=[q.answerText].concat(q.accepted||[]).flatMap(x=>splitAlternatives(x)).map(stripAl).filter(Boolean);
+ if(cands.some(c=>c===g))return 2;
+ const gw=g.split(' ').filter(Boolean);
+ const close=cands.some(c=>{
+  if(c.length>=3&&g.length>=3&&(c.indexOf(g)>=0||g.indexOf(c)>=0))return true;
+  const cw=c.split(' ').filter(w=>w.length>=3);
+  if(!cw.length)return false;
+  const hits=cw.filter(w=>gw.indexOf(w)>=0).length;
+  return hits/cw.length>=0.6;
+ });
+ return close?1:0;
+}
+function termGradeItem(it,ans){
+ const q=it.q;
+ if(q.type==='image'||q.type==='steps'){
+  const g=markGrade(q,Array.isArray(ans)?ans:[]);
+  return {marks:g.rows.filter(r=>r.ok).length,total:it.marks,rows:g.rows};
+ }
+ if(q.type==='mcq'){const ok=Number(ans)===q.answerIndex;return {marks:ok?1:0,total:it.marks,ok}}
+ if(q.type==='tf'){const ok=ans===q.answer;return {marks:ok?1:0,total:it.marks,ok}}
+ if(q.type==='proof')return {marks:0,total:it.marks,essay:true};
+ const m=shortMarks(q,ans);return {marks:m,total:it.marks};
+}
+function termModel(it){
+ const q=it.q;
+ if(q.type==='image'||q.type==='steps')return (q.marks||[]).map(m=>'('+m.n+') '+((q.itemAnswers[m.n]||[]).join(' / '))).join('   ');
+ if(q.type==='mcq')return q.options&&q.options[q.answerIndex]?('('+'ABCD'[q.answerIndex]+') '+q.options[q.answerIndex]):'';
+ const base=q.answerText||'';
+ const acc=(q.accepted||[]).filter(Boolean);
+ return base+(acc.length?'  •  بدائل مقبولة: '+acc.join(' / '):'');
+}
+function termYourAnswer(it,ans){
+ if(it.type==='image'||it.type==='steps')return (it.q.marks||[]).map(m=>'('+m.n+') '+String(((Array.isArray(ans)?ans:[]).find(x=>Number(x.n)===m.n)||{}).v||'—')).join('   ');
+ if(it.type==='mcq')return Number.isFinite(Number(ans))&&ans!==undefined&&ans!==''?(it.q.options[Number(ans)]||'—'):'—';
+ if(it.type==='tf')return ans===true?'صح':ans===false?'خطأ':'—';
+ return String(ans||'').trim()||'—';
+}
+function gradeTermExam(){
+ const rows=examItems().map(it=>{const a=exam.answers[it.key];return {it,a,g:termGradeItem(it,a)}});
+ const score=rows.reduce((s,r)=>s+r.g.marks,0);
+ const bySec=exam.paper.sections.map(sec=>{
+  const rs=rows.filter(r=>sec.items.indexOf(r.it)>=0);
+  return {title:sec.title,marks:sec.marks,earned:rs.reduce((s,r)=>s+r.g.marks,0),count:rs.length};
+ });
+ const byUnit=UNIT_KEYS.map(u=>{
+  const rs=rows.filter(r=>r.it.unit===u);
+  return {unit:u,earned:rs.reduce((s,r)=>s+r.g.marks,0),total:rs.reduce((s,r)=>s+r.g.total,0)};
+ });
+ return {rows,score,bySec,byUnit,when:new Date().toLocaleString('ar-EG-u-nu-latn'),auto:false};
+}
+function submitExam(auto,silent){
+ if(!exam||exam.submitted)return;
+ const left=Math.max(0,exam.deadline-Date.now());
+ const missing=examItems().filter(it=>!isAnswered(it)).length;
+ if(!auto){
+  const msg=missing?('لديك '+missing+' سؤالًا بلا إجابة كاملة. هل تريد تسليم الورقة الآن؟ لن تظهر أي إجابة إلا بعد التسليم.'):'هل تريد تسليم ورقة اختبار الترم الآن؟';
+  if(!confirm(msg))return;
+ }
+ clearInterval(examTimer);examTimer=null;
+ exam.submitted=true;exam.submittedAt=Date.now();
+ const res=gradeTermExam();
+ res.auto=!!auto;res.missing=missing;res.leftMs=left;
+ exam.result=res;
+ try{localStorage.removeItem(TERM.key)}catch(e){}
+ // تسجيل المحاولة في السجل والإحصاءات
+ history.unshift({date:new Date().toLocaleString('ar-EG-u-nu-latn'),ts:Date.now(),total:examItems().length,correct:res.rows.filter(r=>r.g.marks===r.g.total).length,percent:Math.round(res.score/TERM.marks*100),mode:'term',score:res.score,outOf:TERM.marks,earned:res.score,marks:TERM.marks});
+ history=history.slice(0,100);save(KEYS.history,history);
+ res.rows.forEach(r=>recordAttempt(r.it.qid,r.g.total?r.g.marks/r.g.total:0));
+ save(KEYS.stats,qStats);
+ if(auto&&!silent)notify('انتهى وقت الورقة وتم تسليمها تلقائيًا.');
+ renderExamResult(res,auto);
+ if(!silent)showView('examResult');
+}
+function examSelfGrade(itemKey,ok){
+ if(!exam||!exam.result)return;
+ const row=exam.result.rows.find(r=>r.it.key===itemKey);if(!row)return;
+ const old01=row.g.total?row.g.marks/row.g.total:0;
+ row.g={...row.g,marks:ok?row.it.marks:0,total:row.it.marks,self:true};
+ const new01=row.g.total?row.g.marks/row.g.total:0;
+ if(new01!==old01){unrecordAttempt(row.it.qid,old01);recordAttempt(row.it.qid,new01);save(KEYS.stats,qStats)}
+ const score=exam.result.rows.reduce((s,r)=>s+r.g.marks,0);
+ exam.result.score=score;
+ exam.result.bySec=exam.paper.sections.map(sec=>{const rs=exam.result.rows.filter(r=>sec.items.indexOf(r.it)>=0);return {title:sec.title,marks:sec.marks,earned:rs.reduce((s,r)=>s+r.g.marks,0),count:rs.length}});
+ exam.result.byUnit=UNIT_KEYS.map(u=>{const rs=exam.result.rows.filter(r=>r.it.unit===u);return {unit:u,earned:rs.reduce((s,r)=>s+r.g.marks,0),total:rs.reduce((s,r)=>s+r.g.total,0)}});
+ if(history[0]&&history[0].mode==='term'){history[0].score=score;history[0].percent=Math.round(score/TERM.marks*100);history[0].earned=score;save(KEYS.history,history)}
+ saveExamState();
+ renderExamResult(exam.result,false);
+}
+function renderExamResult(res,auto){
+ if(!res)return;
+ const pct=Math.round(res.score/TERM.marks*100);
+ if($('termScore'))$('termScore').textContent=res.score;
+ if($('termPercent'))$('termPercent').textContent=pct+'%';
+ if($('termResultSummary'))$('termResultSummary').textContent=(auto?'انتهى وقت الساعتين وتم تسليم الورقة تلقائيًا. ':'')+(pct>=90?'ممتاز! أداء على مستوى الورقة الرسمية.':pct>=75?'جيد جدًا. راجع الأسئلة التي فقدت فيها درجات.':pct>=50?'بداية مقبولة، تحتاج مراجعة الوحدات الأضعف.':'راجع النموذج أدناه ثم أعد المحاولة.');
+ if($('termSections'))$('termSections').innerHTML=res.bySec.map(s=>`<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(s.title)}</span><span>${s.earned}/${s.marks}</span></div><div class="progress mt-2"><span style="width:${s.marks?Math.round(s.earned/s.marks*100):0}%"></span></div><div class="text-xs muted mt-1">${s.count} سؤال</div></div>`).join('');
+ if($('termUnits'))$('termUnits').innerHTML=`<div class="grid sm:grid-cols-2 gap-3">${res.byUnit.map(u=>`<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(unitLong(u.unit))}</span><span>${u.earned}/${u.total}</span></div><div class="text-xs muted mt-1">${u.total} درجة في الورقة</div></div>`).join('')}</div>`;
+ if($('termReview')){
+  $('termReview').innerHTML=`<h3 class="font-black text-lg text-teal-dark mt-2">تصحيح كل سؤال</h3>`+res.rows.map((r,i)=>{
+   const it=r.it,g=r.g,full=g.marks===g.total,none=g.marks===0;
+   const essayItem=isEssayQ(it.q);
+   const tone=(essayItem&&!g.self)?'bg-amber-50 border-amber-200':full?'bg-green-50 border-green-200':none?'bg-red-50 border-red-200':'bg-amber-50 border-amber-200';
+   const gradeHtml=essayItem?`<div class="mt-2 flex flex-wrap gap-2 items-center"><span class="text-xs font-bold">${g.self?'قيّمت إجابتك بنفسك':'سؤال مقالي: لم يُصحَّح آليًا — قيّم إجابتك مقابل النموذج'}</span><button onclick="examSelfGrade('${it.key}',true)" class="btn bg-green-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">إجابتي صحيحة ✓</button><button onclick="examSelfGrade('${it.key}',false)" class="btn bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">غير صحيحة ✕</button></div>`:'';
+   const rowsHtml=(it.type==='image'||it.type==='steps')&&g.rows?`<div class="mt-2 space-y-1">${g.rows.map(x=>`<div class="text-sm ${x.ok?'text-green-800':'text-red-700'}"><b>(${x.n})</b> ${x.ok?'✓':'✕'} إجابتك: ${escapeHTML(x.given||'—')} • الصحيح: ${escapeHTML((x.accepted||[]).join(' / '))}</div>`).join('')}</div>`:'';
+   return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>سؤال ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${g.marks}/${g.total}</span></div><div class="mt-1 font-bold" dir="auto">${escapeHTML(it.q.question||'')}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="صورة السؤال" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}<div class="mt-2 text-sm" dir="auto"><b>إجابتك:</b> ${escapeHTML(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>الإجابة النموذجية:</b> ${escapeHTML(termModel(it))}</div>${gradeHtml}${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">توضيح: ${escapeHTML(it.q.explanation)}</div>`:''}</div>`;
+  }).join('');
+ }
+}
+function leaveExam(){
+ if(!exam)return;
+ if(!confirm('هل تريد الخروج من ورقة اختبار الترم بدون تسليم؟ سيتم إلغاء إجاباتك في هذه الورقة.'))return;
+ clearInterval(examTimer);examTimer=null;exam=null;
+ try{localStorage.removeItem(TERM.key)}catch(e){}
+ showView('dashboard');
+}
+function renderExamResume(){
+ const el=$('examResume');if(!el)return;
+ if(!exam){el.classList.add('hide');el.innerHTML='';return}
+ el.classList.remove('hide');
+ if(exam.submitted&&exam.result){
+  const pct=Math.round(exam.result.score/TERM.marks*100);
+  el.innerHTML=`<div class="glass rounded-2xl p-4 border-2 border-teal-300 flex flex-wrap items-center justify-between gap-3"><div class="text-sm font-bold">📄 آخر اختبار ترم: <b>${exam.result.score}/${TERM.marks}</b> (${pct}%)</div><button onclick="showView('examResult')" class="btn bg-teal-primary text-white font-black px-4 py-2 rounded-xl">عرض النتيجة</button></div>`;
+ }else{
+  el.innerHTML=`<div class="glass rounded-2xl p-4 border-2 border-amber-300 flex flex-wrap items-center justify-between gap-3"><div class="text-sm font-bold">⏳ لديك ورقة اختبار ترم لم تُسلَّم بعد — الوقت المتبقي <span class="ltr font-outfit">${fmtClock(exam.deadline-Date.now())}</span></div><button onclick="resumeExam()" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-4 py-2 rounded-xl">استئناف الورقة</button></div>`;
+ }
+}
+
+function openSumHash(){
+ const m=location.hash.match(/^#summaries(?:\/([a-z0-9]+))?/i);
+ if(!m)return false;
+ if(m[1]){const l=(window.SUMMARIES||[]).find(x=>x.id===String(m[1]).toLowerCase());
+  if(l){sumState={view:'lesson',unit:l.unit,id:l.id};showView('summaries');return true}}
+ openSummaries();return true;
+}
+window.addEventListener('hashchange',function(){openSumHash()});
+window.addEventListener('load',function(){setTimeout(function(){if(location.hash.indexOf('#summaries')===0)openSumHash()},400)});
+
+/* ================= ملخصات الدروس ================= */
+let sumState={view:'units',unit:0,id:null};
+function openSummaries(){sumState={view:'units',unit:0,id:null};showView('summaries')}
+function sumLessonsOf(u){return (window.SUMMARIES||[]).filter(x=>x.unit===u)}
+function sumBackToUnits(){sumState={view:'units',unit:0,id:null};renderSummaries()}
+function sumOpenUnit(u){sumState={view:'lessons',unit:u,id:null};renderSummaries()}
+function sumOpenLesson(id){sumState={view:'lesson',unit:sumState.unit,id:id};renderSummaries()}
+function renderSummaries(){
+ const unitsEl=$('sumUnits'),lessonsEl=$('sumLessons'),pageEl=$('sumPage');
+ if(!unitsEl||!lessonsEl||!pageEl)return;
+ const data=window.SUMMARIES||[];
+ if(!data.length){unitsEl.classList.remove('hide');lessonsEl.classList.add('hide');pageEl.classList.add('hide');
+  unitsEl.innerHTML='<div class="glass rounded-2xl p-5 muted text-sm">لم تُضَف الملخصات بعد.</div>';return}
+ const v=sumState.view;
+ unitsEl.classList.toggle('hide',v!=='units');
+ lessonsEl.classList.toggle('hide',v!=='lessons');
+ pageEl.classList.toggle('hide',v!=='lesson');
+ if(v==='units')renderSumUnits();
+ else if(v==='lessons')renderSumLessons();
+ else renderSumLesson();
+}
+function renderSumUnits(){
+ const el=$('sumUnits'),data=window.SUMMARIES||[];
+ let h='<div class="hero rounded-3xl p-6 sm:p-8 text-white"><h1 class="text-2xl sm:text-3xl font-black">📖 ملخصات الدروس</h1><p class="text-teal-50 text-sm leading-7 mt-2">ملخص لكل درس من دروس الترم الأول السبعة عشر، مكتوب من كتاب الطالب: النقاط الأساسية، والقوانين، والأمثلة المحلولة، وأكثر الأسئلة المتوقعة، مع نطاق صفحات الدرس في الكتاب وزر طباعة.</p></div>';
+ h+='<div class="grid sm:grid-cols-2 gap-4 mt-4">';
+ UNITS.forEach((u,i)=>{
+  const ls=sumLessonsOf(i+1);
+  h+='<button onclick="sumOpenUnit('+(i+1)+')" class="glass rounded-2xl p-5 text-right hover:bg-teal-bg transition">'+
+   '<div class="text-xs font-bold text-teal-primary">'+escapeHTML(u.key)+'</div>'+
+   '<div class="font-black text-lg text-teal-dark mt-1 leading-7">'+escapeHTML(u.title)+'</div>'+
+   '<div class="text-sm muted mt-2">'+ls.length+' دروس</div>'+
+   '<div class="text-sm font-bold text-teal-primary mt-3">اختر الدرس ←</div></button>';
+ });
+ h+='</div>';
+ el.innerHTML=h;
+}
+function renderSumLessons(){
+ const el=$('sumLessons'),u=UNITS[sumState.unit-1],ls=sumLessonsOf(sumState.unit);
+ let h='<button onclick="sumBackToUnits()" class="text-sm font-bold text-teal-primary underline">→ كل الوحدات</button>'+
+  '<h1 class="text-2xl font-black text-teal-dark mt-2">'+escapeHTML(u.key)+' — '+escapeHTML(u.title)+'</h1>'+
+  '<p class="text-sm muted mt-1">اختر الدرس لعرض ملخصه وطباعته.</p><div class="space-y-3 mt-4">';
+ ls.forEach(l=>{
+  h+='<button onclick="sumOpenLesson(\''+l.id+'\')" class="w-full text-right glass rounded-2xl p-4 hover:bg-teal-bg transition flex flex-wrap items-center justify-between gap-2">'+
+   '<span><span class="block font-black text-teal-dark">'+escapeHTML(l.fullTitle)+'</span>'+
+   '<span class="block text-xs muted mt-1">صفحات الكتاب: '+escapeHTML(l.pages)+'</span></span>'+
+   '<span class="tag">'+l.sections.length+' أقسام · '+l.questions.length+' سؤالًا متوقعًا · 📊 '+((l.tables||[]).length)+' جدول · '+((l.figs||[]).length)+' رسم</span></button>';
+ });
+ h+='</div>';
+ el.innerHTML=h;
+}
+function sumZoom(){try{return localStorage.getItem(K('sum_zoom'))==='1'}catch(e){return false}}
+function sumToggleZoom(){try{localStorage.setItem(K('sum_zoom'),sumZoom()?'0':'1')}catch(e){}renderSumLesson()}
+function sumExtras(l,idx){const out=[];['tables','figs'].forEach(k=>(l[k]||[]).forEach(x=>{const af=(x.after===undefined||x.after===null)?null:x.after;if(af===idx)out.push([k,x])}));return out}
+function sumFigHTML(kind,x){
+ const cap='<figcaption class="sum-fig-cap">'+escapeHTML(x.title||'')+'</figcaption>';
+ const note=x.note?'<div class="sum-fig-note">'+escapeHTML(x.note)+'</div>':'';
+ if(kind==='tables'){
+  const head='<thead><tr>'+(x.head||[]).map(c=>'<th>'+escapeHTML(c)+'</th>').join('')+'</tr></thead>';
+  const body='<tbody>'+(x.rows||[]).map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+escapeHTML((x.head||[])[i]||'')+'"'+(i===0?' class="sum-tbl-k"':'')+'>'+escapeHTML(c)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  return '<figure class="sum-fig sum-tbl-fig">'+cap+'<div class="sum-tbl-wrap"><table class="sum-tbl">'+head+body+'</table></div>'+note+'</figure>';
+ }
+ if(x.kind==='img'){
+  const src=String(x.src||'');
+  if(!src)return '';
+  return '<figure class="sum-fig sum-img-fig">'+cap+'<img class="sum-fig-img" src="'+escapeHTML(src)+'" alt="'+escapeHTML(x.title||'')+'" loading="lazy">'+note+'</figure>';
+ }
+ if(x.kind==='bars'){
+  const series=x.series||[{name:''}];
+  let max=x.max||1;(x.rows||[]).forEach(r=>(r.vals||[]).forEach(v=>{if((v.v||0)>max)max=v.v}));
+  const legend=series.length>1?'<div class="sum-bars-legend">'+series.map((sr,i)=>'<span><i class="bg-b'+(i%2)+'"></i>'+escapeHTML(sr.name)+'</span>').join('')+'</div>':'';
+  const rows=(x.rows||[]).map(r=>{
+   const lines=(r.vals||[]).map((v,i)=>{
+    const w=Math.max(1,Math.round((v.v||0)/max*100));
+    const pre=series.length>1&&series[i%2]?escapeHTML(series[i%2].name)+': ':'';
+    return '<div class="sum-bar-line"><div class="sum-bar bg-b'+(i%2)+'" style="width:'+w+'%"></div><span class="sum-bar-val">'+pre+escapeHTML(v.text||'')+'</span></div>';
+   }).join('');
+   return '<div class="sum-bar-row"><span class="sum-bar-label">'+escapeHTML(r.label||'')+'</span><div class="sum-bar-track">'+lines+'</div></div>';
+  }).join('');
+  return '<figure class="sum-fig sum-bars-fig">'+cap+legend+'<div class="sum-bars">'+rows+'</div>'+note+'</figure>';
+ }
+ if(x.kind==='flow'){
+  const steps=(x.steps||[]).map((st,i)=>'<li><span class="sum-flow-n">'+(i+1)+'</span><div><b>'+escapeHTML(st.t||'')+'</b>'+(st.d?'<span class="sum-flow-d">'+escapeHTML(st.d)+'</span>':'')+'</div></li>').join('');
+  return '<figure class="sum-fig sum-flow-fig">'+cap+'<ol class="sum-flow">'+steps+'</ol>'+note+'</figure>';
+ }
+ const br=(x.branches||[]).map(b=>'<div class="sum-tree-branch"><b>'+escapeHTML(b.t||'')+'</b><ul>'+(b.items||[]).map(i=>'<li>'+escapeHTML(i)+'</li>').join('')+'</ul></div>').join('');
+ return '<figure class="sum-fig sum-tree-fig">'+cap+(x.root?'<div class="sum-tree-root">'+escapeHTML(x.root)+'</div>':'')+'<div class="sum-tree-branches">'+br+'</div>'+note+'</figure>';
+}
+function sumFigBlock(l,idx){const ex=sumExtras(l,idx);return ex.length?ex.map(([k,x])=>sumFigHTML(k,x)).join(''):''}
+function renderSumLesson(){
+ const el=$('sumPage'),l=(window.SUMMARIES||[]).find(x=>x.id===sumState.id);
+ if(!l){sumState.view='units';renderSummaries();return}
+ const u=UNITS[l.unit-1],zoom=sumZoom();
+ let h='<div class="flex flex-wrap items-center gap-2 noprint">'+
+  '<button onclick="sumOpenUnit('+l.unit+')" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm">→ '+escapeHTML(u.key)+'</button>'+
+  '<button onclick="sumBackToUnits()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm">كل الوحدات</button>'+
+  '<button onclick="sumToggleZoom()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm" title="تكبير أو تصغير خط الملخص">🔠 '+(zoom?'خط عادي':'خط أكبر')+'</button>'+
+  '<button onclick="window.print()" class="btn bg-teal-primary hover:bg-teal-light text-white font-black px-4 py-2 rounded-xl text-sm mr-auto">🖨 طباعة الملخص</button></div>';
+ h+='<div class="glass rounded-3xl p-5 sm:p-7 mt-3 sum-sheet'+(zoom?' sum-zoom':'')+'">';
+ h+='<div class="sum-print-head border-b-2 border-teal-200 pb-3 mb-4">'+
+  '<div class="text-xs font-bold text-teal-primary">'+escapeHTML(u.key)+' — '+escapeHTML(u.title)+'</div>'+
+  '<h1 class="text-2xl sm:text-3xl font-black text-teal-dark mt-1 leading-tight">'+escapeHTML(l.fullTitle)+'</h1>'+
+  '<div class="flex flex-wrap items-center gap-2 mt-2"><span class="tag" style="background:#FEF3C7;color:#92400E">📄 صفحات الكتاب: '+escapeHTML(l.pages)+'</span>'+
+  '<span class="text-xs muted">ملخص من كتاب الرياضيات — الصف الثاني الإعدادي — الترم الأول 2026/2027</span></div></div>';
+ h+='<p class="sum-lead text-base sm:text-lg leading-8 bg-teal-bg border-r-4 border-teal-primary rounded-xl p-3 mb-4">'+escapeHTML(l.lead)+'</p>';
+ h+=sumFigBlock(l,'lead');
+ l.sections.forEach((sec,si)=>{
+  h+='<div class="sum-sec mt-4"><h2 class="font-black text-xl text-teal-dark">'+escapeHTML(sec.h)+'</h2><ul class="mt-2 space-y-2 text-base sm:text-lg leading-8 list-disc pr-5">'+
+   sec.items.map(it=>'<li>'+escapeHTML(it)+'</li>').join('')+'</ul></div>';
+  h+=sumFigBlock(l,si);
+ });
+ h+=sumFigBlock(l,null);
+ h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">🔑 المصطلحات والمفاهيم</h2><div class="grid sm:grid-cols-2 gap-2 mt-2">'+
+  l.terms.map(t=>'<div class="sum-term border border-teal-200 rounded-xl p-3"><div class="font-black text-teal-primary text-base">'+escapeHTML(t.t)+'</div><div class="text-base leading-7 mt-1">'+escapeHTML(t.d)+'</div></div>').join('')+'</div></div>';
+ h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">❓ أسئلة متوقعة وإجاباتها</h2><div class="space-y-3 mt-2">'+
+  l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3"><div class="font-black text-teal-dark text-base sm:text-lg leading-7">'+(i+1)+'. '+escapeHTML(q.q)+'</div><div class="text-base leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+escapeHTML(q.a)+'</div></div>').join('')+'</div></div>';
+ h+='<div class="text-xs muted mt-5 pt-3 border-t border-slate-200">المحتوى مأخوذ من كتاب الطالب، الرياضيات، الصف الثاني الإعدادي، الفصل الدراسي الأول، صفحات '+escapeHTML(l.pages)+'.</div>';
+ h+='</div>';
+ el.innerHTML=h;
+}
+</script>
+<script>
+'use strict';
+/* ==================== الحسابات المحلية ====================
+   لا Firebase ولا سيرفر ولا إنترنت مطلوب. الحسابات في localStorage تحت sultan-math:users،
+   وكلمة السر تُخزَّن كبصمة SHA-256 لا كنص صريح. الأدوار: teacher (كل شيء) و student
+   (يرى الوحدات المتاحة فقط، وتقدمه محفوظ على حدة). */
+window.__ready=1;
+const g=id=>document.getElementById(id);
+function usersState(){const a=safeParse(localStorage.getItem(KEYS.users),[]);return Array.isArray(a)?a:[]}
+function saveUsers(a){try{localStorage.setItem(KEYS.users,JSON.stringify(a));return true}catch(e){notify('تعذر حفظ الحسابات. مساحة التخزين قد تكون ممتلئة.');return false}}
+function relState(){const o=safeParse(localStorage.getItem(KEYS.release),{});return o&&typeof o==='object'?o:{}}
+function saveRel(o){try{localStorage.setItem(KEYS.release,JSON.stringify(o))}catch(e){}}
+async function hashPw(pw){const b=new TextEncoder().encode(APP_KEY+'|'+String(pw));const d=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function showLogin(){g('login').classList.remove('hide');g('lstatus').classList.add('hide');g('lform').classList.add('hide');g('lsetup').classList.add('hide')}
+function openLogin(){
+ showLogin();
+ if(!usersState().length){g('lsetup').classList.remove('hide')}
+ else{g('lform').classList.remove('hide')}
+}
+window.createTeacher=async()=>{
+ const name=g('su').value.trim(),un=g('suser').value.trim().toLowerCase(),pw=g('spw').value,pw2=g('spw2').value,err=g('serr');
+ err.textContent='';
+ if(!name){err.textContent='اكتب الاسم.';return}
+ if(!/^[a-z0-9._-]{3,20}$/.test(un)){err.textContent='اسم المستخدم حروف إنجليزية وأرقام من 3 إلى 20.';return}
+ if(!pw||pw.length<6){err.textContent='كلمة السر 6 أحرف أو أكثر.';return}
+ if(pw!==pw2){err.textContent='كلمتا السر غير متطابقتين.';return}
+ if(usersState().some(u=>u.username===un)){err.textContent='اسم المستخدم مستخدم بالفعل.';return}
+ const u={id:'u'+Date.now().toString(36),name,username:un,hash:await hashPw(pw),role:'teacher',active:true,createdAt:Date.now()};
+ saveUsers([u]);localStorage.setItem(KEYS.session,u.id);bootUser(u);
+};
+window.doLogin=async()=>{
+ const un=g('lu').value.trim().toLowerCase(),pw=g('lp').value,err=g('lerr');
+ err.textContent='';
+ if(!un||!pw){err.textContent='اكتب اسم المستخدم وكلمة السر';return}
+ const u=usersState().find(x=>x.username===un);
+ if(!u||u.active===false){err.textContent='اسم المستخدم أو كلمة السر غير صحيحة';return}
+ if(await hashPw(pw)!==u.hash){err.textContent='اسم المستخدم أو كلمة السر غير صحيحة';return}
+ localStorage.setItem(KEYS.session,u.id);bootUser(u);
+};
+window.doLogout=()=>{try{localStorage.removeItem(KEYS.session)}catch(e){}location.reload()};
+window.changePw=async()=>{
+ const u=usersState().find(x=>x.id===UID);if(!u)return;
+ const pw=prompt('اكتب كلمة السر الجديدة (6 أحرف أو أكثر)');if(!pw)return;
+ if(pw.length<6){notify('كلمة السر قصيرة.');return}
+ u.hash=await hashPw(pw);saveUsers(usersState().map(x=>x.id===u.id?u:x));notify('تم تغيير كلمة السر.');
+};
+function bootUser(u){
+ bindUser(u.id);
+ window.ROLE=u.role;
+ document.body.classList.remove('role-admin','role-teacher','role-student');
+ document.body.classList.add('role-'+u.role);
+ if(g('who'))g('who').textContent=u.name+' • '+(u.role==='teacher'?'معلم':'طالب');
+ if(g('lp'))g('lp').value='';
+ document.querySelectorAll('[onclick*="excelFile"],[onclick*="downloadTemplate"],[onclick*="clearBank"]').forEach(x=>x.classList.add('teacher-only'));
+ g('login').classList.add('hide');
+ loadBankOnStartup();
+ showView('dashboard');
+}
+window.renderPeople=()=>{
+ const us=usersState().filter(u=>u.role==='student');
+ const rows=us.map(u=>{
+  const h=safeParse(localStorage.getItem(APP_KEY+':u:'+u.id+':history'),[]);
+  const n=Array.isArray(h)?h.length:0,avg=n?(weightedAverage(h)??0):null;
+  return `<tr class="border-t"><td class="py-2">${escapeHTML(u.name)}</td><td dir="ltr">${escapeHTML(u.username)}</td><td>${n}</td><td>${avg===null?'—':avg+'%'}</td><td><button class="btn tag" onclick="toggleU('${u.id}',${u.active!==false})">${u.active!==false?'مفعّل ✓ (إيقاف)':'موقوف (تفعيل)'}</button></td></tr>`}).join('');
+ if(g('pTbl'))g('pTbl').innerHTML=`<tr class="muted"><th class="text-right p-2">الاسم</th><th class="text-right p-2">المستخدم</th><th class="text-right p-2">الاختبارات</th><th class="text-right p-2">المتوسط</th><th class="text-right p-2">الحالة</th></tr>`+(rows||'<tr><td class="py-3 muted" colspan="5">لا توجد حسابات طلاب بعد</td></tr>');
+};
+window.toggleU=(id,a)=>{saveUsers(usersState().map(u=>u.id===id?{...u,active:!a}:u));renderPeople();notify(!a?'تم إيقاف الحساب':'تم تفعيل الحساب')};
+window.addPeople=async()=>{
+ const box=g('pMsg'),lines=g('pBulk').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ if(!lines.length)return;
+ const us=usersState(),bad=[];let ok=0;
+ for(const l of lines){
+  const parts=l.split(/\s*[,،\t]\s*/),name=parts[0],un=(parts[1]||'').toLowerCase(),pw=parts[2];
+  if(!name||!/^[a-z0-9._-]{3,20}$/.test(un)||!pw||pw.length<6){bad.push(l+' ← بيانات غير صالحة');continue}
+  if(us.some(u=>u.username===un)){bad.push(un+' ← الاسم مستخدم بالفعل');continue}
+  us.push({id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,username:un,hash:await hashPw(pw),role:'student',active:true,createdAt:Date.now()});ok++;
+ }
+ saveUsers(us);
+ if(box)box.innerHTML=`تم إنشاء ${ok} حساب.`+(bad.length?'<br>تعذر: '+bad.map(escapeHTML).join('<br>'):'');
+ g('pBulk').value='';renderPeople();
+};
+window.renderRelease=()=>{
+ const rel=relState(),c={};
+ bank.forEach(q=>c[q.unit]=(c[q.unit]||0)+1);
+ const el=g('relList');if(!el)return;
+ el.innerHTML=UNITS.map(u=>{const n=c[u.key]||0;return `<label class="flex items-center justify-between bg-white rounded-xl p-3 border"><span><b>${escapeHTML(u.key+' — '+u.title)}</b> <span class="tag">${n} سؤال</span></span><input type="checkbox" class="w-5 h-5" ${rel[u.key]?'checked':''} data-u="${encodeURIComponent(u.key)}" onchange="setRel(this)"></label>`}).join('');
+};
+window.setRel=el=>{const u=decodeURIComponent(el.dataset.u),v=el.checked;const rel=relState();rel[u]=v;saveRel(rel);notify(v?'تمت إتاحة الوحدة للطلاب':'تم إخفاء الوحدة عن الطلاب')};
+(function(){
+ const us=usersState(),me=us.find(u=>u.id===localStorage.getItem(KEYS.session));
+ if(me&&me.active!==false){bootUser(me)}else{openLogin()}
+})();
+</script>
+</body>
+</html>
