@@ -536,7 +536,11 @@ const BR_CLOSE={'{':'}','(':')','[':']'};
 function mathHTML(v){
  let raw=String(v??'');
  /* مدى رقمي زي «106–111» أو «10 – 20» يُعزل وحدة واحدة، وإلا انقلب ترتيبه في سطر عربي */
- if(raw.indexOf('$')<0)raw=raw.replace(/(\d+(?:\.\d+)?)\s*([\u2013\u2014])\s*(\d+(?:\.\d+)?)/g,function(m){return '$'+m+'$'});
+ if(raw.indexOf('$')<0){
+  raw=raw.replace(/(\d+(?:\.\d+)?)\s*([\u2013\u2014])\s*(\d+(?:\.\d+)?)/g,function(m){return '$'+m+'$'});
+  /* مجموعة مكتوبة بحدها الأدنى ثم شرطة «70 –» تُعزل مثل خلية الجدول تمامًا */
+  raw=raw.replace(/(\d+(?:\.\d+)?)\s*([\u2013\u2014])(?=\s*(?:[\u061f?.,\u060c:)\]\u061b;]|$))/g,function(m){return '$'+m.trim()+'$'});
+ }
  let out='';
  const blocks=[];const bre=/\$\$([^$]+)\$\$/g;let last=0,b;
  while((b=bre.exec(raw))){blocks.push({t:0,v:raw.slice(last,b.index)});blocks.push({t:1,v:b[1]});last=bre.lastIndex}
