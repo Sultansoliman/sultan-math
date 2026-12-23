@@ -278,7 +278,7 @@ input,select,textarea{font-size:16px}
      <div class="flex flex-wrap items-center gap-2 mt-2 text-sm"><span>من</span><select id="unitFrom" class="border border-slate-300 rounded-lg p-2 bg-white"></select><span>إلى</span><select id="unitTo" class="border border-slate-300 rounded-lg p-2 bg-white"></select><button type="button" onclick="applyUnitRange()" class="btn bg-teal-bg text-teal-dark font-bold px-3 py-2 rounded-lg">تحديد النطاق</button><button type="button" onclick="setUnitChecks(true)" class="btn border border-slate-300 px-3 py-2 rounded-lg">الكل</button><button type="button" onclick="setUnitChecks(false)" class="btn border border-slate-300 px-3 py-2 rounded-lg">مسح</button></div>
      <div id="unitChecks" class="flex flex-wrap gap-2 mt-3"></div></div>
     <label class="block"><span class="font-bold text-sm">نوع الاختبار</span><select id="modeFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="custom">عادي (عشوائي)</option><option value="adaptive">تكيفي (يركّز على نقاط ضعفك)</option></select></label>
-    <label class="block"><span class="font-bold text-sm">نوع الأسئلة</span><select id="typeFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل الأنواع</option><option value="mcq">اختيار من متعدد</option><option value="tf">صح أو خطأ</option><option value="short">إجابة قصيرة</option><option value="steps">سؤال بخطوات</option><option value="proof">برهان</option><option value="image">شكل هندسي</option></select></label>
+    <label class="block"><span class="font-bold text-sm">نوع الأسئلة</span><select id="typeFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل الأنواع</option><option value="mcq">اختيار من متعدد</option><option value="tf">صح أو خطأ</option><option value="short">إجابة قصيرة</option><option value="steps">سؤال بخطوات</option><option value="proof">برهان</option><option value="open">مسألة مفتوحة</option><option value="image">شكل هندسي</option></select></label>
     <label class="block"><span class="font-bold text-sm">مستوى الصعوبة</span><select id="diffFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل المستويات</option><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></label>
     <label class="block"><span class="font-bold text-sm">المهارة</span><select id="skillFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل المهارات</option></select></label>
     <label class="block"><span class="font-bold text-sm">حجم الجلسة (بالدرجات)</span><select id="countFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="10" selected>10 درجات — جلسة قصيرة</option><option value="20">20 درجة — جلسة متوسطة</option><option value="30">30 درجة — جلسة كاملة</option><option value="all">كل الأسئلة المتاحة</option></select></label>
@@ -551,7 +551,7 @@ let lastMistakes=[];
 function unitList(){return [...new Set(bank.map(q=>q.unit))]}
 function skillStats(){const o={};bank.forEach(q=>{const k=q.skill||'عام',s=qStats[q.id],x=o[k]||(o[k]={seen:0,correct:0,total:0});x.total++;if(s){x.seen+=s.seen||0;x.correct+=s.correct||0}});return o}
 function normEn(v){let s=String(v??'').toLowerCase().replace(/[’‘`]/g,"'");[["can't","cannot"],["won't","will not"],["shan't","shall not"],["n't"," not"],["'m"," am"],["'re"," are"],["'ve"," have"],["'ll"," will"],["'d"," would"],["'s"," is"]].forEach(([a,b])=>{s=s.split(a).join(b)});return s.replace(/[.,!?;:"“”()\-]/g,' ').replace(/\bcan not\b/g,'cannot').replace(/\s+/g,' ').trim()}
-function typeName(t){return ({mcq:'اختيار من متعدد',tf:'صح أو خطأ',short:'إجابة قصيرة',steps:'سؤال بخطوات',proof:'برهان',image:'شكل هندسي'})[t]||t}
+function typeName(t){return ({mcq:'اختيار من متعدد',tf:'صح أو خطأ',short:'إجابة قصيرة',steps:'سؤال بخطوات',proof:'برهان',open:'مسألة مفتوحة',image:'شكل هندسي'})[t]||t}
 function diffName(d){return ({easy:'سهل',medium:'متوسط',hard:'صعب'})[d]||'متوسط'}
 function loadData(){const c=window.CS;if(c){bank=c.bank||[];history=c.history||[];qStats=c.stats||{};statsArchive=c.statsArchive||{};return}
  const b=safeParse(localStorage.getItem(KEYS.bank),[]),h=safeParse(localStorage.getItem(KEYS.history),[]),st=safeParse(localStorage.getItem(KEYS.stats),{}),ar=safeParse(localStorage.getItem(KEYS.statsArch),{});
@@ -693,6 +693,7 @@ function parseUnit(v){return unitKey(v)}
 function parseDiff(v){let s=norm(v);if(/سهل|easy|beginner/.test(s))return'easy';if(/صعب|متقدم|hard|advanced/.test(s))return'hard';return'medium'}
 function parseType(v,row){
  const s=norm(v);
+ if(/مسالة مفتوحة|مسألة مفتوحة|مساله مفتوحه|مفتوحة|مفتوحه|open/.test(s))return'open';
  if(/برهان|اثبات|إثبات|proof/.test(s))return'proof';
  if(/خطوات|خطوه|خطوة|steps/.test(s))return'steps';
  if(/شكل|اشكال|أشكال|هندسي|رسم|figure|image|svg/.test(s))return'image';
@@ -759,8 +760,8 @@ function parseQuestion(row,idx){
   if(missing.length)return {error:'لا توجد إجابة للخطوة رقم '+missing.join('، ')+' في عمود «إجابات الخطوات»'};
   q.marks=nums.map(n=>({n,prompt:(prompts[n]||[]).join(' / ').trim()}));
   q.itemAnswers=answers;q.score=nums.length;
- }else if(type==='proof'){
-  q.answerText=ansText;if(!q.answerText)return {error:'البرهان يحتاج نموذج إجابة في عمود «الإجابة النموذجية»'};
+ }else if(type==='proof'||type==='open'){
+  q.answerText=ansText;if(!q.answerText)return {error:(type==='open'?'المسألة المفتوحة تحتاج نموذج إجابة في عمود «الإجابة النموذجية»':'البرهان يحتاج نموذج إجابة في عمود «الإجابة النموذجية»')};
  }else if(type==='image'){
   q.image=String(cell(row,'صورة السؤال','رابط الصورة','صورة السؤال (الرابط)','Image URL','Image','image','صورة')||cellLike(row,'صورة السؤال')).trim();
   const marksRaw=String(cell(row,'العناصر المرقّمة على الصورة','العناصر المرقّمة','عناصر الشكل','العناصر','Marks','marks')||cellLike(row,'العناصر المرقّمة')).trim();
@@ -889,7 +890,7 @@ function balancedPick(list,count){
 /* نسبة الموضوعي/الكتابي في جلسات التدريب — تُضبط على أوزان الورقة الرسمية في المرحلة ٥ */
 const PAPER={objShare:50,essayShare:50,essayMarks:2,objMarks:1,defaultMarks:10};
 function isEssayType(t){return ['short','steps','proof'].includes(t)}
-function isEssayQ(q){return !!q&&q.type==='proof'}
+function isEssayQ(q){return !!q&&(q.type==='proof'||q.type==='open')}
 function qMarks(q){if(q.type==='image'||q.type==='steps')return (q.marks||[]).length||3;return isEssayType(q.type)?PAPER.essayMarks:PAPER.objMarks}
 function paperMixPick(list,marksTarget){
  const target=Number(marksTarget)||PAPER.defaultMarks;
@@ -963,8 +964,9 @@ function renderQuestion(){
   area.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(quiz.locked)return;area.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');quiz.currentAnswer=q.type==='mcq'?Number(b.dataset.value):b.dataset.value==='true'}));
  }else if(q.type==='short'){
   area.innerHTML=`<label class="block font-bold text-sm mb-2">اكتب إجابتك</label><textarea id="shortAnswer" dir="auto" rows="1" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="اكتب الإجابة هنا..."></textarea><p class="text-xs muted">تُقبل البدائل المسجلة، وتُقبل الإجابات الرقمية المتكافئة (3/4 = 0.75).</p>`;
- }else if(q.type==='proof'){
-  area.innerHTML=`<label class="block font-bold text-sm mb-2">اكتب البرهان</label><textarea id="shortAnswer" dir="auto" rows="7" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="اكتب خطوات البرهان..."></textarea><div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm leading-7"><b>البرهان يُقيَّم ذاتيًا</b><p class="text-xs mt-1">اكتب برهانك، ثم قارنه بالنموذج وقيّم نفسك بصراحة. التطبيق لا يدّعي تصحيح البرهان آليًا.</p></div>`;
+ }else if(q.type==='proof'||q.type==='open'){
+  const isOpen=q.type==='open',lb=isOpen?'اكتب حلّك':'اكتب البرهان',ph=isOpen?'اكتب حلك هنا...':'اكتب خطوات البرهان...',ttl=isOpen?'المسألة المفتوحة تُقيَّم ذاتيًا':'البرهان يُقيَّم ذاتيًا',hint=isOpen?'اكتب حلك، ثم قارنه بالنموذج وقيّم نفسك بصراحة. المسألة لها أكثر من حل صحيح، فالتطبيق لا يدّعي تصحيحها آليًا.':'اكتب برهانك، ثم قارنه بالنموذج وقيّم نفسك بصراحة. التطبيق لا يدّعي تصحيح البرهان آليًا.';
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">${lb}</label><textarea id="shortAnswer" dir="auto" rows="7" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="${ph}"></textarea><div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm leading-7"><b>${ttl}</b><p class="text-xs mt-1">${hint}</p></div>`;
  }else if(q.type==='steps'){
   const rows=(q.marks||[]).map(m=>`<div class="grid grid-cols-[46px_1fr] gap-3 items-start"><span class="w-11 h-11 shrink-0 rounded-xl bg-teal-dark text-white font-black flex items-center justify-center">${m.n}</span><div><div class="font-bold text-sm leading-6">${m.prompt?mathHTML(m.prompt):'الخطوة '+m.n}</div><input data-mark="${m.n}" dir="auto" class="mt-1 w-full border border-slate-300 rounded-xl p-3 text-lg" placeholder="إجابة الخطوة ${m.n}"></div></div>`).join('');
   area.innerHTML=`<p class="text-xs muted">لكل خطوة درجتها. اكتب إجابة كل خطوة على حدة.</p><div class="space-y-3">${rows}</div>`;
@@ -976,7 +978,7 @@ function renderQuestion(){
 }
 function getCurrentAnswer(q){
  if(q.type==='mcq'||q.type==='tf')return quiz.currentAnswer;
- if(q.type==='short'||q.type==='proof')return $('shortAnswer')?.value.trim()||'';
+ if(q.type==='short'||q.type==='proof'||q.type==='open')return $('shortAnswer')?.value.trim()||'';
  if(q.type==='steps'||q.type==='image')return [...$('answerArea').querySelectorAll('[data-mark]')].map(x=>({n:Number(x.dataset.mark),v:x.value.trim()}));
  return undefined;
 }
@@ -1032,14 +1034,14 @@ function isCorrect(q,a){
  if(q.type==='short'){
   return answerOk(a,[q.answerText].concat(q.accepted||[]));
  }
- if(q.type==='proof')return false;
+ if(q.type==='proof'||q.type==='open')return false;
  return false;
 }
 function answerDisplay(q){
  if(q.type==='image'||q.type==='steps')return (q.marks||[]).map(m=>'('+m.n+') '+((q.itemAnswers[m.n]||[]).join(' / '))).join('   ');
  if(q.type==='mcq')return q.options[q.answerIndex];
  if(q.type==='tf')return q.answer?'صح':'خطأ';
- if(q.type==='short'||q.type==='proof')return q.answerText||'راجع النموذج';
+ if(q.type==='short'||q.type==='proof'||q.type==='open')return q.answerText||'راجع النموذج';
  return '';
 }
 function checkAnswer(){
@@ -1047,10 +1049,11 @@ function checkAnswer(){
  const q=quiz.questions[quiz.index],a=getCurrentAnswer(q);
  const empty=a===undefined||a===''||(Array.isArray(a)&&a.some(x=>x===''||!x||Number.isNaN(x)||x.v===''));
  if(empty){notify('أجب عن السؤال أولًا.');return}
- if(q.type==='proof'){
+ if(q.type==='proof'||q.type==='open'){
+  const isOpen=q.type==='open';
   quiz.pending=true;quiz.pendingAns=a;$('checkBtn').classList.add('hide');
   const fb=$('feedback');fb.className='rounded-2xl p-4 leading-8 bg-amber-50 text-amber-900';
-  fb.innerHTML=`<b>قارن برهانك بالنموذج، ثم قيّم نفسك:</b><div class="mt-1"><b>النموذج:</b> ${mathHTML(answerDisplay(q))}</div><div class="mt-1"><b>برهانك:</b> <span dir="auto">${escapeHTML(a)}</span></div><div class="text-sm mt-1">هل ذكرت الخطوات الأساسية كاملة؟</div><div class="flex gap-2 mt-2"><button onclick="selfGrade(true)" class="btn bg-green-600 text-white font-bold px-4 py-2 rounded-xl">برهاني صحيح ✓</button><button onclick="selfGrade(false)" class="btn bg-red-600 text-white font-bold px-4 py-2 rounded-xl">غير صحيح ✕</button></div>`;
+  fb.innerHTML=`<b>${isOpen?'قارن حلك بالنموذج، ثم قيّم نفسك:':'قارن برهانك بالنموذج، ثم قيّم نفسك:'}</b><div class="mt-1"><b>النموذج:</b> ${mathHTML(answerDisplay(q))}</div><div class="mt-1"><b>${isOpen?'حلك':'برهانك'}:</b> <span dir="auto">${escapeHTML(a)}</span></div><div class="text-sm mt-1">${isOpen?'هل حلّك صحيح ووافقت خطواته النموذج؟':'هل ذكرت الخطوات الأساسية كاملة؟'}</div><div class="flex gap-2 mt-2"><button onclick="selfGrade(true)" class="btn bg-green-600 text-white font-bold px-4 py-2 rounded-xl">${isOpen?'حلّي صحيح ✓':'برهاني صحيح ✓'}</button><button onclick="selfGrade(false)" class="btn bg-red-600 text-white font-bold px-4 py-2 rounded-xl">غير صحيح ✕</button></div>`;
   $('answerArea').querySelectorAll('textarea').forEach(x=>x.disabled=true);return;
  }
  const ok=isCorrect(q,a);
@@ -1079,7 +1082,7 @@ function finalize(q,correct,a,note){
 }
 function nextQuestion(){if(!quiz.locked)return;if(quiz.index<quiz.questions.length-1){quiz.index++;renderQuestion()}else finishQuiz()}
 function finishQuiz(){
- const wt=q=>(q.type==='image'||q.type==='steps')?Math.max(1,(q.marks||[]).length):q.type==='proof'?4:(q.type==='short'?2:1);
+ const wt=q=>(q.type==='image'||q.type==='steps')?Math.max(1,(q.marks||[]).length):(q.type==='proof'||q.type==='open')?4:(q.type==='short'?2:1);
  const marksTotal=quiz.questions.reduce((s,q)=>s+wt(q),0)||1;
  const earned=quiz.answers.reduce((s,x,i)=>{const q=quiz.questions[i]||{};const sc=Number.isFinite(x.score)?x.score/100:(x.correct?1:0);return s+sc*wt(q)},0);
  const correct=quiz.answers.filter(x=>x.correct).length,total=quiz.questions.length,percent=Math.round(earned/marksTotal*100);
@@ -1116,7 +1119,7 @@ let exam=null,examTimer=null,termDraft=null;
 /* درجة السؤال تأتي من بنيته: سؤال الخطوات بعدد عناصره، والإجابة القصيرة بدرجتين */
 function termItemCount(q){if(q.type==='steps'||q.type==='image')return (q.marks||[]).length;if(q.type==='short')return 2;return 1}
 function termEligible(q,b){
- if(q.type==='proof')return false;            /* البرهان يُقيَّم ذاتيًا، فلا يدخل ورقة تُصحَّح آليًا */
+ if(q.type==='proof'||q.type==='open')return false;            /* البرهان والمسألة المفتوحة يُقيَّمان ذاتيًا، فلا يدخلان ورقة تُصحَّح آليًا */
  if(b.types.indexOf(q.type)<0)return false;
  if(b.marks===1)return true;
  if(q.type==='short')return b.marks===2;
@@ -1358,7 +1361,7 @@ function renderExam(){
   }));
  }else{
   const saved=String(exam.answers[it.key]||'');
-  area.innerHTML=`<label class="block font-bold text-sm mb-2">${q.type==='proof'?'اكتب البرهان':'اكتب إجابتك'}</label><textarea id="examShort" dir="auto" rows="${q.type==='proof'?6:2}" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="اكتب الإجابة هنا...">${escapeHTML(saved)}</textarea>`;
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">${q.type==='proof'?'اكتب البرهان':(q.type==='open'?'اكتب حلّك':'اكتب إجابتك')}</label><textarea id="examShort" dir="auto" rows="${(q.type==='proof'||q.type==='open')?6:2}" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="اكتب الإجابة هنا...">${escapeHTML(saved)}</textarea>`;
   $('examShort').addEventListener('input',e=>{exam.answers[it.key]=e.target.value;examChanged()});
  }
  if($('examPrev'))$('examPrev').disabled=exam.index===0;
@@ -1392,7 +1395,7 @@ function termGradeItem(it,ans){
  }
  if(q.type==='mcq'){const ok=Number(ans)===q.answerIndex;return {marks:ok?1:0,total:it.marks,ok}}
  if(q.type==='tf'){const ok=ans===q.answer;return {marks:ok?1:0,total:it.marks,ok}}
- if(q.type==='proof')return {marks:0,total:it.marks,essay:true};
+ if(q.type==='proof'||q.type==='open')return {marks:0,total:it.marks,essay:true};
  const m=shortMarks(q,ans);return {marks:m,total:it.marks};
 }
 function termModel(it){
