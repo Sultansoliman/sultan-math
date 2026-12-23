@@ -2,40 +2,118 @@
 (function () {
   'use strict';
 
-  var B = window.TV_BANK;
+  var B = null;
+  try {
+    if (window.TV_BANK) B = window.TV_BANK;
+    else if (window.TV_BANK_JSON) B = JSON.parse(window.TV_BANK_JSON);
+  } catch (err) { B = null; }
+
+  function $(id) { return document.getElementById(id); }
+
   if (!B || !B.q || !B.q.length) {
-    var boot = document.getElementById('boot');
+    var boot = $('boot');
     if (boot) boot.innerHTML = '<div class="bootmsg">تعذر تحميل بنك الأسئلة.</div>';
     return;
   }
 
   var LETTERS = ['A', 'B', 'C', 'D'];
+  var HINT_OFF = '<span class="okchip">OK · إظهار الإجابة</span> → السؤال التالي · ← السؤال السابق · رجوع للقائمة';
+  var HINT_ON = '<span class="okchip">OK · إخفاء الإجابة</span> → السؤال التالي · ← السؤال السابق · رجوع للقائمة';
+
   var S = { screen: 'home', uSel: 0, lSel: 0, qs: [], qi: 0, rev: false, label: '', unit: -1 };
 
-  function $(id) { return document.getElementById(id); }
+  /* حارس: التركيز الذي نضعه بأنفسنا لا يُعاد تفسيره كتنقل من المستخدم */
+  var progFocus = false;
+  var lastUp = 0;
 
+  function now() { return new Date().getTime(); }
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+
+  function setKids(el, nodes) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+    for (var i = 0; i < nodes.length; i++) el.appendChild(nodes[i]);
+  }
+
+  function listEl(which) { return $(which === 'u' ? 'unitList' : 'lessonList'); }
+  function rowsOf(which) { return listEl(which).getElementsByTagName('button'); }
+
+  /* ===== الصفوف: أزرار حقيقية قابلة للتركيز ===== */
+  function makeRow(which, i, title, count) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'row';
+    b.setAttribute('tabindex', '0');
+    b.setAttribute('data-i', String(i));
+    b.innerHTML = '<span class="cnt">' + count + '</span><span class="ttl">' + title + '</span>';
+    b.onclick = function (ev) { onActivate(which, i, ev); };
+    b.onmouseup = function (ev) { onActivate(which, i, ev); };
+    b.ontouchend = function (ev) { onActivate(which, i, ev); };
+    b.onfocus = function () { onRowFocus(which, i); };
+    li.appendChild(b);
+    return li;
+  }
+
+  /* التمييز يتبع التركيز دائمًا، فلا يوجد اعتماد على مرور المؤشر */
+  function paint(which, i, focusIt) {
+    var rows = rowsOf(which), k;
+    for (k = 0; k < rows.length; k++) {
+      var on = (k === i);
+      rows[k].className = 'row' + (on ? ' sel' : '');
+      rows[k].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    if (focusIt && rows[i] && rows[i].focus) {
+      progFocus = true;
+      try { rows[i].focus(); } catch (e) {}
+      progFocus = false;
+    }
+  }
+
+  function onRowFocus(which, i) {
+    if (progFocus) return;
+    if (which === 'u') { if (S.uSel !== i) { S.uSel = i; paint('u', i, false); } }
+    else if (S.lSel !== i) { S.lSel = i; paint('l', i, false); }
+  }
+
+  /* نقرة/رفع الإصبع/لمس: نفس التفعيل. مؤشر التلفاز قد لا يرسل click،
+     والنقر الذي يلي رفع الإصبع يُتجاهل حتى لا يُفعّل الصف مرتين. */
+  function onActivate(which, i, ev) {
+    var t = now();
+    if (ev && ev.type === 'touchend' && ev.preventDefault) ev.preventDefault();
+    if (ev && ev.type === 'click' && t - lastUp < 900) return;
+    if (ev && (ev.type === 'mouseup' || ev.type === 'touchend')) lastUp = t;
+    if (which === 'u') { S.uSel = i; paint('u', i, false); unitPick(); }
+    else { S.lSel = i; paint('l', i, false); lessonPick(); }
+  }
+
+  /* ===== الشاشات ===== */
   function show(name) {
     $('screenHome').className = 'screen' + (name === 'home' ? '' : ' hide');
     $('screenLessons').className = 'screen' + (name === 'lessons' ? '' : ' hide');
     $('screenQ').className = 'screen' + (name === 'q' ? '' : ' hide');
     $('boot').className = 'screen hide';
     S.screen = name;
-  }
-
-  function rowHtml(isSel, title, count) {
-    return '<li class="row' + (isSel ? ' sel' : '') + '"><span class="cnt">' + count + '</span>' + title + '</li>';
-  }
-
-  /* ===== شاشة الوحدات ===== */
-  function renderUnits() {
-    var html = rowHtml(S.uSel === 0, 'كل البنك — كل الوحدات', B.total + ' سؤالًا');
-    for (var i = 0; i < B.units.length; i++) {
-      html += rowHtml(S.uSel === i + 1, B.units[i].name, B.units[i].n + ' سؤالًا');
+    if (name === 'home') { paint('u', S.uSel, true); }
+    else if (name === 'lessons') { paint('l', S.lSel, true); }
+    else {
+      var card = $('qCard');
+      if (card && card.focus) {
+        progFocus = true;
+        try { card.focus(); } catch (e) {}
+        progFocus = false;
+      }
     }
-    $('unitList').innerHTML = html;
   }
 
-  /* ===== شاشة الدروس داخل الوحدة ===== */
+  function renderUnits() {
+    var nodes = [makeRow('u', 0, 'كل البنك — كل الوحدات', B.total + ' سؤالًا')];
+    for (var i = 0; i < B.units.length; i++) {
+      nodes.push(makeRow('u', i + 1, B.units[i].name, B.units[i].n + ' سؤالًا'));
+    }
+    setKids($('unitList'), nodes);
+    paint('u', S.uSel, false);
+  }
+
   function lessonsOf(ui) {
     var out = [];
     for (var i = 0; i < B.q.length; i++) if (B.q[i].u === ui) out.push(B.q[i]);
@@ -44,13 +122,14 @@
 
   function renderLessons(ui) {
     var u = B.units[ui];
-    var html = rowHtml(S.lSel === 0, 'كل دروس ' + u.name, u.n + ' سؤالًا');
+    var nodes = [makeRow('l', 0, 'كل دروس ' + u.name, u.n + ' سؤالًا')];
     for (var i = 0; i < u.lessons.length; i++) {
-      html += rowHtml(S.lSel === i + 1, u.lessons[i].name, u.lessons[i].n + ' سؤالًا');
+      nodes.push(makeRow('l', i + 1, u.lessons[i].name, u.lessons[i].n + ' سؤالًا'));
     }
     $('unitTitle').innerHTML = u.name;
     $('unitSub').innerHTML = 'اختر درسًا للشرح';
-    $('lessonList').innerHTML = html;
+    setKids($('lessonList'), nodes);
+    paint('l', S.lSel, false);
   }
 
   function lessonQuestions(ui, li) {
@@ -71,20 +150,22 @@
   }
 
   function partsHtml(q) {
-    if (!q.st.length) return '';
+    var st = q.st || [];
+    if (!st.length) return '';
     var h = '<div class="parts">';
-    for (var i = 0; i < q.st.length; i++) {
-      h += '<div class="part"><span class="pnum">(' + (i + 1) + ')</span> ' + q.st[i].p + '</div>';
+    for (var i = 0; i < st.length; i++) {
+      h += '<div class="part"><span class="pnum">(' + (i + 1) + ')</span> ' + st[i].p + '</div>';
     }
     return h + '</div>';
   }
 
   function answerHtml(q) {
+    var a = q.a || [], st = q.st || [];
     var h = '<div class="lbl">الإجابة النموذجية</div>';
-    if (q.a.length) h += '<div class="ans">' + q.a.join('<br>') + '</div>';
-    for (var i = 0; i < q.st.length; i++) {
-      h += '<div class="step"><span class="p">(' + (i + 1) + ') ' + q.st[i].p + '</span><br>' +
-           '<span class="a">' + q.st[i].a + '</span></div>';
+    if (a.length) h += '<div class="ans">' + a.join('<br>') + '</div>';
+    for (var i = 0; i < st.length; i++) {
+      h += '<div class="step"><span class="p">(' + (i + 1) + ') ' + st[i].p + '</span><br>' +
+           '<span class="a">' + st[i].a + '</span></div>';
     }
     if (q.e) h += '<div class="expl"><b>التفسير:</b> ' + q.e + '</div>';
     return h;
@@ -98,13 +179,12 @@
     var h = '<div class="qtext">' + q.h + '</div>';
     if (q.img) h += '<div class="figwrap"><img src="' + q.img + '" alt=""></div>';
     h += partsHtml(q);
-    if (q.o.length) {
-      for (var i = 0; i < q.o.length; i++) {
-        var cls = 'opt' + (S.rev && i === q.ai ? ' correct' : '');
-        h += '<div class="' + cls + '"><span class="ltr">' + LETTERS[i] + '</span>' + q.o[i] + '</div>';
-      }
+    var o = q.o || [];
+    for (var i = 0; i < o.length; i++) {
+      h += '<div class="opt" data-i="' + i + '"><span class="ltr">' + LETTERS[i] + '</span>' + o[i] + '</div>';
     }
     $('qBody').innerHTML = h;
+
     /* الشكل يحتاج إعادة قياس بعد تحميله، وإخفاؤه إن فشل تحميله */
     var fig = $('qBody').getElementsByTagName('img')[0];
     if (fig) {
@@ -116,24 +196,29 @@
       };
     }
 
-    var box = $('answerBox');
-    if (S.rev) {
-      box.innerHTML = answerHtml(q);
-      box.className = 'answer';
-    } else {
-      box.innerHTML = '';
-      box.className = 'answer hide';
-    }
-    $('qHint').innerHTML = S.rev
-      ? 'OK لإخفاء الإجابة · → السؤال التالي · ← السؤال السابق · رجوع للقائمة'
-      : 'OK لإظهار الإجابة · → السؤال التالي · ← السؤال السابق · رجوع للقائمة';
+    applyReveal();
     fit();
   }
 
-  /* تصغير الخط حتى يدخل المحتوى كله في الشاشة */
-  /* ارتفاع المحتوى الفعلي داخل منطقة السؤال */
+  /* إظهار/إخفاء الإجابة لا يعيد رسم السؤال، فلا يعاد تحميل الصورة ولا القياس الكامل */
+  function applyReveal() {
+    var q = S.qs[S.qi];
+    var divs = $('qBody').getElementsByTagName('div'), i;
+    for (i = 0; i < divs.length; i++) {
+      if (divs[i].className.indexOf('opt') === 0) {
+        var idx = parseInt(divs[i].getAttribute('data-i'), 10);
+        divs[i].className = 'opt' + (S.rev && idx === q.ai ? ' correct' : '');
+      }
+    }
+    var box = $('answerBox');
+    if (S.rev) { box.innerHTML = answerHtml(q); box.className = 'answer'; }
+    else { box.innerHTML = ''; box.className = 'answer hide'; }
+    $('qHint').innerHTML = S.rev ? HINT_ON : HINT_OFF;
+  }
+
   function contentH() {
-    var body = $('qBody'), ans = $('answerBox'), box = $('qScroll');
+    var body = $('qBody'), ans = $('answerBox');
+    var box = $('qScroll');
     var top = body.getBoundingClientRect().top;
     var last = (ans.className.indexOf('hide') < 0) ? ans : body;
     var bottom = last.getBoundingClientRect().bottom;
@@ -142,39 +227,45 @@
     return h;
   }
 
-  /* تصغير الخط حتى يدخل المحتوى كله في الشاشة، ثم توسيطه رأسيًا */
+  function fitsAt(box, size) {
+    box.style.fontSize = size + 'px';
+    return contentH() <= box.clientHeight - 4;
+  }
+
+  /* أكبر خط يدخل الشاشة — بحث ثنائي بدل عشرين قياسًا متتاليًا، ثم توسيط رأسي */
   function fit() {
     var box = $('qScroll');
     if (!box.clientHeight) return; /* الشاشة مخفية الآن: لا قياس */
     box.className = 'qscroll';
     box.style.paddingTop = '0px';
-    var size = 64;
-    box.style.fontSize = size + 'px';
-    var guard = 0;
-    var h = contentH();
-    while (size > 24 && h > box.clientHeight - 4 && guard < 60) {
-      size -= 2;
-      box.style.fontSize = size + 'px';
-      h = contentH();
-      guard++;
+
+    var sizes = [], s;
+    for (s = 64; s >= 24; s -= 2) sizes.push(s);
+
+    var lo = 0, hi = sizes.length - 1, best = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (fitsAt(box, sizes[mid])) { best = mid; lo = mid + 1; }
+      else { hi = mid - 1; }
     }
-    if (h > box.clientHeight - 4) {
+    if (best < 0) {
+      box.style.fontSize = '24px';
       box.className = 'qscroll scroll';
       return;
     }
-    var spare = box.clientHeight - h;
+    box.style.fontSize = sizes[best] + 'px';
+    var spare = box.clientHeight - contentH();
     if (spare > 4) box.style.paddingTop = Math.floor(spare / 2) + 'px';
   }
 
   function toggleAnswer() {
     S.rev = !S.rev;
-    renderQ();
+    applyReveal();
+    fit();
   }
 
   function step(d) {
-    var n = S.qi + d;
-    if (n < 0) n = 0;
-    if (n > S.qs.length - 1) n = S.qs.length - 1;
+    var n = clamp(S.qi + d, 0, S.qs.length - 1);
     if (n === S.qi) return;
     S.qi = n;
     S.rev = false;
@@ -183,11 +274,11 @@
 
   function back() {
     if (S.screen === 'q') {
-      if (S.unit >= 0) { renderLessons(S.unit); show('lessons'); }
-      else { show('home'); }
+      if (S.unit >= 0) show('lessons');
+      else show('home');
       return;
     }
-    if (S.screen === 'lessons') { show('home'); return; }
+    if (S.screen === 'lessons') show('home');
   }
 
   function unitPick() {
@@ -209,66 +300,63 @@
 
   function move(d) {
     if (S.screen === 'home') {
-      S.uSel += d;
-      if (S.uSel < 0) S.uSel = 0;
-      if (S.uSel > B.units.length) S.uSel = B.units.length;
-      renderUnits();
+      var n = clamp(S.uSel + d, 0, B.units.length);
+      if (n === S.uSel) return;
+      S.uSel = n;
+      paint('u', n, true);
       return;
     }
     if (S.screen === 'lessons') {
-      var max = B.units[S.unit].lessons.length;
-      S.lSel += d;
-      if (S.lSel < 0) S.lSel = 0;
-      if (S.lSel > max) S.lSel = max;
-      renderLessons(S.unit);
+      var m = clamp(S.lSel + d, 0, B.units[S.unit].lessons.length);
+      if (m === S.lSel) return;
+      S.lSel = m;
+      paint('l', m, true);
     }
   }
 
+  var KEYMAP = {
+    ArrowUp: 38, Up: 38, ArrowDown: 40, Down: 40, ArrowLeft: 37, Left: 37,
+    ArrowRight: 39, Right: 39, Enter: 13, ' ': 32, Spacebar: 32,
+    Backspace: 8, Escape: 27, Esc: 27, GoBack: 461
+  };
+
+  function keyOf(e) {
+    var k = e.keyCode || e.which || 0;
+    if (!k && e.key && KEYMAP[e.key]) k = KEYMAP[e.key];
+    return k;
+  }
+
+  /* الريموت: ▲▼ بين صفوف القائمة، ◀▶ بين الأسئلة، OK اختيار، رجوع لأعلى مستوى */
   function onKey(e) {
-    var k = e.keyCode || e.which;
+    if (!e) return;
+    var k = keyOf(e);
     if (!k) return;
-    var done = true;
+    var handled = true;
     if (k === 461 || k === 8 || k === 27) { back(); }
     else if (S.screen === 'q') {
-      if (k === 13) toggleAnswer();
-      else if (k === 39 || k === 40 || k === 34) step(1);
-      else if (k === 37 || k === 38 || k === 33) step(-1);
-      else done = false;
+      if (k === 13 || k === 32) { toggleAnswer(); }
+      else if (k === 39 || k === 40 || k === 34) { step(1); }
+      else if (k === 37 || k === 38 || k === 33) { step(-1); }
+      else handled = false;
     } else {
-      if (k === 13) { if (S.screen === 'home') unitPick(); else lessonPick(); }
-      else if (k === 38 || k === 37) move(-1);
-      else if (k === 40 || k === 39) move(1);
-      else done = false;
+      if (k === 13 || k === 32) { if (S.screen === 'home') unitPick(); else lessonPick(); }
+      else if (k === 38 || k === 37) { move(-1); }
+      else if (k === 40 || k === 39) { move(1); }
+      else handled = false;
     }
-    if (done) { if (e.preventDefault) e.preventDefault(); }
+    if (handled) {
+      if (e.preventDefault) e.preventDefault();
+      if (e.stopPropagation) e.stopPropagation();
+      return false;
+    }
   }
 
-  /* لمس/فأرة للاختبار على الحاسب: نفس الاختيار بالنقر */
-  function wireClicks() {
-    $('unitList').onclick = function (ev) {
-      var t = ev.target;
-      while (t && t.tagName !== 'LI') t = t.parentNode;
-      if (!t) return;
-      var i = 0, n = t;
-      while ((n = n.previousSibling)) if (n.tagName === 'LI') i++;
-      S.uSel = i;
-      unitPick();
-    };
-    $('lessonList').onclick = function (ev) {
-      var t = ev.target;
-      while (t && t.tagName !== 'LI') t = t.parentNode;
-      if (!t) return;
-      var i = 0, n = t;
-      while ((n = n.previousSibling)) if (n.tagName === 'LI') i++;
-      S.lSel = i;
-      lessonPick();
-    };
+  if (document.addEventListener) {
+    document.addEventListener('keydown', onKey, false);
+  } else if (document.attachEvent) {
+    document.attachEvent('onkeydown', onKey);
   }
-
-  if (document.addEventListener) document.addEventListener('keydown', onKey, false);
-  else if (document.attachEvent) document.attachEvent('onkeydown', onKey);
 
   renderUnits();
-  wireClicks();
   show('home');
 })();

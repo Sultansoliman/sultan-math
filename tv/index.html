@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>السلطان للرياضيات — وضع الشرح على التلفاز</title>
-<link rel="stylesheet" href="tv.css?v=6">
+<link rel="stylesheet" href="tv.css?v=7">
 </head>
 <body>
 <div id="app">
@@ -12,28 +12,30 @@
   <div id="screenHome" class="screen">
     <div class="head"><span class="brand">السلطان للرياضيات</span><span class="sub">وضع الشرح على التلفاز · اختر وحدة</span></div>
     <ul id="unitList" class="list"></ul>
-    <div class="hint">▲ ▼ للتنقل · OK للاختيار</div>
+    <div class="hint"><span class="okchip">OK · اختيار</span> ▲ ▼ للتنقل</div>
   </div>
 
   <div id="screenLessons" class="screen hide">
     <div class="head"><span class="brand" id="unitTitle">—</span><span class="sub" id="unitSub">—</span></div>
     <ul id="lessonList" class="list"></ul>
-    <div class="hint">▲ ▼ للتنقل · OK للاختيار · رجوع للوحدات</div>
+    <div class="hint"><span class="okchip">OK · اختيار</span> ▲ ▼ للتنقل · رجوع للوحدات</div>
   </div>
 
   <div id="screenQ" class="screen hide">
     <div class="head"><span class="sub" id="qPos">—</span><span class="brand small" id="qMeta">—</span></div>
-    <div id="qScroll" class="qscroll">
-      <div id="qBody"></div>
-      <div id="answerBox" class="answer hide"></div>
+    <div id="qCard" class="qcard" tabindex="0">
+      <div id="qScroll" class="qscroll">
+        <div id="qBody"></div>
+        <div id="answerBox" class="answer hide"></div>
+      </div>
     </div>
-    <div class="hint" id="qHint">OK لإظهار الإجابة · → السؤال التالي · ← السؤال السابق · رجوع للقائمة</div>
+    <div class="hint" id="qHint"></div>
   </div>
 
   <div id="boot" class="screen"><div class="bootmsg">جارٍ التحميل…</div></div>
 
 </div>
-<script src="bank.js"></script>
-<script src="tv.js?v=6"></script>
+<script defer src="bank.js?v=7"></script>
+<script defer src="tv.js?v=7"></script>
 </body>
 </html>
