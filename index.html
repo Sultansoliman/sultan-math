@@ -441,9 +441,9 @@ function supify(s){return String(s).replace(/\^(?:\(([^)]{1,12})\)|\{([^}]{1,12}
 function mathSpan(s){return '<span class="m" dir="ltr">'+escapeHTML(supify(s))+'</span>'}
 function mathBlock(s){return '<div class="m-block"><span class="m" dir="ltr">'+escapeHTML(supify(s))+'</span></div>'}
 /* محارف التعبير الرياضي: أرقام لاتينية وهندية، حروف لاتينية، عمليات، ورموز هندسية */
-const MATH_CH='0-9\u0660-\u0669\u2070-\u209f\u1d2c-\u1d6a\u1d62-\u1d6aA-Za-z+\\-\u2212\u00d7\u00f7*/=<>\u2264\u2265\u2260\u00b1\u221a\u221b\u00b0\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207a\u207b\u207f\u00bd\u00bc\u00be\u2208\u2209\u2282\u2286\u222a\u2229\u2205\u2032\u221e\u03c0.,:%^_|()\\[\\]{}';
+const MATH_CH='0-9\u0660-\u0669\u2070-\u209f\u1d2c-\u1d6a\u1d62-\u1d6aA-Za-z+\\-\u2212\u00d7\u00f7*/=<>\u2264\u2265\u2260\u00b1\u221a\u221b\u00b0\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207a\u207b\u207f\u00bd\u00bc\u00be\u2208\u2209\u2282\u2286\u222a\u2229\u2205\u2032\u221e\u03c0\u060c.,:%^_|()\\[\\]{}';
 /* لا يبدأ التعبير بعلامة ترقيم: النقطة في آخر السؤال تبقى في نهاية الجملة لا قبل الرمز */
-const MATH_START=MATH_CH.replace(/[.,:;]/g,'');
+const MATH_START=MATH_CH.replace(/[.,:;\u060c]/g,'');
 const MATH_RUN=new RegExp('['+MATH_START+'](?:['+MATH_CH+']| (?=['+MATH_CH+']))*','g');
 const MATH_HAS=new RegExp('[0-9\u0660-\u0669A-Za-z]');
 /* يعزل كل تعبير رياضي كوحدة كاملة من أول محرف رياضي إلى آخره، بما فيه + أو - أو رقم في آخره.
@@ -453,11 +453,23 @@ function wrapRuns(text){
  let out='',last=0;MATH_RUN.lastIndex=0;let m;
  while((m=MATH_RUN.exec(text))){
   let run=m[0];
+  /* مجموعة أو فترة تبدأ بقوس: تُكمَل حتى قوس الإغلاق المقابل ولو احتوت فاصلة عربية أو مسافات، فتُعزل وحدة واحدة */
+  const closer=BR_CLOSE[run[0]];
+  if(closer&&run.indexOf(closer)<0){
+   const rest=text.slice(m.index+run.length),lim=Math.min(rest.length,80);
+   for(let i=0;i<lim;i++){
+    const ch=rest[i];
+    if(ch===closer){run+=rest.slice(0,i+1);break}
+    if(ch!==' '&&ch!=='\u00a0'&&!MATH_ONE.test(ch))break;
+   }
+   m[0]=run;
+  }
   if(!MATH_HAS.test(run))continue;
   let head='',tail='';
   /* قوس فتح في آخر التعبير يخصّ النص العربي بعده، وقوس إغلاق في أوله يخصّ ما قبله */
-  const tl=run.match(/[.,:;(]+$/);if(tl){tail=tl[0];run=run.slice(0,run.length-tail.length)}
-  const hd=run.match(/^[.,:;)]+/);if(hd){head=hd[0];run=run.slice(head.length)}
+  const tl=run.match(/[.,:;\u060c(]+$/);if(tl){tail=tl[0];run=run.slice(0,run.length-tail.length)}
+  const tw=run.match(/\s+$/);if(tw){tail=tw[0]+tail;run=run.slice(0,run.length-tw[0].length)}
+  const hd=run.match(/^[.,:;\u060c)]+/);if(hd){head=hd[0];run=run.slice(head.length)}
   if(!run)continue;
   out+=escapeHTML(supify(text.slice(last,m.index)))+escapeHTML(head)+mathSpan(run)+escapeHTML(tail);
   last=m.index+m[0].length;
@@ -465,6 +477,8 @@ function wrapRuns(text){
  out+=escapeHTML(supify(text.slice(last)));
  return out;
 }
+const MATH_ONE=new RegExp('['+MATH_CH+']');
+const BR_CLOSE={'{':'}','(':')','[':']'};
 function mathHTML(v){
  const raw=String(v??'');let out='';
  const blocks=[];const bre=/\$\$([^$]+)\$\$/g;let last=0,b;
