@@ -17,12 +17,12 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .sub{display:inline-block;float:left;font-size:30px;color:#8fd6c9;padding-top:10px}
 
 .list{list-style:none;margin:0;padding:0;height:840px;overflow:hidden}
-.row{display:block;margin:0 0 14px 0;padding:20px 30px;border:4px solid #0f463f;border-radius:18px;
-     background:#0a312c;color:#e8fbf7;font-size:40px;font-weight:700;line-height:1.3}
-.row .cnt{float:left;font-size:30px;font-weight:400;color:#9fe0d2;padding-top:8px}
+.row{display:block;margin:0 0 20px 0;padding:26px 36px;border:4px solid #0f463f;border-radius:18px;
+     background:#0a312c;color:#e8fbf7;font-size:46px;font-weight:700;line-height:1.35}
+.row .cnt{float:left;font-size:32px;font-weight:400;color:#9fe0d2;padding-top:12px}
 .row.sel{border-color:#ffd166;background:#12544b;color:#ffffff;box-shadow:0 0 0 8px rgba(255,209,102,0.22)}
 
-.qscroll{position:absolute;top:150px;left:72px;right:72px;bottom:96px;overflow:hidden;font-size:46px}
+.qscroll{position:absolute;top:150px;left:72px;right:72px;bottom:96px;overflow:hidden;font-size:64px}
 .qscroll.scroll{overflow-y:auto}
 #qBody{font-size:1em;line-height:1.7;color:#ffffff}
 .qtext{font-size:1em;line-height:1.7}

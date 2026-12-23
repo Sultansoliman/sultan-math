@@ -124,15 +124,22 @@
   function fit() {
     var box = $('qScroll');
     box.className = 'qscroll';
-    var size = 46;
+    box.style.paddingTop = '0px';
+    var size = 64;
     box.style.fontSize = size + 'px';
     var guard = 0;
-    while (size > 20 && box.scrollHeight > box.clientHeight + 2 && guard < 40) {
+    while (size > 24 && box.scrollHeight > box.clientHeight + 2 && guard < 60) {
       size -= 2;
       box.style.fontSize = size + 'px';
       guard++;
     }
-    if (box.scrollHeight > box.clientHeight + 2) box.className = 'qscroll scroll';
+    if (box.scrollHeight > box.clientHeight + 2) {
+      box.className = 'qscroll scroll';
+      return;
+    }
+    /* توسيط رأسي للمحتوى القصير حتى لا يبقى فراغ أسفل الشاشة */
+    var spare = box.clientHeight - box.scrollHeight;
+    if (spare > 4) box.style.paddingTop = Math.floor(spare / 2) + 'px';
   }
 
   function toggleAnswer() {
