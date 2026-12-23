@@ -242,11 +242,12 @@
     var sizes = [], s;
     for (s = 64; s >= 24; s -= 2) sizes.push(s);
 
+    /* sizes من الأكبر إلى الأصغر: أول حجم يدخل هو المطلوب، فالبحث يتجه يسارًا عند النجاح */
     var lo = 0, hi = sizes.length - 1, best = -1;
     while (lo <= hi) {
       var mid = (lo + hi) >> 1;
-      if (fitsAt(box, sizes[mid])) { best = mid; lo = mid + 1; }
-      else { hi = mid - 1; }
+      if (fitsAt(box, sizes[mid])) { best = mid; hi = mid - 1; }
+      else { lo = mid + 1; }
     }
     if (best < 0) {
       box.style.fontSize = '24px';
