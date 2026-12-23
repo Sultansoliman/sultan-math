@@ -16,9 +16,9 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .brand.small{font-size:32px;font-weight:400;color:#bfe9e0}
 .sub{display:inline-block;float:left;font-size:30px;color:#8fd6c9;padding-top:10px}
 
-.list{list-style:none;margin:0;padding:0;height:840px;overflow:hidden}
-.row{display:block;margin:0 0 20px 0;padding:26px 36px;border:4px solid #0f463f;border-radius:18px;
-     background:#0a312c;color:#e8fbf7;font-size:46px;font-weight:700;line-height:1.35}
+.list{list-style:none;margin:0;padding:0;height:860px;overflow:hidden}
+.row{display:block;margin:0 0 16px 0;padding:20px 34px;border:4px solid #0f463f;border-radius:18px;
+     background:#0a312c;color:#e8fbf7;font-size:43px;font-weight:700;line-height:1.32}
 .row .cnt{float:left;font-size:32px;font-weight:400;color:#9fe0d2;padding-top:12px}
 .row.sel{border-color:#ffd166;background:#12544b;color:#ffffff;box-shadow:0 0 0 8px rgba(255,209,102,0.22)}
 
