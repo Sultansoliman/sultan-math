@@ -48,6 +48,9 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 
 .figwrap{text-align:center;margin:10px 0;height:340px;line-height:0}
 .figwrap img{height:320px;width:auto;max-width:100%;background:#ffffff;border-radius:14px;padding:10px}
+/* عند إظهار الإجابة يصغر الشكل فيتسع النص */
+.qscroll.reveal .figwrap{height:240px}
+.qscroll.reveal .figwrap img{height:220px}
 
 .answer{margin-top:0.55em;padding:0.5em 0.6em;border:5px solid #ffd166;border-radius:20px;background:#062e29}
 .answer .lbl{font-size:0.62em;color:#ffd166;font-weight:700;margin-bottom:0.25em}

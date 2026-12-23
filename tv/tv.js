@@ -215,6 +215,7 @@
     var box = $('answerBox');
     if (S.rev) { box.innerHTML = answerHtml(q); box.className = 'answer'; }
     else { box.innerHTML = ''; box.className = 'answer hide'; }
+    $('qScroll').className = scrollClass();
     $('qHint').innerHTML = S.rev ? HINT_ON : HINT_OFF;
   }
 
@@ -226,6 +227,11 @@
     preloaded[n.img] = 1;
     var im = new Image();
     im.src = n.img;
+  }
+
+  /* صنف منطقة السؤال: مع الإجابة يصغر الشكل ليفسح مجالًا لخط أكبر */
+  function scrollClass(extra) {
+    return 'qscroll' + (S.rev ? ' reveal' : '') + (extra ? ' ' + extra : '');
   }
 
   function contentH() {
@@ -248,7 +254,7 @@
   function fit() {
     var box = $('qScroll');
     if (!box.clientHeight) return; /* الشاشة مخفية الآن: لا قياس */
-    box.className = 'qscroll';
+    box.className = scrollClass();
     box.style.paddingTop = '0px';
 
     var sizes = [], s;
@@ -263,7 +269,7 @@
     }
     if (best < 0) {
       box.style.fontSize = '24px';
-      box.className = 'qscroll scroll';
+      box.className = scrollClass('scroll');
       return;
     }
     box.style.fontSize = sizes[best] + 'px';
