@@ -418,6 +418,7 @@ function applyPending(autoLabel){
 async function pullLatestBank(manual){
  if(window.ROLE==='student')return;
  lastAutoCount=0;
+ for(let i=0;i<40&&!window.XLSX;i++)await new Promise(r=>setTimeout(r,300));
  if(!window.XLSX){if(manual)notify('مكتبة Excel لم تُحمَّل. تحقق من الاتصال وأعد فتح الصفحة.');return}
  try{
   if(manual)showBankSrc('جارٍ التحقق من آخر نسخة منشورة…',false);
@@ -426,13 +427,15 @@ async function pullLatestBank(manual){
   const man=await mr.json();
   if(!man||!man.sha256||!man.file){showBankSrc('لا يوجد بنك منشور على الموقع بعد — المرحلة ٠ بلا محتوى. ارفع ملف Excel للبدء.',false);return}
   const cur=srcState();
-  if(cur&&cur.sha256===man.sha256&&bank.length){showBankSrc('البنك محدَّث على آخر نسخة منشورة'+(man.updated?' ('+man.updated+')':''),true);if(manual)notify('البنك محدَّث بالفعل على آخر نسخة منشورة.');return}
+  const ownNow=bank.filter(q=>q.type!=='listening').length;
+  if(cur&&cur.sha256===man.sha256&&ownNow){showBankSrc('البنك محدَّث على آخر نسخة منشورة'+(man.updated?' ('+man.updated+')':''),true);if(manual)notify('البنك محدَّث بالفعل على آخر نسخة منشورة.');return}
+  if(!ownNow&&window.CS)showBankSrc('جارٍ تحميل بنك الأسئلة المنشور…',false);
   const fr=await fetch(man.file+'?v='+man.sha256,{cache:'no-store'});
   if(!fr.ok)throw new Error('file '+fr.status);
   const buf=await fr.arrayBuffer();
   const sha=await sha256Hex(buf);
   if(sha!==man.sha256){showBankSrc('النسخة الجديدة على الموقع لم تكتمل بعد، أعد المحاولة بعد قليل',true);return}
-  const own=bank.filter(q=>q.type!=='listening').length;
+  const own=ownNow;
   if(own&&!cur&&!manual){showBankSrc('توجد نسخة أحدث من البنك على الموقع، اضغط للتحديث',true);return}
   applyAuto=true;
   processWorkbook(XLSX.read(buf,{type:'array'}));
@@ -1776,12 +1779,12 @@ window.cloudSave=(k,v)=>{
  if(k===KEYS.history||k===KEYS.stats||k===KEYS.statsArch){clearTimeout(tm);tm=setTimeout(()=>setDoc(doc(db,C.progress,me.uid),{name:me.name,history:JSON.stringify(history),stats:JSON.stringify(qStats),statsArchive:JSON.stringify(statsArchive),updated:Date.now()}).catch(()=>{}),800);return true}
  return false;
 };
-async function saveBankCloud(b){try{
+async function saveBankCloud(b){try{if(window.__bankSaveBusy)return;window.__bankSaveBusy=true;
  const old=await getDocs(query(collection(db,C.banks),where("teacherId","==",me.uid))),by={},nu=new Map(),nr={};
  b.filter(q=>q.type!=="listening").forEach(q=>(by[q.unit]=by[q.unit]||[]).push(q));let ord=0;
  for(const u of Object.keys(by)){for(let p=0;p*150<by[u].length;p++)nu.set(`${me.uid}_${ord}_${p}`,{teacherId:me.uid,unit:u,ord,part:p,released:!!relC[u],data:JSON.stringify(by[u].slice(p*150,p*150+150))});nr[u]=!!relC[u];ord++}
  const bt=writeBatch(db);old.docs.forEach(d=>{if(!nu.has(d.id))bt.delete(d.ref)});nu.forEach((v,id)=>bt.set(doc(db,C.banks,id),v));await bt.commit();relC=nr;
-}catch(e){notify("تعذر حفظ البنك: "+arErr(e))}}
+}catch(e){notify("تعذر حفظ البنك: "+arErr(e))}finally{window.__bankSaveBusy=false}}
 async function cloudRenderPeople(){
  const us=(await getDocs(query(collection(db,C.users),where("teacherId","==",me.uid)))).docs.map(d=>({id:d.id,...d.data()}));
  const ps=await Promise.all(us.map(u=>getDoc(doc(db,C.progress,u.id)).catch(()=>null)));
