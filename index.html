@@ -951,7 +951,11 @@ function markOk(given,accepted){const u=normAr(given);if(!u)return false;
 /* القاعدة الواحدة لقبول أي إجابة: تطابق رياضي، أو تكافؤ عددي، أو تطابق نصي عربي للكلمات فقط. */
 function answerOk(given,cands){
  const g=String(given??'').trim();if(!g)return false;
- const list=(cands||[]).flatMap(x=>splitAlternatives(String(x))).filter(Boolean);
+ const all=(cands||[]).flatMap(x=>splitAlternatives(String(x))).filter(Boolean);
+ if(!all.length)return false;
+ /* علامة ′ جزء من الإجابة: «Q» ليست «Q′»، فلا تُحذف مع الترقيم */
+ const prime=v=>/[\u2032'\u2019`]/.test(String(v??''));
+ const list=all.filter(c=>prime(c)===prime(g));
  if(!list.length)return false;
  if(list.some(c=>normMath(c)===normMath(g)))return true;
  if(list.some(c=>numEq(c,g)))return true;
