@@ -1074,19 +1074,26 @@ function termPools(){
  bank.forEach(q=>{const u=unitKey(q.unit);if(!pools[u])return;TERM.buckets.forEach(b=>{if(termEligible(q,b))pools[u][b.key].push(q)})});
  return pools;
 }
-/* اختيار عدد الأسئلة من كل وحدة ومن كل نوع بحيث تتحقق المواصفات كلها معًا */
+/* اختيار عدد الأسئلة من كل وحدة ومن كل نوع بحيث تتحقق المواصفات كلها معًا،
+   ثم تفضيل التوزيع الذي يوزّع الأسئلة المقالية على أكبر عدد من الوحدات ويوازن درجات الوحدات */
+function termScore(matrix,units,B){
+ let coverage=0;
+ B.forEach((k,bi)=>{coverage+=units.filter(u=>(matrix[u]||[])[bi]>0).length});
+ const marks=units.map(u=>TERM.buckets.reduce((a,b,bi)=>a+((matrix[u]||[])[bi]||0)*b.marks,0));
+ return {coverage,spread:Math.max.apply(null,marks)-Math.min.apply(null,marks)};
+}
 function termCounts(pools){
  const units=UNIT_KEYS.filter(u=>TERM.unitTarget[u]||TERM.unitTarget[u]===0);
  const B=TERM.buckets.map(b=>b.key);
  const need={};TERM.buckets.forEach(b=>need[b.key]=b.count);
- const out=[];
+ const sols=[];
  (function rec(i,acc,rem){
-  if(out.length)return;
-  if(i===units.length){if(B.every(k=>rem[k]===0))out.push(acc);return}
+  if(sols.length>=4000)return;
+  if(i===units.length){if(B.every(k=>rem[k]===0))sols.push(acc);return}
   const u=units[i],target=TERM.unitTarget[u]||0;
   const pick=new Array(B.length).fill(0);
   (function walk(j,left,rem2){
-   if(out.length)return;
+   if(sols.length>=4000)return;
    if(j===B.length){if(left===0){const nxt=Object.assign({},acc);nxt[u]=pick.slice();rec(i+1,nxt,rem2)}return}
    const cap=Math.min(rem2[B[j]],(pools[u][B[j]]||[]).length);
    for(let n=Math.min(cap,left);n>=0;n--){
@@ -1095,7 +1102,13 @@ function termCounts(pools){
    pick[j]=0;
   })(0,target,rem);
  })(0,{},need);
- return out.length?{matrix:out[0],units,B}:null;
+ if(!sols.length)return null;
+ let best=sols[0],bestScore=termScore(best,units,B);
+ for(let i=1;i<sols.length;i++){
+  const sc=termScore(sols[i],units,B);
+  if(sc.coverage>bestScore.coverage||(sc.coverage===bestScore.coverage&&sc.spread<bestScore.spread)){best=sols[i];bestScore=sc}
+ }
+ return {matrix:best,units,B,solutions:sols.length,score:bestScore};
 }
 function termDistribution(paper){
  const byUnit={},totals={obj:0,w2:0,w3:0};
@@ -1126,13 +1139,14 @@ function buildTermPaper(){
   const take=solved.matrix[u]||[];
   TERM.buckets.forEach((b,bi)=>{
    const n=take[bi]||0;if(!n)return;
-   const pool=(pools[u][b.key]||[]).slice();
-   shuffle(pool);
-   pool.sort((x,y)=>((ruleUse[x.rule]||0)-(ruleUse[y.rule]||0)));  /* تنويع القواعد */
-   const picked=pool.slice(0,n);
+   const pool=shuffle((pools[u][b.key]||[]).slice());
+   const picked=[];
+   while(picked.length<n&&pool.length){                 /* تنويع القواعد: أقل قاعدة استخدامًا أولًا */
+    pool.sort((x,y)=>((ruleUse[x.rule]||0)-(ruleUse[y.rule]||0)));
+    const q=pool.shift();picked.push(q);ruleUse[q.rule]=(ruleUse[q.rule]||0)+1;
+   }
    if(picked.length<n)issues.push(unitLong(u)+' — '+b.label+': المطلوب '+n+' والمتاح '+picked.length+'.');
    picked.forEach(q=>{
-    ruleUse[q.rule]=(ruleUse[q.rule]||0)+1;
     seq++;
     sections[bi].items.push({key:'q'+seq,qid:q.id,type:q.type,unit:u,marks:b.marks,q});
    });
