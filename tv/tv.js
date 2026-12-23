@@ -121,6 +121,18 @@
   }
 
   /* تصغير الخط حتى يدخل المحتوى كله في الشاشة */
+  /* ارتفاع المحتوى الفعلي داخل منطقة السؤال */
+  function contentH() {
+    var body = $('qBody'), ans = $('answerBox'), box = $('qScroll');
+    var top = body.getBoundingClientRect().top;
+    var last = (ans.className.indexOf('hide') < 0) ? ans : body;
+    var bottom = last.getBoundingClientRect().bottom;
+    var h = bottom - top;
+    if (!h || h < 0) h = box.clientHeight;
+    return h;
+  }
+
+  /* تصغير الخط حتى يدخل المحتوى كله في الشاشة، ثم توسيطه رأسيًا */
   function fit() {
     var box = $('qScroll');
     box.className = 'qscroll';
@@ -128,17 +140,18 @@
     var size = 64;
     box.style.fontSize = size + 'px';
     var guard = 0;
-    while (size > 24 && box.scrollHeight > box.clientHeight + 2 && guard < 60) {
+    var h = contentH();
+    while (size > 24 && h > box.clientHeight - 4 && guard < 60) {
       size -= 2;
       box.style.fontSize = size + 'px';
+      h = contentH();
       guard++;
     }
-    if (box.scrollHeight > box.clientHeight + 2) {
+    if (h > box.clientHeight - 4) {
       box.className = 'qscroll scroll';
       return;
     }
-    /* توسيط رأسي للمحتوى القصير حتى لا يبقى فراغ أسفل الشاشة */
-    var spare = box.clientHeight - box.scrollHeight;
+    var spare = box.clientHeight - h;
     if (spare > 4) box.style.paddingTop = Math.floor(spare / 2) + 'px';
   }
 
