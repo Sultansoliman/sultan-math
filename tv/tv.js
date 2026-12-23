@@ -384,15 +384,24 @@
     var html = '', i;
     for (i = 0; i < les.blocks.length; i++) html += blockHtml(les.blocks[i]);
     body.innerHTML = html;
-    var avail = box.clientHeight, kids = body.childNodes, pages = [], cur = [], h = 0, k;
-    for (i = 0; i < kids.length; i++) {
-      if (kids[i].nodeType !== 1) continue;
-      k = kids[i].getBoundingClientRect().height + 14;
-      if (cur.length && h + k > avail) { pages.push(cur); cur = []; h = 0; }
-      cur.push(i);
-      h += k;
+    /* القياس الفعلي: كل كتلة لها أعلى وأسفل حقيقيان، فتُحسب الصفحة من الفرق بينهما
+       ولا تُقطع كتلة أبدًا */
+    var avail = box.clientHeight, kids = body.childNodes, rects = [], el = [], i2;
+    for (i2 = 0; i2 < kids.length; i2++) {
+      if (kids[i2].nodeType !== 1) continue;
+      var r = kids[i2].getBoundingClientRect();
+      el.push(i2);
+      rects.push({ t: r.top, b: r.bottom });
     }
-    if (cur.length) pages.push(cur);
+    var pages = [], start = 0;
+    while (start < el.length) {
+      var end = start;
+      while (end + 1 < el.length && rects[end + 1].b - rects[start].t <= avail) end++;
+      var cur = [];
+      for (i2 = start; i2 <= end; i2++) cur.push(el[i2]);
+      pages.push(cur);
+      start = end + 1;
+    }
     sumCache[key] = pages;
     return pages;
   }
