@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="summaries-data.js?v=4"></script>
+<script src="summaries-data.js?v=5"></script>
 <script>
 tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#F0EAD8',300:'#E5DBC1'},teal:{dark:'#043A3B',primary:'#075A5C',light:'#0E7070',soft:'#158B8C',accent:'#1FB5B7',bg:'#EAF4F4'},purple:{accent:'#6366F1',light:'#818CF8',soft:'#EEF2FF'},gold:{primary:'#D97706',light:'#F59E0B',bg:'#FEF3C7'}},fontFamily:{tajawal:['Tajawal','sans-serif'],outfit:['Outfit','sans-serif']}}}};
 </script>
@@ -140,6 +140,7 @@ input,select,textarea{font-size:16px}
 .freq-lab{background:#EAF4F4;color:#043A3B;font-weight:900;position:sticky;right:0;z-index:1}
 .freq-grp span{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums;font-weight:700;color:#043A3B}
 .freq-cnt{font-weight:800;color:#075A5C;font-variant-numeric:tabular-nums}
+.freq-bound{font-weight:700;color:#043A3B;font-variant-numeric:tabular-nums;background:#F7FBFB}
 .freq-tail{margin-top:6px;font-weight:700}
 @media (max-width:480px){.freq-tbl{font-size:0.9rem}.freq-tbl th,.freq-tbl td{padding:6px 4px}.freq-tbl.freq-wide{font-size:0.8rem}}
 </style>
@@ -531,7 +532,7 @@ const BR_CLOSE={'{':'}','(':')','[':']'};
 function mathHTML(v){
  let raw=String(v??'');
  /* مدى رقمي زي «106–111» أو «10 – 20» يُعزل وحدة واحدة، وإلا انقلب ترتيبه في سطر عربي */
- if(raw.indexOf('$')<0)raw=raw.replace(/(\d+(?:\.\d+)?)\s*([\u2013\u2014])\s*(\d+(?:\.\d+)?)/g,function(m,a,d,b){return '$'+a+d+b+'$'});
+ if(raw.indexOf('$')<0)raw=raw.replace(/(\d+(?:\.\d+)?)\s*([\u2013\u2014])\s*(\d+(?:\.\d+)?)/g,function(m){return '$'+m+'$'});
  let out='';
  const blocks=[];const bre=/\$\$([^$]+)\$\$/g;let last=0,b;
  while((b=bre.exec(raw))){blocks.push({t:0,v:raw.slice(last,b.index)});blocks.push({t:1,v:b[1]});last=bre.lastIndex}
@@ -549,21 +550,37 @@ function autoMath(v){return mathHTML(v)}
 /* ===== جدول الفترات والتكرارات: يُعرض جدولًا كما في الكتاب ===== */
 function freqSplit(text){
  const raw=String(text??'');
- const mark=raw.search(/(المجموعات|الفترات)\s*و\s*التكرارات/);
+ /* الشكل الأول: مجموعات وتكرارات «10–20: 5» */
+ let kind='grp';
+ let mark=raw.search(/(المجموعات|الفترات)\s*و\s*التكرارات/);
+ /* الشكل الثاني: متجمع صاعد «أقل من 150: 3» بلا عمود فترات */
+ if(mark<0){mark=raw.search(/أقل\s*من\s*\d+(?:\.\d+)?\s*:\s*\d+/);kind='cum'}
  if(mark<0)return null;
- const stem=raw.slice(0,mark).trim();
- const rest=raw.slice(mark).replace(/^(المجموعات|الفترات)\s*و\s*التكرارات\s*:?/,'');
- const re=/(\d+(?:\.\d+)?)\s*[–\-—]\s*(\d+(?:\.\d+)?)\s*:\s*(\d+)/g;
+ const stem=raw.slice(0,mark).replace(/[:：،]\s*$/,'').trim();
+ let rest=raw.slice(mark);
+ if(kind==='grp')rest=rest.replace(/^(المجموعات|الفترات)\s*و\s*التكرارات\s*:?/,'');
  const rows=[];let m,last=0;
- while((m=re.exec(rest))){rows.push([m[1],m[2],m[3]]);last=re.lastIndex}
+ if(kind==='grp'){
+  const re=/(\d+(?:\.\d+)?)\s*[–\-—]\s*(\d+(?:\.\d+)?)\s*:\s*(\d+)/g;
+  while((m=re.exec(rest))){rows.push([m[1],m[2],m[3]]);last=re.lastIndex}
+ }else{
+  const re=/أقل\s*من\s*(\d+(?:\.\d+)?)\s*:\s*(\d+)/g;
+  while((m=re.exec(rest))){rows.push([m[1],m[2]]);last=re.lastIndex}
+ }
  if(rows.length<2)return null;
  rows.sort((a,b)=>Number(a[0])-Number(b[0]));
  const tail=rest.slice(last).replace(/^[\s.،:]+/,'').trim();
  const lab=/المجموعات/.test(raw.slice(mark,mark+40))?'المجموعات':'الفترات';
- return {stem:stem,tail:tail,rows:rows,lab:lab};
+ return {stem:stem,tail:tail,rows:rows,lab:lab,kind:kind};
 }
 /* سطران بترقيم الكتاب: كل مجموعة حدها الأدنى ثم شرطة، والتكرار تحتها، والتسمية على اليمين */
 function freqTableHTML(f){
+ if(f.kind==='cum'){
+  const rows=f.rows.map(r=>'<tr><td class="freq-bound"><span dir="ltr">'+escapeHTML(r[0])+'</span></td><td class="freq-cnt">'+escapeHTML(r[1])+'</td></tr>').join('');
+  return '<div class="freq-wrap"><table class="freq-tbl freq-cum" dir="rtl">'+
+   '<thead><tr><th class="freq-lab">أقل من</th><th class="freq-lab">التكرار المتجمع</th></tr></thead>'+
+   '<tbody>'+rows+'</tbody></table></div>';
+ }
  const groups=f.rows.map(r=>'<td class="freq-grp"><span dir="ltr">'+escapeHTML(r[0]+'\u00A0–')+'</span></td>').join('');
  const counts=f.rows.map(r=>'<td class="freq-cnt">'+escapeHTML(r[2])+'</td>').join('');
  const cls=f.rows.length>=7?'freq-tbl freq-wide':'freq-tbl';

@@ -130,4 +130,5 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .freq-lab{background:#0f463f;color:#ffffff;font-weight:700;position:sticky;right:0;z-index:1}
 .freq-grp span{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'TVMath',sans-serif;font-weight:700;color:#ffd166}
 .freq-cnt{font-weight:700;color:#eafaf6}
+.freq-bound{font-weight:700;color:#ffd166}
 .freq-tail{margin-top:0.25em;font-weight:700}
