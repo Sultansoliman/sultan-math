@@ -128,6 +128,13 @@ input,select,textarea{font-size:16px}
  .sum-term{border:1px solid #cbd5e1!important}
  .sum-q{border:1px solid #cbd5e1!important}
 }
+
+@media (max-width:639px){
+ #dashboard .hero .btn{width:100%}
+ #navBtns.open{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:6px}
+ #navBtns.open>*{width:100%;justify-content:center;text-align:center;display:flex;align-items:center;min-height:42px}
+ #navBtns.open #who{grid-column:1/-1;justify-content:center}
+}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -181,7 +188,8 @@ input,select,textarea{font-size:16px}
    <span class="bg-gradient-to-tr from-purple-accent to-teal-accent font-outfit font-extrabold text-2xl px-3.5 py-1.5 rounded-2xl border border-white/20">س</span>
    <span><span class="font-black text-xl block">السلطان للرياضيات</span><span class="text-xs text-teal-bg/80">الرياضيات – الصف الثاني الإعدادي – الترم الأول</span></span>
   </button>
-  <div class="flex flex-wrap items-center gap-2">
+  <button id="navToggle" onclick="toggleNav()" class="sm:hidden bg-white/10 hover:bg-white/20 border border-white/20 px-3 py-2 rounded-xl text-sm font-bold btn" aria-label="القائمة">☰ القائمة</button>
+  <div id="navBtns" class="hidden sm:flex flex-wrap items-center gap-2">
    <label class="teacher-only nonadmin cursor-pointer bg-amber-400 hover:bg-amber-300 text-teal-dark font-extrabold px-3 py-2 rounded-xl text-sm btn">📁 تحديث بنك Excel<input id="excelFile" type="file" accept=".xlsx,.xls,.csv" class="hidden"></label>
    <button onclick="exportBackup()" class="teacher-only nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">⬇ نسخة احتياطية</button>
    <button onclick="showView('people')" class="t-only bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">👥 <span id="pplLbl">الطلاب</span></button><button onclick="showView('release')" class="t-only nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">🔓 إتاحة الأسئلة</button><button onclick="showView('dashboard')" class="nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">الرئيسية</button><span id="who" class="text-xs px-2 text-teal-bg/90"></span><button onclick="changePw()" title="تغيير كلمة السر" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">🔑</button><button onclick="doLogout()" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">خروج</button>
@@ -190,25 +198,25 @@ input,select,textarea{font-size:16px}
 </header>
 <main class="max-w-7xl mx-auto w-full flex-1 px-4 sm:px-6 py-7">
  <section id="dashboard" class="space-y-6">
-  <div class="hero rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden">
+  <div class="hero rounded-3xl p-5 sm:p-10 text-white relative overflow-hidden">
    <div class="relative max-w-3xl space-y-4">
     <span class="inline-block bg-white/10 border border-white/20 text-amber-200 px-4 py-1.5 rounded-full text-sm font-bold">✨ تدريب واختبارات ومتابعة تقدمك</span>
-    <h1 class="text-3xl sm:text-5xl font-black leading-tight">طريقك للتفوق في الرياضيات</h1>
-    <p class="text-teal-50 leading-8">تدرّب على مسائل بنكك، اختبر مستواك، وتابع القواعد التي تحتاج إلى مزيد من الممارسة. الإتقان يُحسب من أسئلة مختلفة، لا من تكرار سؤال واحد.</p>
-    <div class="flex flex-wrap gap-3 pt-2">
-     <button onclick="openSetup('adaptive')" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-6 py-3 rounded-2xl">🎯 اختبار تكيفي</button>
-     <button onclick="showView('setup')" class="btn bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl">⚙️ تخصيص اختبار</button>
-     <button onclick="openTermExam()" class="btn bg-white text-teal-dark hover:bg-teal-bg font-black px-6 py-3 rounded-2xl">📝 اختبار الترم</button>
-     <button onclick="openSummaries()" class="btn bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl">📖 ملخصات الدروس</button>
+    <h1 class="text-2xl sm:text-5xl font-black leading-tight">طريقك للتفوق في الرياضيات</h1>
+    <p class="text-sm sm:text-base text-teal-50 leading-7 sm:leading-8">تدرّب على مسائل بنكك، اختبر مستواك، وتابع القواعد التي تحتاج إلى مزيد من الممارسة. الإتقان يُحسب من أسئلة مختلفة، لا من تكرار سؤال واحد.</p>
+    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
+     <button onclick="openSetup('adaptive')" class="btn w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-6 py-3 rounded-2xl">🎯 اختبار تكيفي</button>
+     <button onclick="showView('setup')" class="btn w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl">⚙️ تخصيص اختبار</button>
+     <button onclick="openTermExam()" class="btn w-full sm:w-auto bg-white text-teal-dark hover:bg-teal-bg font-black px-6 py-3 rounded-2xl">📝 اختبار الترم</button>
+     <button onclick="openSummaries()" class="btn w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl">📖 ملخصات الدروس</button>
     </div>
    </div>
   </div>
   <div id="examResume" class="hide"></div>
-  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-   <div class="glass rounded-2xl p-5"><div class="text-sm muted">إجمالي الأسئلة</div><div id="statQuestions" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
-   <div class="glass rounded-2xl p-5"><div class="text-sm muted">الاختبارات المكتملة</div><div id="statAttempts" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
-   <div class="glass rounded-2xl p-5"><div class="text-sm muted">متوسط الدرجات</div><div id="statAverage" class="text-3xl font-black text-teal-dark mt-1">—</div><div id="statAvgNote" class="text-xs muted mt-1">—</div></div>
-   <div class="glass rounded-2xl p-5"><div class="text-sm muted">التغطية والإتقان</div><div class="mt-2 space-y-2"><div><div class="flex justify-between text-xs font-bold text-slate-600"><span>التغطية</span><span id="statCoverage" class="ltr">—</span></div><div class="progress mt-1"><span id="statCoverageBar" style="width:0%;background:#94a3b8"></span></div></div><div><div class="flex justify-between text-xs font-bold text-slate-600"><span>الإتقان</span><span id="statMastery" class="ltr">—</span></div><div class="progress mt-1"><span id="statMasteryBar" style="width:0%"></span></div></div></div><div id="statStates" class="text-xs muted mt-2">—</div><div id="statDef" class="text-[11px] muted mt-1 leading-5">الإتقان = الأسئلة التي أجبتها إجابة صحيحة في آخر محاولة، من بين الأسئلة التي جرّبتها. التكرار لا يُحتسب.</div></div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+   <div class="glass rounded-2xl p-4 sm:p-5"><div class="text-xs sm:text-sm muted">إجمالي الأسئلة</div><div id="statQuestions" class="text-2xl sm:text-3xl font-black text-teal-dark mt-1">0</div></div>
+   <div class="glass rounded-2xl p-4 sm:p-5"><div class="text-xs sm:text-sm muted">الاختبارات المكتملة</div><div id="statAttempts" class="text-2xl sm:text-3xl font-black text-teal-dark mt-1">0</div></div>
+   <div class="glass rounded-2xl p-4 sm:p-5"><div class="text-xs sm:text-sm muted">متوسط الدرجات</div><div id="statAverage" class="text-2xl sm:text-3xl font-black text-teal-dark mt-1">—</div><div id="statAvgNote" class="text-xs muted mt-1">—</div></div>
+   <div class="glass rounded-2xl p-4 sm:p-5 col-span-2 lg:col-span-1"><div class="text-xs sm:text-sm muted">التغطية والإتقان</div><div class="mt-2 space-y-2"><div><div class="flex justify-between text-xs font-bold text-slate-600"><span>التغطية</span><span id="statCoverage" class="ltr">—</span></div><div class="progress mt-1"><span id="statCoverageBar" style="width:0%;background:#94a3b8"></span></div></div><div><div class="flex justify-between text-xs font-bold text-slate-600"><span>الإتقان</span><span id="statMastery" class="ltr">—</span></div><div class="progress mt-1"><span id="statMasteryBar" style="width:0%"></span></div></div></div><div id="statStates" class="text-xs muted mt-2">—</div><div id="statDef" class="text-[11px] muted mt-1 leading-5">الإتقان = الأسئلة التي أجبتها إجابة صحيحة في آخر محاولة، من بين الأسئلة التي جرّبتها. التكرار لا يُحتسب.</div></div>
   </div>
   <div class="grid lg:grid-cols-3 gap-5">
    <div class="glass rounded-2xl p-5 lg:col-span-2">
@@ -402,6 +410,10 @@ function save(key,value){if(window.cloudSave&&window.cloudSave(key,value))return
 /* ================= آخر نسخة من بنك الأسئلة ================= */
 const BANK_SRC={manifest:'bank-version.json',file:'math-question-bank-prep2-term1.xlsx'};
 const SRC_KEY=K('bank_src');
+/* نسخة البنك المنشورة محفوظة على الجهاز نفسه، حتى يفتح الموقع بالبنك كاملًا قبل أي حساب */
+const PUB_KEY=K('pub_bank');
+function pubBank(){const b=safeParse(localStorage.getItem(PUB_KEY),[]);return Array.isArray(b)&&b.length?b:[]}
+function savePubBank(b){try{localStorage.setItem(PUB_KEY,JSON.stringify(b))}catch(e){}}
 let applyAuto=false,lastAutoCount=0;
 async function sha256Hex(buf){const d=await crypto.subtle.digest('SHA-256',buf);return Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,'0')).join('')}
 function srcState(){return safeParse(localStorage.getItem(SRC_KEY),null)}
@@ -409,6 +421,7 @@ function showBankSrc(txt,btn){const el=$('bankSrc');if(!el)return;el.innerHTML=e
 function applyPending(autoLabel){
  if(!pendingImport||!pendingImport.valid.length)return false;
  bank=pendingImport.valid;
+ savePubBank(bank);
  save(KEYS.bank,bank);
  save(KEYS.import,{date:new Date().toLocaleString('ar-EG-u-nu-latn'),count:bank.length,sheet:autoLabel||pendingImport.sheet});
  closePreview();
@@ -527,6 +540,7 @@ function autoMath(v){return mathHTML(v)}
 function normMath(v){return String(v??'').replace(/[\u0660-\u0669]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
  .replace(/[−–—]/g,'-').replace(/[×∗]/g,'*').replace(/÷/g,'/').replace(/[\u064B-\u0652\u0640]/g,'')
  .replace(/\s+/g,'').replace(/,/g,'').toLowerCase()}
+function toggleNav(){const n=document.getElementById('navBtns');if(n)n.classList.toggle('open')}
 function showView(name){if((name==='people'||name==='release')&&window.ROLE!=='teacher'&&window.ROLE!=='admin')return;if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','exam','examResult','people','release','summaries'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();if(name==='summaries'&&window.renderSummaries)renderSummaries();window.scrollTo({top:0,behavior:'smooth'})}
 /* ===== وحدات منهج الرياضيات — الصف الثاني الإعدادي — الترم الأول ===== */
 const UNITS=[
@@ -553,7 +567,7 @@ function skillStats(){const o={};bank.forEach(q=>{const k=q.skill||'عام',s=qS
 function normEn(v){let s=String(v??'').toLowerCase().replace(/[’‘`]/g,"'");[["can't","cannot"],["won't","will not"],["shan't","shall not"],["n't"," not"],["'m"," am"],["'re"," are"],["'ve"," have"],["'ll"," will"],["'d"," would"],["'s"," is"]].forEach(([a,b])=>{s=s.split(a).join(b)});return s.replace(/[.,!?;:"“”()\-]/g,' ').replace(/\bcan not\b/g,'cannot').replace(/\s+/g,' ').trim()}
 function typeName(t){return ({mcq:'اختيار من متعدد',tf:'صح أو خطأ',short:'إجابة قصيرة',steps:'سؤال بخطوات',proof:'برهان',open:'مسألة مفتوحة',image:'شكل هندسي'})[t]||t}
 function diffName(d){return ({easy:'سهل',medium:'متوسط',hard:'صعب'})[d]||'متوسط'}
-function loadData(){const c=window.CS;if(c){bank=c.bank||[];history=c.history||[];qStats=c.stats||{};statsArchive=c.statsArchive||{};return}
+function loadData(){const c=window.CS;if(c){const cb=c.bank||[];bank=(cb.length||window.ROLE==='student')?cb:pubBank();history=c.history||[];qStats=c.stats||{};statsArchive=c.statsArchive||{};return}
  const b=safeParse(localStorage.getItem(KEYS.bank),[]),h=safeParse(localStorage.getItem(KEYS.history),[]),st=safeParse(localStorage.getItem(KEYS.stats),{}),ar=safeParse(localStorage.getItem(KEYS.statsArch),{});
  bank=Array.isArray(b)?b:[];history=Array.isArray(h)?h:[];qStats=st&&typeof st==='object'?st:{};statsArchive=ar&&typeof ar==='object'?ar:{};
  if(window.ROLE==='student'){const rel=relState();bank=bank.filter(q=>rel[unitKey(q.unit)])}}
@@ -1839,12 +1853,18 @@ async function cloudBoot(){
  const p=await getDoc(doc(db,C.progress,me.uid)),pd=p.exists()?p.data():{};
  const qs=await getDocs(r==="teacher"?query(collection(db,C.banks),where("teacherId","==",tid)):query(collection(db,C.banks),where("teacherId","==",tid),where("released","==",true)));
  relC={};const b=[];qs.docs.map(d=>d.data()).sort((x,y)=>x.ord-y.ord||x.part-y.part).forEach(x=>{relC[x.unit]=!!x.released;b.push(...JSON.parse(x.data))});
+ let seeded=false;
+ if(!b.length&&r==="teacher"){const seed=pubBank();if(seed.length){b.push(...seed);seeded=true}}
  window.CS={bank:b,history:JSON.parse(pd.history||"[]"),stats:JSON.parse(pd.stats||"{}"),statsArchive:JSON.parse(pd.statsArchive||"{}")};
  saveRel(relC);
  g("login").classList.add("hide");
  bootUser({id:me.uid,name:me.name,role:r});
+ if(seeded){try{save(KEYS.bank,bank);showBankSrc("تم تحميل بنك الأسئلة المنشور ("+bank.length+" سؤالًا) وحفظه على حسابك.",true);notify("تم تحميل بنك الأسئلة: "+bank.length+" سؤالًا")}catch(e){}}
+ /* معلم بلا بنك على السحابة: يُحمَّل البنك المنشور فورًا لا ينتظر أي خطوة يدوية */
+ else if(!bank.length){try{pullLatestBank(true)}catch(e){}}
 }
-function bootCloud(){app=initializeApp(FB_CFG);auth=getAuth(app);db=getFirestore(app);authReady()}
+function bootCloud(){app=initializeApp(FB_CFG);auth=getAuth(app);db=getFirestore(app);authReady();
+ setTimeout(()=>{try{if(!me&&!localOn&&document.getElementById("login")&&!document.getElementById("login").classList.contains("hide")&&g("cform")&&g("cform").classList.contains("hide")&&g("csetup")&&g("csetup").classList.contains("hide")){useLocal()}}catch(e){}},9000)}
 if(FB_CFG){bootCloud()}
 </script>
 </body>
