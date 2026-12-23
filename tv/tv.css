@@ -86,7 +86,7 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%;
    font-family:'TVMath',sans-serif;font-variant-numeric:tabular-nums;
    padding:1px 7px;border-radius:6px;background:rgba(255,255,255,0.10);color:#ffffff}
-.grp-lab{font-family:'TVMath',sans-serif}
+.grp-lab{font-family:inherit}
 .m-block{display:block;text-align:center;margin:12px 0}
 .m-block .m{padding:6px 14px;font-size:1.05em}
 
