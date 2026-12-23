@@ -455,8 +455,9 @@ function wrapRuns(text){
   let run=m[0];
   if(!MATH_HAS.test(run))continue;
   let head='',tail='';
-  const tl=run.match(/[.,:;]+$/);if(tl){tail=tl[0];run=run.slice(0,run.length-tail.length)}
-  const hd=run.match(/^[.,:;]+/);if(hd){head=hd[0];run=run.slice(head.length)}
+  /* قوس فتح في آخر التعبير يخصّ النص العربي بعده، وقوس إغلاق في أوله يخصّ ما قبله */
+  const tl=run.match(/[.,:;(]+$/);if(tl){tail=tl[0];run=run.slice(0,run.length-tail.length)}
+  const hd=run.match(/^[.,:;)]+/);if(hd){head=hd[0];run=run.slice(head.length)}
   if(!run)continue;
   out+=escapeHTML(supify(text.slice(last,m.index)))+escapeHTML(head)+mathSpan(run)+escapeHTML(tail);
   last=m.index+m[0].length;
