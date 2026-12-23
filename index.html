@@ -17,8 +17,9 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}body{background:#F8F5EC;color:#1E293B;font-family:'Tajawal',sans-serif}.font-outfit{font-family:'Outfit',sans-serif}.glass{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid rgba(14,112,112,.13);box-shadow:0 10px 30px -5px rgba(7,90,92,.06)}.hero{background:linear-gradient(135deg,#075A5C,#043A3B)}.btn{transition:.18s}.btn:disabled{opacity:.45;cursor:not-allowed}.choice{border:1px solid #d8e5e5;background:#fff;transition:.15s}.choice:hover{border-color:#0E7070;background:#EAF4F4}.choice.selected{border-color:#075A5C;background:#EAF4F4;box-shadow:inset 0 0 0 1px #075A5C}.choice.correct{border-color:#16a34a;background:#f0fdf4}.choice.wrong{border-color:#dc2626;background:#fef2f2}.progress{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#0E7070,#1FB5B7);border-radius:99px}.progress>span[style*="width:0%"]{display:none}.hide{display:none!important}input,select,textarea{outline-color:#0E7070}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}.muted{color:#64748b}.tag{font-size:12px;padding:4px 9px;border-radius:999px;background:#EEF2FF;color:#4f46e5}.toast{position:fixed;bottom:20px;left:20px;z-index:100;max-width:min(92vw,440px);box-shadow:0 10px 30px #0002}.ltr{direction:ltr;unicode-bidi:plaintext}
 /* ===== عرض الرياضيات: كل تعبير داخل عزل اتجاه من الشمال لليمين ===== */
-.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'Outfit','Tajawal',sans-serif;white-space:nowrap;padding:0 3px;font-variant-numeric:tabular-nums}
-.m-ans{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'Outfit','Tajawal',sans-serif;padding:0 3px}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;font-family:'Outfit','Tajawal',sans-serif;padding:1px 5px;border-radius:6px;background:rgba(14,112,112,.07);font-variant-numeric:tabular-nums}
+.m-block{display:block;text-align:center;margin:10px 0}
+.m-block .m{padding:5px 12px;font-size:1.08em}
 body{font-size:16.5px}@media(max-width:640px){.hero h1{font-size:1.8rem}.mobile-stack{flex-direction:column;align-items:stretch}}
 
 .role-student .teacher-only,.role-student .t-only,.role-admin .nonadmin{display:none!important}
@@ -122,6 +123,7 @@ input,select,textarea{font-size:16px}
  .sum-bar-row{margin:4px 0!important}
  .sum-tree-branch ul{font-size:9.6pt!important}
  .sum-lead{background:#F1F7F7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .m{background:#F1F7F7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .sum-q .bg-teal-bg{background:#F1F7F7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .sum-term{border:1px solid #cbd5e1!important}
  .sum-q{border:1px solid #cbd5e1!important}
@@ -437,15 +439,44 @@ function norm(v){return String(v??'').replace(/\u0640/g,'').replace(/[أإآ]/g,
 const SUP_MAP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','n':'ⁿ','x':'ˣ'};
 function supify(s){return String(s).replace(/\^\{?([0-9+\-nx]+)\}?/g,(m,g)=>[...g].map(c=>SUP_MAP[c]||c).join(''))}
 function mathSpan(s){return '<span class="m" dir="ltr">'+escapeHTML(supify(s))+'</span>'}
-function hasArabic(s){return /[\u0600-\u06FF]/.test(String(s||''))}
-function mathHTML(v){
- const raw=String(v??'');let out='',i=0;const re=/\$([^$]+)\$/g;let m;
- while((m=re.exec(raw))){out+=escapeHTML(supify(raw.slice(i,m.index)));out+=mathSpan(m[1]);i=re.lastIndex}
- out+=escapeHTML(supify(raw.slice(i)));
+function mathBlock(s){return '<div class="m-block"><span class="m" dir="ltr">'+escapeHTML(supify(s))+'</span></div>'}
+/* محارف التعبير الرياضي: أرقام لاتينية وهندية، حروف لاتينية، عمليات، ورموز هندسية */
+const MATH_CH='0-9\u0660-\u0669A-Za-z+\\-\u2212\u00d7\u00f7*/=<>\\u2264\\u2265\\u2260\u00b1\u221a\u00b0\u00b2\u00b3\u2074\u2075\u207f\u00bd\u00bc\u00be.,:%^_|()\\[\\]{}';
+const MATH_RUN=new RegExp('['+MATH_CH+'](?:['+MATH_CH+']| (?=['+MATH_CH+']))*','g');
+const MATH_HAS=new RegExp('[0-9\u0660-\u0669A-Za-z]');
+/* يعزل كل تعبير رياضي كوحدة كاملة من أول محرف رياضي إلى آخره، بما فيه + أو - أو رقم في آخره.
+   المقطع العاري داخل جملة عربية يُعزل تلقائيًا، والمقطع بين $...$ يُعزل كما هو،
+   و$$...$$ يظهر في سطر مستقل في وسطه. */
+function wrapRuns(text){
+ let out='',last=0;MATH_RUN.lastIndex=0;let m;
+ while((m=MATH_RUN.exec(text))){
+  let run=m[0];
+  if(!MATH_HAS.test(run))continue;
+  let head='',tail='';
+  const tl=run.match(/[.,:;]+$/);if(tl){tail=tl[0];run=run.slice(0,run.length-tail.length)}
+  const hd=run.match(/^[.,:;]+/);if(hd){head=hd[0];run=run.slice(head.length)}
+  if(!run)continue;
+  out+=escapeHTML(supify(text.slice(last,m.index)))+escapeHTML(head)+mathSpan(run)+escapeHTML(tail);
+  last=m.index+m[0].length;
+ }
+ out+=escapeHTML(supify(text.slice(last)));
  return out;
 }
-/* للخيارات والإجابات: النص الخالي من العربية تعبير رياضي كامل، فيُعزل كله */
-function autoMath(v){const s=String(v??'');if(s.includes('$'))return mathHTML(s);return hasArabic(s)?escapeHTML(supify(s)):mathSpan(s)}
+function mathHTML(v){
+ const raw=String(v??'');let out='';
+ const blocks=[];const bre=/\$\$([^$]+)\$\$/g;let last=0,b;
+ while((b=bre.exec(raw))){blocks.push({t:0,v:raw.slice(last,b.index)});blocks.push({t:1,v:b[1]});last=bre.lastIndex}
+ blocks.push({t:0,v:raw.slice(last)});
+ blocks.forEach(seg=>{
+  if(seg.t===1){out+=mathBlock(seg.v);return}
+  const txt=seg.v,inline=/\$([^$]+)\$/g;let j=0,x;
+  while((x=inline.exec(txt))){out+=wrapRuns(txt.slice(j,x.index));out+=mathSpan(x[1]);j=inline.lastIndex}
+  out+=wrapRuns(txt.slice(j));
+ });
+ return out;
+}
+/* الخيارات والإجابات تمر من نفس المسار: معزولة سواء كُتبت بين $ أو عارية */
+function autoMath(v){return mathHTML(v)}
 /* تطبيع إجابة رياضية: مسافات وعلامات متكافئة */
 function normMath(v){return String(v??'').replace(/[\u0660-\u0669]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
  .replace(/[−–—]/g,'-').replace(/[×∗]/g,'*').replace(/÷/g,'/').replace(/[\u064B-\u0652\u0640]/g,'')
