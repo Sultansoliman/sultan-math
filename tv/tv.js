@@ -116,6 +116,7 @@
     wrap.className = 'rowwrap';
     var a = document.createElement('a');
     a.className = 'row' + (sumHref ? ' withsum' : '');
+    if (sumHref) a.setAttribute('data-sum', '1');
     a.setAttribute('href', href);
     a.setAttribute('data-i', String(i));
     a.innerHTML = '<span class="cnt">' + count + '</span><span class="ttl">' + title + '</span>';
@@ -138,7 +139,7 @@
     var rows = rowsOf(which), k;
     for (k = 0; k < rows.length; k++) {
       var on = (k === i);
-      rows[k].className = 'row' + (on ? ' sel' : '');
+      rows[k].className = 'row' + (rows[k].getAttribute('data-sum') ? ' withsum' : '') + (on ? ' sel' : '');
       rows[k].setAttribute('aria-selected', on ? 'true' : 'false');
     }
     if (focusIt && rows[i] && rows[i].focus) {
