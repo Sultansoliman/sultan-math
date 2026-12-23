@@ -147,7 +147,7 @@ input,select,textarea{font-size:16px}
 .freq-grp span{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums;font-weight:700;color:#043A3B}
 .freq-cnt{font-weight:800;color:#075A5C;font-variant-numeric:tabular-nums}
 .freq-tail{margin-top:6px;font-weight:700}
-@media (max-width:480px){.freq-tbl{font-size:0.9rem}.freq-tbl th,.freq-tbl td{padding:6px 4px}}
+@media (max-width:480px){.freq-tbl{font-size:0.9rem}.freq-tbl th,.freq-tbl td{padding:6px 4px}.freq-tbl.freq-wide{font-size:0.8rem}}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -569,7 +569,8 @@ function freqSplit(text){
 function freqTableHTML(f){
  const groups=f.rows.map(r=>'<td class="freq-grp"><span dir="ltr">'+escapeHTML(r[0]+'\u00A0–')+'</span></td>').join('');
  const counts=f.rows.map(r=>'<td class="freq-cnt">'+escapeHTML(r[2])+'</td>').join('');
- return '<div class="freq-wrap"><table class="freq-tbl" dir="rtl"><tbody>'+
+ const cls=f.rows.length>=7?'freq-tbl freq-wide':'freq-tbl';
+ return '<div class="freq-wrap"><table class="'+cls+'" dir="rtl"><tbody>'+
   '<tr><th class="freq-lab" scope="row">'+escapeHTML(f.lab)+'</th>'+groups+'</tr>'+
   '<tr><th class="freq-lab" scope="row">التكرار</th>'+counts+'</tr>'+
   '</tbody></table></div>';

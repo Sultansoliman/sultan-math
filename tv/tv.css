@@ -125,6 +125,7 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .freq-wrap::-webkit-scrollbar{height:0.14em}
 .freq-wrap::-webkit-scrollbar-thumb{background:#1d6b60;border-radius:0.07em}
 .freq-tbl{width:100%;margin:0 auto;border-collapse:collapse;font-size:0.62em;line-height:1.25}
+.freq-tbl.freq-wide{font-size:0.55em}
 .freq-tbl th,.freq-tbl td{padding:0.18em 0.4em;border:0.05em solid #14564d;text-align:center;white-space:nowrap;vertical-align:middle}
 .freq-lab{background:#0f463f;color:#ffffff;font-weight:700;position:sticky;right:0;z-index:1}
 .freq-grp span{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'TVMath',sans-serif;font-weight:700;color:#ffd166}
