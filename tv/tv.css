@@ -46,7 +46,7 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .opt.correct{border-color:#4ade80;background:#0d3f2c}
 .opt.correct .ltr{color:#4ade80}
 
-.figwrap{text-align:center;margin:10px 0}
+.figwrap{text-align:center;margin:10px 0;height:340px;line-height:0}
 .figwrap img{height:320px;width:auto;max-width:100%;background:#ffffff;border-radius:14px;padding:10px}
 
 .answer{margin-top:0.55em;padding:0.5em 0.6em;border:5px solid #ffd166;border-radius:20px;background:#062e29}

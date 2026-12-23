@@ -185,10 +185,11 @@
     }
     $('qBody').innerHTML = h;
 
-    /* الشكل يحتاج إعادة قياس بعد تحميله، وإخفاؤه إن فشل تحميله */
+    /* الشكل يبقى مخفيًا حتى يجهز، فلا يظهر إطار أبيض فارغ، ثم يُعاد القياس */
     var fig = $('qBody').getElementsByTagName('img')[0];
     if (fig) {
-      fig.onload = function () { fit(); };
+      fig.style.visibility = 'hidden';
+      fig.onload = function () { fig.style.visibility = 'visible'; fit(); };
       fig.onerror = function () {
         var wrap = fig.parentNode;
         if (wrap && wrap.className.indexOf('figwrap') >= 0) wrap.style.display = 'none';
@@ -198,6 +199,7 @@
 
     applyReveal();
     fit();
+    preloadNext();
   }
 
   /* إظهار/إخفاء الإجابة لا يعيد رسم السؤال، فلا يعاد تحميل الصورة ولا القياس الكامل */
@@ -214,6 +216,16 @@
     if (S.rev) { box.innerHTML = answerHtml(q); box.className = 'answer'; }
     else { box.innerHTML = ''; box.className = 'answer hide'; }
     $('qHint').innerHTML = S.rev ? HINT_ON : HINT_OFF;
+  }
+
+  /* تحميل شكل السؤال التالي مسبقًا حتى لا يتأخر عند الانتقال */
+  var preloaded = {};
+  function preloadNext() {
+    var n = S.qs[S.qi + 1];
+    if (!n || !n.img || preloaded[n.img]) return;
+    preloaded[n.img] = 1;
+    var im = new Image();
+    im.src = n.img;
   }
 
   function contentH() {
