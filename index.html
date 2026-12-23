@@ -1519,10 +1519,10 @@ function sumToggleZoom(){try{localStorage.setItem(K('sum_zoom'),sumZoom()?'0':'1
 function sumExtras(l,idx){const out=[];['tables','figs'].forEach(k=>(l[k]||[]).forEach(x=>{const af=(x.after===undefined||x.after===null)?null:x.after;if(af===idx)out.push([k,x])}));return out}
 function sumFigHTML(kind,x){
  const cap='<figcaption class="sum-fig-cap">'+escapeHTML(x.title||'')+'</figcaption>';
- const note=x.note?'<div class="sum-fig-note">'+escapeHTML(x.note)+'</div>':'';
+ const note=x.note?'<div class="sum-fig-note">'+mathHTML(x.note)+'</div>':'';
  if(kind==='tables'){
-  const head='<thead><tr>'+(x.head||[]).map(c=>'<th>'+escapeHTML(c)+'</th>').join('')+'</tr></thead>';
-  const body='<tbody>'+(x.rows||[]).map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+escapeHTML((x.head||[])[i]||'')+'"'+(i===0?' class="sum-tbl-k"':'')+'>'+escapeHTML(c)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  const head='<thead><tr>'+(x.head||[]).map(c=>'<th>'+mathHTML(c)+'</th>').join('')+'</tr></thead>';
+  const body='<tbody>'+(x.rows||[]).map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+escapeHTML((x.head||[])[i]||'')+'"'+(i===0?' class="sum-tbl-k"':'')+'>'+mathHTML(c)+'</td>').join('')+'</tr>').join('')+'</tbody>';
   return '<figure class="sum-fig sum-tbl-fig">'+cap+'<div class="sum-tbl-wrap"><table class="sum-tbl">'+head+body+'</table></div>'+note+'</figure>';
  }
  if(x.kind==='img'){
@@ -1533,23 +1533,23 @@ function sumFigHTML(kind,x){
  if(x.kind==='bars'){
   const series=x.series||[{name:''}];
   let max=x.max||1;(x.rows||[]).forEach(r=>(r.vals||[]).forEach(v=>{if((v.v||0)>max)max=v.v}));
-  const legend=series.length>1?'<div class="sum-bars-legend">'+series.map((sr,i)=>'<span><i class="bg-b'+(i%2)+'"></i>'+escapeHTML(sr.name)+'</span>').join('')+'</div>':'';
+  const legend=series.length>1?'<div class="sum-bars-legend">'+series.map((sr,i)=>'<span><i class="bg-b'+(i%2)+'"></i>'+mathHTML(sr.name)+'</span>').join('')+'</div>':'';
   const rows=(x.rows||[]).map(r=>{
    const lines=(r.vals||[]).map((v,i)=>{
     const w=Math.max(1,Math.round((v.v||0)/max*100));
-    const pre=series.length>1&&series[i%2]?escapeHTML(series[i%2].name)+': ':'';
-    return '<div class="sum-bar-line"><div class="sum-bar bg-b'+(i%2)+'" style="width:'+w+'%"></div><span class="sum-bar-val">'+pre+escapeHTML(v.text||'')+'</span></div>';
+    const pre=series.length>1&&series[i%2]?mathHTML(series[i%2].name)+': ':'';
+    return '<div class="sum-bar-line"><div class="sum-bar bg-b'+(i%2)+'" style="width:'+w+'%"></div><span class="sum-bar-val">'+pre+mathHTML(v.text||'')+'</span></div>';
    }).join('');
-   return '<div class="sum-bar-row"><span class="sum-bar-label">'+escapeHTML(r.label||'')+'</span><div class="sum-bar-track">'+lines+'</div></div>';
+   return '<div class="sum-bar-row"><span class="sum-bar-label">'+mathHTML(r.label||'')+'</span><div class="sum-bar-track">'+lines+'</div></div>';
   }).join('');
   return '<figure class="sum-fig sum-bars-fig">'+cap+legend+'<div class="sum-bars">'+rows+'</div>'+note+'</figure>';
  }
  if(x.kind==='flow'){
-  const steps=(x.steps||[]).map((st,i)=>'<li><span class="sum-flow-n">'+(i+1)+'</span><div><b>'+escapeHTML(st.t||'')+'</b>'+(st.d?'<span class="sum-flow-d">'+escapeHTML(st.d)+'</span>':'')+'</div></li>').join('');
+  const steps=(x.steps||[]).map((st,i)=>'<li><span class="sum-flow-n">'+(i+1)+'</span><div><b>'+mathHTML(st.t||'')+'</b>'+(st.d?'<span class="sum-flow-d">'+mathHTML(st.d)+'</span>':'')+'</div></li>').join('');
   return '<figure class="sum-fig sum-flow-fig">'+cap+'<ol class="sum-flow">'+steps+'</ol>'+note+'</figure>';
  }
- const br=(x.branches||[]).map(b=>'<div class="sum-tree-branch"><b>'+escapeHTML(b.t||'')+'</b><ul>'+(b.items||[]).map(i=>'<li>'+escapeHTML(i)+'</li>').join('')+'</ul></div>').join('');
- return '<figure class="sum-fig sum-tree-fig">'+cap+(x.root?'<div class="sum-tree-root">'+escapeHTML(x.root)+'</div>':'')+'<div class="sum-tree-branches">'+br+'</div>'+note+'</figure>';
+ const br=(x.branches||[]).map(b=>'<div class="sum-tree-branch"><b>'+mathHTML(b.t||'')+'</b><ul>'+(b.items||[]).map(i=>'<li>'+mathHTML(i)+'</li>').join('')+'</ul></div>').join('');
+ return '<figure class="sum-fig sum-tree-fig">'+cap+(x.root?'<div class="sum-tree-root">'+mathHTML(x.root)+'</div>':'')+'<div class="sum-tree-branches">'+br+'</div>'+note+'</figure>';
 }
 function sumFigBlock(l,idx){const ex=sumExtras(l,idx);return ex.length?ex.map(([k,x])=>sumFigHTML(k,x)).join(''):''}
 function renderSumLesson(){
@@ -1557,7 +1557,7 @@ function renderSumLesson(){
  if(!l){sumState.view='units';renderSummaries();return}
  const u=UNITS[l.unit-1],zoom=sumZoom();
  let h='<div class="flex flex-wrap items-center gap-2 noprint">'+
-  '<button onclick="sumOpenUnit('+l.unit+')" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm">→ '+escapeHTML(u.key)+'</button>'+
+  '<button onclick="sumOpenUnit('+l.unit+')" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm">→ '+mathHTML(u.key)+'</button>'+
   '<button onclick="sumBackToUnits()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm">كل الوحدات</button>'+
   '<button onclick="sumToggleZoom()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm" title="تكبير أو تصغير خط الملخص">🔠 '+(zoom?'خط عادي':'خط أكبر')+'</button>'+
   '<button onclick="window.print()" class="btn bg-teal-primary hover:bg-teal-light text-white font-black px-4 py-2 rounded-xl text-sm mr-auto">🖨 طباعة الملخص</button></div>';
@@ -1567,18 +1567,18 @@ function renderSumLesson(){
   '<h1 class="text-2xl sm:text-3xl font-black text-teal-dark mt-1 leading-tight">'+escapeHTML(l.fullTitle)+'</h1>'+
   '<div class="flex flex-wrap items-center gap-2 mt-2"><span class="tag" style="background:#FEF3C7;color:#92400E">📄 صفحات الكتاب: '+escapeHTML(l.pages)+'</span>'+
   '<span class="text-xs muted">ملخص من كتاب الرياضيات — الصف الثاني الإعدادي — الترم الأول 2026/2027</span></div></div>';
- h+='<p class="sum-lead text-base sm:text-lg leading-8 bg-teal-bg border-r-4 border-teal-primary rounded-xl p-3 mb-4">'+escapeHTML(l.lead)+'</p>';
+ h+='<p class="sum-lead text-base sm:text-lg leading-8 bg-teal-bg border-r-4 border-teal-primary rounded-xl p-3 mb-4">'+mathHTML(l.lead)+'</p>';
  h+=sumFigBlock(l,'lead');
  l.sections.forEach((sec,si)=>{
-  h+='<div class="sum-sec mt-4"><h2 class="font-black text-xl text-teal-dark">'+escapeHTML(sec.h)+'</h2><ul class="mt-2 space-y-2 text-base sm:text-lg leading-8 list-disc pr-5">'+
-   sec.items.map(it=>'<li>'+escapeHTML(it)+'</li>').join('')+'</ul></div>';
+  h+='<div class="sum-sec mt-4"><h2 class="font-black text-xl text-teal-dark">'+mathHTML(sec.h)+'</h2><ul class="mt-2 space-y-2 text-base sm:text-lg leading-8 list-disc pr-5">'+
+   sec.items.map(it=>'<li>'+mathHTML(it)+'</li>').join('')+'</ul></div>';
   h+=sumFigBlock(l,si);
  });
  h+=sumFigBlock(l,null);
  h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">🔑 المصطلحات والمفاهيم</h2><div class="grid sm:grid-cols-2 gap-2 mt-2">'+
-  l.terms.map(t=>'<div class="sum-term border border-teal-200 rounded-xl p-3"><div class="font-black text-teal-primary text-base">'+escapeHTML(t.t)+'</div><div class="text-base leading-7 mt-1">'+escapeHTML(t.d)+'</div></div>').join('')+'</div></div>';
+  l.terms.map(t=>'<div class="sum-term border border-teal-200 rounded-xl p-3"><div class="font-black text-teal-primary text-base">'+mathHTML(t.t)+'</div><div class="text-base leading-7 mt-1">'+mathHTML(t.d)+'</div></div>').join('')+'</div></div>';
  h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">❓ أسئلة متوقعة وإجاباتها</h2><div class="space-y-3 mt-2">'+
-  l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3"><div class="font-black text-teal-dark text-base sm:text-lg leading-7">'+(i+1)+'. '+escapeHTML(q.q)+'</div><div class="text-base leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+escapeHTML(q.a)+'</div></div>').join('')+'</div></div>';
+  l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3"><div class="font-black text-teal-dark text-base sm:text-lg leading-7">'+(i+1)+'. '+mathHTML(q.q)+'</div><div class="text-base leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+mathHTML(q.a)+'</div></div>').join('')+'</div></div>';
  h+='<div class="text-xs muted mt-5 pt-3 border-t border-slate-200">المحتوى مأخوذ من كتاب الطالب، الرياضيات، الصف الثاني الإعدادي، الفصل الدراسي الأول، صفحات '+escapeHTML(l.pages)+'.</div>';
  h+='</div>';
  el.innerHTML=h;
