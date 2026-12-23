@@ -66,8 +66,8 @@
     S.rev = false;
     S.label = label;
     S.unit = ui;
-    renderQ();
     show('q');
+    renderQ();
   }
 
   function partsHtml(q) {
@@ -135,6 +135,7 @@
   /* تصغير الخط حتى يدخل المحتوى كله في الشاشة، ثم توسيطه رأسيًا */
   function fit() {
     var box = $('qScroll');
+    if (!box.clientHeight) return; /* الشاشة مخفية الآن: لا قياس */
     box.className = 'qscroll';
     box.style.paddingTop = '0px';
     var size = 64;
