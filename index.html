@@ -955,6 +955,8 @@ function answerOk(given,cands){
  if(list.some(c=>normMath(c)===normMath(g)))return true;
  if(list.some(c=>numEq(c,g)))return true;
  if(!/[A-Za-z\u0621-\u064a]/.test(g))return false;
+ /* إجابة رياضية لا تُقبل بمطابقة الكلمات العربية، لأنها تُسقط الإشارات */
+ if(/[0-9\u0660-\u0669+\-\u2212\u00d7\u00f7*/=()^\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u221a\u221b\u00b1]/.test(g))return false;
  return markOk(g,list)}
 function markGrade(q,a){const given=Array.isArray(a)?a:[];
  const rows=(q.marks||[]).map(m=>{const g=String((given.find(x=>Number(x.n)===m.n)||{}).v||'').trim();

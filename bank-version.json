@@ -1,13 +1,13 @@
 {
   "app": "sultan-math",
-  "version": 1,
-  "phase": 1,
+  "version": 2,
+  "phase": 2,
   "file": "math-question-bank-prep2-term1.xlsx",
-  "sha256": "2c793d4b17f133fc0174dc9d5e9e93e5d317b4a5a262fed411248f6a6fc6294b",
+  "sha256": "c5432f924f45cee13b23143590041206c711e592a7c2855e0be1511ebc8edc92",
   "updated": "2026-12-23",
   "units": 4,
-  "lessons": 17,
-  "rules": 23,
-  "questions": 250,
-  "note": "المرحلة ١: الوحدة الأولى كاملة، ٢٥٠ سؤالًا على ٢٣ قاعدة."
+  "lessons": 9,
+  "rules": 40,
+  "questions": 470,
+  "note": "المرحلة ٢: الوحدة الأولى ٢٥٠ سؤالًا على ٢٣ قاعدة، والوحدة الثانية 220 سؤالًا على ١٧ قاعدة."
 }
