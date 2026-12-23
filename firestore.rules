@@ -1,0 +1,67 @@
+rules_version = '2';
+/* Sultan apps — Firestore rules.
+   One project serves the English and the Studies app. The users collection is shared (one account
+   signs in to both); each app keeps its question bank and progress in its own collections.
+   Paste this into Firebase console → Firestore Database → Rules → Publish. */
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function profile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isStaff() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && profile().role in ['teacher', 'admin']
+        && profile().active != false;
+    }
+    function myTeacherId() { return profile().teacherId; }
+
+    // One-time marker so the first-run teacher setup cannot be run twice.
+    match /meta/{docId} {
+      allow read: if true;
+      allow create: if docId == 'setup' && !exists(/databases/$(database)/documents/meta/setup);
+      allow update, delete: if false;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+      // The teacher creates student accounts; the very first teacher creates their own profile
+      // while the project is still unclaimed.
+      allow create: if isStaff()
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.role == 'teacher'
+            && !exists(/databases/$(database)/documents/meta/setup));
+      // A teacher manages accounts. Anyone else may only edit their own name.
+      allow update: if isStaff()
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.role == resource.data.role
+            && request.resource.data.active == resource.data.active
+            && request.resource.data.teacherId == resource.data.teacherId);
+      allow delete: if false;
+    }
+
+    match /banks_en/{docId} {
+      allow read: if signedIn() && (isStaff() || (resource.data.released == true && resource.data.teacherId == myTeacherId()));
+      allow create, update: if isStaff() && request.resource.data.teacherId == request.auth.uid;
+      allow delete: if isStaff() && resource.data.teacherId == request.auth.uid;
+    }
+    match /banks_ss/{docId} {
+      allow read: if signedIn() && (isStaff() || (resource.data.released == true && resource.data.teacherId == myTeacherId()));
+      allow create, update: if isStaff() && request.resource.data.teacherId == request.auth.uid;
+      allow delete: if isStaff() && resource.data.teacherId == request.auth.uid;
+    }
+
+    match /progress_en/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid
+        || (isStaff() && get(/databases/$(database)/documents/users/$(uid)).data.teacherId == request.auth.uid));
+      allow create, update: if signedIn() && request.auth.uid == uid;
+      allow delete: if false;
+    }
+    match /progress_ss/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid
+        || (isStaff() && get(/databases/$(database)/documents/users/$(uid)).data.teacherId == request.auth.uid));
+      allow create, update: if signedIn() && request.auth.uid == uid;
+      allow delete: if false;
+    }
+  }
+}

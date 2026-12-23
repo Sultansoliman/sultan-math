@@ -151,6 +151,28 @@ input,select,textarea{font-size:16px}
   <label class="block font-bold text-sm">تأكيد كلمة السر<input id="spw2" type="password" dir="ltr"></label>
   <div id="serr" class="text-red-600 text-sm font-bold"></div>
   <button onclick="createTeacher()" class="btn w-full bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-2xl">إنشاء الحساب والبدء</button>
+  <p class="text-xs muted leading-6">حسابات هذا المتصفح شغالة زي ما هي، من غير إنترنت.</p>
+  <button onclick="useCloud()" class="text-xs text-teal-primary underline font-bold">الدخول بالحساب السحابي</button>
+ </div>
+ <div id="cform" class="hide space-y-3 text-right">
+  <p class="text-sm font-bold text-teal-dark">دخول بحسابك</p>
+  <label class="block font-bold text-sm">اسم المستخدم<input id="cu" dir="ltr" autocomplete="username" autocapitalize="none"></label>
+  <label class="block font-bold text-sm">كلمة السر<input id="cp" type="password" dir="ltr" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></label>
+  <div id="cerr" class="text-red-600 text-sm font-bold"></div>
+  <button onclick="doLogin()" class="btn w-full bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-2xl">دخول</button>
+  <p class="text-xs muted leading-6">الحساب ده بيشتغل في التطبيقات التلاتة: الرياضيات والانجليزي والدراسات.</p>
+  <button onclick="useLocal()" class="text-xs text-teal-primary underline font-bold">دخول بحساب محفوظ على هذا الجهاز (بدون إنترنت)</button>
+ </div>
+ <div id="csetup" class="hide space-y-3 text-right">
+  <p class="text-sm font-bold text-teal-dark">أول تشغيل: أنشئ حساب المعلم</p>
+  <label class="block font-bold text-sm">الاسم<input id="csu" placeholder="اسم المعلم"></label>
+  <label class="block font-bold text-sm">اسم المستخدم<input id="csuser" dir="ltr" autocomplete="username" autocapitalize="none" placeholder="teacher"></label>
+  <label class="block font-bold text-sm">كلمة السر<input id="cspw" type="password" dir="ltr" placeholder="6 أحرف أو أكثر"></label>
+  <label class="block font-bold text-sm">تأكيد كلمة السر<input id="cspw2" type="password" dir="ltr"></label>
+  <div id="cserr" class="text-red-600 text-sm font-bold"></div>
+  <button id="csbtn" onclick="createTeacher()" class="btn w-full bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-2xl">إنشاء الحساب والبدء</button>
+  <p class="text-xs muted leading-6">الحساب ده بيبقى المعلم في التطبيقات التلاتة.</p>
+  <button onclick="useLocal()" class="text-xs text-teal-primary underline font-bold">دخول بحساب محفوظ على هذا الجهاز (بدون إنترنت)</button>
  </div></div></div>
 <script>window.__ready=0;setTimeout(()=>{if(!window.__ready)document.getElementById('lstatus').textContent='تعذر التحميل. تحقق من الاتصال بالإنترنت وأعد فتح الصفحة.'},9000)</script>
 <header class="bg-teal-dark text-white sticky top-0 z-40 shadow-lg">
@@ -394,6 +416,7 @@ function applyPending(autoLabel){
  return true;
 }
 async function pullLatestBank(manual){
+ if(window.ROLE==='student')return;
  lastAutoCount=0;
  if(!window.XLSX){if(manual)notify('مكتبة Excel لم تُحمَّل. تحقق من الاتصال وأعد فتح الصفحة.');return}
  try{
@@ -501,7 +524,7 @@ function autoMath(v){return mathHTML(v)}
 function normMath(v){return String(v??'').replace(/[\u0660-\u0669]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
  .replace(/[−–—]/g,'-').replace(/[×∗]/g,'*').replace(/÷/g,'/').replace(/[\u064B-\u0652\u0640]/g,'')
  .replace(/\s+/g,'').replace(/,/g,'').toLowerCase()}
-function showView(name){if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','exam','examResult','people','release','summaries'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();if(name==='summaries'&&window.renderSummaries)renderSummaries();window.scrollTo({top:0,behavior:'smooth'})}
+function showView(name){if((name==='people'||name==='release')&&window.ROLE!=='teacher'&&window.ROLE!=='admin')return;if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','exam','examResult','people','release','summaries'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();if(name==='summaries'&&window.renderSummaries)renderSummaries();window.scrollTo({top:0,behavior:'smooth'})}
 /* ===== وحدات منهج الرياضيات — الصف الثاني الإعدادي — الترم الأول ===== */
 const UNITS=[
  {key:'الوحدة الأولى',title:'الأعداد والعمليات عليها',lessons:5},
@@ -757,7 +780,7 @@ function parseQuestion(row,idx){
  }
  return {question:q};
 }
-function importExcel(event){
+function importExcel(event){if(needsTeacher())return;
  const file=event.target.files?.[0];if(!file)return;
  const ext=file.name.split('.').pop().toLowerCase();
  const read=async()=>{
@@ -830,8 +853,8 @@ function confirmImport(){
  applyPending();
  notify(`تم تحديث بنك الأسئلة بنجاح: ${bank.length} سؤال.`);renderDashboard();
 }
-function clearBank(){if(!bank.length){notify('لا يوجد بنك لحذفه.');return}if(confirm('هل أنت متأكد من حذف بنك الأسئلة المحفوظ؟ لن يتم حذف سجل المحاولات.')){bank=[];save(KEYS.bank,bank);renderDashboard();notify('تم حذف بنك الأسئلة.')}}
-function downloadTemplate(){
+function clearBank(){if(needsTeacher())return;if(!bank.length){notify('لا يوجد بنك لحذفه.');return}if(confirm('هل أنت متأكد من حذف بنك الأسئلة المحفوظ؟ لن يتم حذف سجل المحاولات.')){bank=[];save(KEYS.bank,bank);renderDashboard();notify('تم حذف بنك الأسئلة.')}}
+function downloadTemplate(){if(needsTeacher())return;
  if(!window.XLSX){notify('يلزم الاتصال بالإنترنت لتنزيل قالب Excel.');return}
  const data=[
  {'الرمز':'M001','الوحدة':'الوحدة الأولى','الدرس':'الأعداد النسبية','القاعدة':'قوى العدد','المهارة':'حساب','صفحة الكتاب':'12','مستوى الصعوبة':'سهل','نوع السؤال':'اختيار من متعدد','نص السؤال':'قيمة $2^3 + 5$ تساوي:','(A)':'$8$','(B)':'$13$','(C)':'$11$','(D)':'$16$','الإجابة (حرف)':'B','التفسير':'$2^3 = 8$ ثم $8 + 5 = 13$.'},
@@ -843,9 +866,9 @@ function downloadTemplate(){
  ];
  const ws=XLSX.utils.json_to_sheet(data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'بنك الأسئلة');XLSX.writeFile(wb,'قالب_بنك_أسئلة_الرياضيات.xlsx');
 }
-function exportBackup(){const payload={app:'SS',version:1,exportedAt:new Date().toISOString(),bank,history,qStats,statsArchive};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});downloadBlob(blob,'SS_backup_'+new Date().toISOString().slice(0,10)+'.json')}
+function exportBackup(){if(needsTeacher())return;const payload={app:'SS',version:1,exportedAt:new Date().toISOString(),bank,history,qStats,statsArchive};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});downloadBlob(blob,'SS_backup_'+new Date().toISOString().slice(0,10)+'.json')}
 function downloadBlob(blob,name){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-function clearHistory(){if(confirm('مسح سجل المحاولات والإحصاءات؟')){history=[];qStats={};statsArchive={};save(KEYS.history,history);save(KEYS.stats,qStats);save(KEYS.statsArch,statsArchive);renderDashboard();notify('تم مسح السجل والإحصاءات.')}}
+function needsTeacher(){if(window.ROLE==='student'){notify('ده للمعلم بس.');return true}return false} function clearHistory(){if(confirm('مسح سجل المحاولات والإحصاءات؟')){history=[];qStats={};statsArchive={};save(KEYS.history,history);save(KEYS.stats,qStats);save(KEYS.statsArch,statsArchive);renderDashboard();notify('تم مسح السجل والإحصاءات.')}}
 function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function openSetup(m){showView('setup');$('modeFilter').value=m}
 function setUnitChecks(v){document.querySelectorAll('#unitChecks input').forEach(x=>x.checked=v)}
@@ -1694,6 +1717,129 @@ window.setRel=el=>{const u=decodeURIComponent(el.dataset.u),v=el.checked;const r
  const us=usersState(),me=us.find(u=>u.id===localStorage.getItem(KEYS.session));
  if(me&&me.active!==false){bootUser(me)}else{openLogin()}
 })();
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,createUserWithEmailAndPassword,updatePassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,updateDoc,collection,query,where,getDocs,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+/* ——— الحسابات (Firebase) ———
+   نفس مشروع التطبيقات التلاتة. الحساب واحد بيشتغل في الرياضيات والانجليزي والدراسات.
+   بيانات الرياضيات لوحدها: banks_math و progress_math، وقايمة users مشتركة.
+   لو الجهاز عليه حسابات محلية قديمة، فيه زرار «دخول بحساب محفوظ على هذا الجهاز» بيفتح النظام المحلي زي ما هو. */
+const FB_CFG={apiKey:"AIzaSyAK_YHF0MYoFCU1rRWo9_ddNh9XG3gl5bs",authDomain:"sultan-apps.firebaseapp.com",projectId:"sultan-apps",storageBucket:"sultan-apps.firebasestorage.app",messagingSenderId:"1054905083644",appId:"1:1054905083644:web:31807d6ae38d93e12fd979"};
+const APP_NS="math";
+const MAIL_DOMAIN="sultan.app";
+const g=id=>document.getElementById(id),em=u=>u+"@"+MAIL_DOMAIN;
+const C={users:"users",banks:"banks_"+APP_NS,progress:"progress_"+APP_NS,meta:"meta"};
+let app,auth,db,me=null,relC={},tm=null,setupInFlight=null,setupKnown=null,localOn=false;
+const L={login:window.doLogin,createTeacher:window.createTeacher,logout:window.doLogout,changePw:window.changePw,renderPeople:window.renderPeople,addPeople:window.addPeople,toggleU:window.toggleU,renderRelease:window.renderRelease,setRel:window.setRel};
+const arErr=e=>({"auth/invalid-credential":"اسم المستخدم أو كلمة السر غير صحيحة","auth/invalid-email":"اسم المستخدم غير صالح","auth/email-already-in-use":"اسم المستخدم مستخدم بالفعل","auth/weak-password":"كلمة السر ضعيفة","auth/too-many-requests":"محاولات كثيرة، حاول لاحقًا","auth/network-request-failed":"تحقق من الاتصال بالإنترنت","auth/invalid-api-key":"مفتاح Firebase غير صحيح","permission-denied":"ليست لديك صلاحية لهذه العملية"})[e.code]||("خطأ: "+(e.code||e.message));
+function hideAllForms(){["lform","lsetup","cform","csetup"].forEach(id=>{if(g(id))g(id).classList.add("hide")})}
+function showCloudLogin(){localOn=false;g("login").classList.remove("hide");if(g("lstatus"))g("lstatus").classList.add("hide");hideAllForms();g("cform").classList.remove("hide")}
+function showCloudSetup(){localOn=false;g("login").classList.remove("hide");if(g("lstatus"))g("lstatus").classList.add("hide");hideAllForms();g("csetup").classList.remove("hide")}
+window.useLocal=()=>{localOn=true;g("login").classList.remove("hide");hideAllForms();if(usersState().length){g("lform").classList.remove("hide")}else{g("lsetup").classList.remove("hide")}};
+window.useCloud=()=>{localOn=false;authScreen()};
+async function authScreen(){
+ if(!FB_CFG){window.useLocal();return}
+ showCloudLogin();
+ if(setupKnown===null){try{const s=await getDoc(doc(db,C.meta,"setup"));setupKnown=s.exists()}catch(e){setupKnown=true}}
+ if(setupKnown===false)showCloudSetup();
+}
+async function cloudLogin(){const u=g("cu").value.trim().toLowerCase(),p=g("cp").value,r=g("cerr");r.textContent="";if(!u||!p){r.textContent="اكتب اسم المستخدم وكلمة السر";return}try{await signInWithEmailAndPassword(auth,em(u),p)}catch(e){r.textContent=arErr(e)}}
+window.createTeacher=async()=>{
+ if(localOn||!FB_CFG)return L.createTeacher();
+ const name=g("csu").value.trim(),un=g("csuser").value.trim().toLowerCase(),pw=g("cspw").value,pw2=g("cspw2").value,err=g("cserr"),btn=g("csbtn");
+ err.textContent="";
+ if(!name){err.textContent="اكتب الاسم.";return}
+ if(!/^[a-z0-9._-]{3,20}$/.test(un)){err.textContent="اسم المستخدم حروف إنجليزية وأرقام من 3 إلى 20.";return}
+ if(!pw||pw.length<6){err.textContent="كلمة السر 6 أحرف أو أكثر.";return}
+ if(pw!==pw2){err.textContent="كلمتا السر غير متطابقتين.";return}
+ btn.disabled=true;btn.textContent="جارٍ إنشاء الحساب…";
+ setupInFlight=(async()=>{
+  const c=await createUserWithEmailAndPassword(auth,em(un),pw);
+  await setDoc(doc(db,C.users,c.user.uid),{name,username:un,role:"teacher",active:true,createdAt:Date.now()});
+  await setDoc(doc(db,C.meta,"setup"),{done:true,at:Date.now(),by:c.user.uid});
+  setupKnown=true;
+ })();
+ try{await setupInFlight}catch(e){err.textContent=arErr(e);btn.disabled=false;btn.textContent="إنشاء الحساب والبدء";setupInFlight=null}
+};
+window.doLogin=()=>{if(localOn||!FB_CFG)return L.login();return cloudLogin()};
+window.doLogout=()=>{if(me&&!localOn)return signOut(auth);return L.logout()};
+window.changePw=async()=>{
+ if(!me||localOn)return L.changePw();
+ const p=prompt("اكتب كلمة السر الجديدة (6 أحرف أو أكثر)");if(!p)return;
+ try{await updatePassword(auth.currentUser,p);notify("تم تغيير كلمة السر.")}catch(e){notify(e.code==="auth/requires-recent-login"?"اخرج وادخل تاني وجرب مرة كمان":arErr(e))}
+};
+window.cloudSave=(k,v)=>{
+ if(!me||localOn)return false;
+ if(k===KEYS.bank){saveBankCloud(v);return true}
+ if(k===KEYS.history||k===KEYS.stats||k===KEYS.statsArch){clearTimeout(tm);tm=setTimeout(()=>setDoc(doc(db,C.progress,me.uid),{name:me.name,history:JSON.stringify(history),stats:JSON.stringify(qStats),statsArchive:JSON.stringify(statsArchive),updated:Date.now()}).catch(()=>{}),800);return true}
+ return false;
+};
+async function saveBankCloud(b){try{
+ const old=await getDocs(query(collection(db,C.banks),where("teacherId","==",me.uid))),by={},nu=new Map(),nr={};
+ b.filter(q=>q.type!=="listening").forEach(q=>(by[q.unit]=by[q.unit]||[]).push(q));let ord=0;
+ for(const u of Object.keys(by)){for(let p=0;p*150<by[u].length;p++)nu.set(`${me.uid}_${ord}_${p}`,{teacherId:me.uid,unit:u,ord,part:p,released:!!relC[u],data:JSON.stringify(by[u].slice(p*150,p*150+150))});nr[u]=!!relC[u];ord++}
+ const bt=writeBatch(db);old.docs.forEach(d=>{if(!nu.has(d.id))bt.delete(d.ref)});nu.forEach((v,id)=>bt.set(doc(db,C.banks,id),v));await bt.commit();relC=nr;
+}catch(e){notify("تعذر حفظ البنك: "+arErr(e))}}
+async function cloudRenderPeople(){
+ const us=(await getDocs(query(collection(db,C.users),where("teacherId","==",me.uid)))).docs.map(d=>({id:d.id,...d.data()}));
+ const ps=await Promise.all(us.map(u=>getDoc(doc(db,C.progress,u.id)).catch(()=>null)));
+ const rows=us.map((u,i)=>{let n="—",a="—";const p=ps[i];if(p&&p.exists()){const h=JSON.parse(p.data().history||"[]");n=h.length;if(n)a=(weightedAverage(h)??0)+"%"}
+  return `<tr class="border-t"><td class="py-2">${escapeHTML(u.name)}</td><td dir="ltr">${escapeHTML(u.username)}</td><td>${n}</td><td>${a}</td><td><button class="btn tag" onclick="toggleU('${u.id}',${u.active!==false})">${u.active!==false?'مفعّل ✓ (إيقاف)':'موقوف (تفعيل)'}</button></td></tr>`}).join("");
+ if(g('pTbl'))g('pTbl').innerHTML=`<tr class="muted"><th class="text-right p-2">الاسم</th><th class="text-right p-2">المستخدم</th><th class="text-right p-2">الاختبارات</th><th class="text-right p-2">المتوسط</th><th class="text-right p-2">الحالة</th></tr>`+(rows||'<tr><td class="py-3 muted" colspan="5">لا توجد حسابات طلاب بعد</td></tr>');
+}
+async function cloudAddPeople(){
+ const box=g('pMsg'),lines=g('pBulk').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ if(!lines.length)return;
+ const bad=[];let ok=0;box.textContent="جارٍ الإنشاء…";
+ const sa=getAuth(initializeApp(FB_CFG,"sec"+Date.now()));
+ for(const l of lines){
+  const parts=l.split(/\s*[,،\t]\s*/),name=parts[0],un=(parts[1]||'').toLowerCase(),pw=parts[2];
+  if(!name||!/^[a-z0-9._-]{3,20}$/.test(un)||!pw||pw.length<6){bad.push(l+' ← بيانات غير صالحة');continue}
+  try{const c=await createUserWithEmailAndPassword(sa,em(un),pw);await signOut(sa);
+   await setDoc(doc(db,C.users,c.user.uid),{name,username:un,role:"student",active:true,teacherId:me.uid,createdAt:Date.now()});ok++}catch(e){bad.push(un+' ← '+arErr(e))}}
+ box.innerHTML=`تم إنشاء ${ok} حساب.`+(bad.length?'<br>تعذر: '+bad.map(escapeHTML).join('<br>'):'');
+ g('pBulk').value='';cloudRenderPeople();
+}
+async function cloudRenderRelease(){
+ const c={};bank.filter(q=>q.type!=="listening").forEach(q=>c[q.unit]=(c[q.unit]||0)+1);
+ const el=g('relList');if(!el)return;
+ const units=Object.keys(c).length?Object.keys(c):UNIT_KEYS;
+ el.innerHTML=units.map(u=>`<label class="flex items-center justify-between bg-white rounded-xl p-3 border"><span><b>${escapeHTML(unitLong(u))}</b> <span class="tag">${c[u]||0} سؤال</span></span><input type="checkbox" class="w-5 h-5" ${relC[u]?'checked':''} data-u="${encodeURIComponent(u)}" onchange="setRel(this)"></label>`).join('');
+}
+async function cloudSetRel(el){
+ const u=decodeURIComponent(el.dataset.u),v=el.checked;
+ try{const qs=await getDocs(query(collection(db,C.banks),where("teacherId","==",me.uid),where("unit","==",u))),bt=writeBatch(db);qs.docs.forEach(d=>bt.update(d.ref,{released:v}));await bt.commit();relC[u]=v;saveRel(relC);notify(v?'تمت إتاحة الوحدة للطلاب':'تم إخفاء الوحدة عن الطلاب')}catch(e){el.checked=!v;notify(arErr(e))}
+}
+window.renderPeople=()=>{if(me&&!localOn)return cloudRenderPeople();return L.renderPeople()};
+window.addPeople=()=>{if(me&&!localOn)return cloudAddPeople();return L.addPeople()};
+window.toggleU=async(id,a)=>{if(me&&!localOn){try{await updateDoc(doc(db,C.users,id),{active:!a});cloudRenderPeople()}catch(e){notify(arErr(e))}return}return L.toggleU(id,a)};
+window.renderRelease=()=>{if(me&&!localOn)return cloudRenderRelease();return L.renderRelease()};
+window.setRel=el=>{if(me&&!localOn)return cloudSetRel(el);return L.setRel(el)};
+function authReady(){onAuthStateChanged(auth,async u=>{
+ if(setupInFlight){try{await setupInFlight}catch(e){}}
+ if(!u){me=null;await authScreen();return}
+ try{
+  const s=await getDoc(doc(db,C.users,u.uid));
+  if(!s.exists()||s.data().active===false){await signOut(auth);await authScreen();g("cerr").textContent="الحساب غير مفعّل أو غير مسجل.";return}
+  me={uid:u.uid,...s.data()};await cloudBoot()
+ }catch(e){await signOut(auth);await authScreen();g("cerr").textContent=arErr(e)}
+});}
+async function cloudBoot(){
+ localOn=false;
+ const r=me.role, tid=r==="teacher"?me.uid:me.teacherId;
+ if(!tid){await signOut(auth);await authScreen();g("cerr").textContent="حساب الطالب ده مش مربوط بمعلم لسه.";return}
+ const p=await getDoc(doc(db,C.progress,me.uid)),pd=p.exists()?p.data():{};
+ const qs=await getDocs(r==="teacher"?query(collection(db,C.banks),where("teacherId","==",tid)):query(collection(db,C.banks),where("teacherId","==",tid),where("released","==",true)));
+ relC={};const b=[];qs.docs.map(d=>d.data()).sort((x,y)=>x.ord-y.ord||x.part-y.part).forEach(x=>{relC[x.unit]=!!x.released;b.push(...JSON.parse(x.data))});
+ window.CS={bank:b,history:JSON.parse(pd.history||"[]"),stats:JSON.parse(pd.stats||"{}"),statsArchive:JSON.parse(pd.statsArchive||"{}")};
+ saveRel(relC);
+ g("login").classList.add("hide");
+ bootUser({id:me.uid,name:me.name,role:r});
+}
+function bootCloud(){app=initializeApp(FB_CFG);auth=getAuth(app);db=getFirestore(app);authReady()}
+if(FB_CFG){bootCloud()}
 </script>
 </body>
 </html>
