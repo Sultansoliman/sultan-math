@@ -132,3 +132,12 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .freq-cnt{font-weight:700;color:#eafaf6}
 .freq-bound{font-weight:700;color:#ffd166}
 .freq-tail{margin-top:0.25em;font-weight:700}
+
+.sumflow{list-style:none;padding:0;margin:0.1em 0 0.2em}
+.sumflow li{display:flex;gap:0.5em;align-items:flex-start;margin-bottom:0.35em}
+.sumflow-n{flex:0 0 1.5em;height:1.5em;border-radius:50%;background:#1d6b60;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sumflow b{color:#ffd166}
+.sumflow-d{display:block;color:#eafaf6}
+.sumrule{border:0.09em solid #1d6b60;background:#0c332e;border-radius:0.5em;padding:0.4em 0.6em;margin:0.3em 0}
+.sumrule-h{font-weight:700;color:#ffd166;margin-bottom:0.2em}
+.sumrule ul{margin:0;padding-right:1.1em}
