@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="summaries-data.js?v=2"></script>
+<script src="summaries-data.js?v=3"></script>
 <script>
 tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#F0EAD8',300:'#E5DBC1'},teal:{dark:'#043A3B',primary:'#075A5C',light:'#0E7070',soft:'#158B8C',accent:'#1FB5B7',bg:'#EAF4F4'},purple:{accent:'#6366F1',light:'#818CF8',soft:'#EEF2FF'},gold:{primary:'#D97706',light:'#F59E0B',bg:'#FEF3C7'}},fontFamily:{tajawal:['Tajawal','sans-serif'],outfit:['Outfit','sans-serif']}}}};
 </script>
@@ -529,7 +529,10 @@ function wrapRuns(text){
 const MATH_ONE=new RegExp('['+MATH_CH+']');
 const BR_CLOSE={'{':'}','(':')','[':']'};
 function mathHTML(v){
- const raw=String(v??'');let out='';
+ let raw=String(v??'');
+ /* مدى رقمي زي «106–111» أو «10 – 20» يُعزل وحدة واحدة، وإلا انقلب ترتيبه في سطر عربي */
+ if(raw.indexOf('$')<0)raw=raw.replace(/(\d+(?:\.\d+)?)\s*([\u2013\u2014])\s*(\d+(?:\.\d+)?)/g,function(m,a,d,b){return '$'+a+d+b+'$'});
+ let out='';
  const blocks=[];const bre=/\$\$([^$]+)\$\$/g;let last=0,b;
  while((b=bre.exec(raw))){blocks.push({t:0,v:raw.slice(last,b.index)});blocks.push({t:1,v:b[1]});last=bre.lastIndex}
  blocks.push({t:0,v:raw.slice(last)});
@@ -1608,7 +1611,7 @@ function renderSumLessons(){
  ls.forEach(l=>{
   h+='<button onclick="sumOpenLesson(\''+l.id+'\')" class="w-full text-right glass rounded-2xl p-4 hover:bg-teal-bg transition flex flex-wrap items-center justify-between gap-2">'+
    '<span><span class="block font-black text-teal-dark">'+escapeHTML(l.fullTitle)+'</span>'+
-   '<span class="block text-xs muted mt-1">صفحات الكتاب: '+escapeHTML(l.pages)+'</span></span>'+
+   '<span class="block text-xs muted mt-1">صفحات الكتاب: '+mathHTML(l.pages)+'</span></span>'+
    '<span class="tag">'+l.sections.length+' أقسام · '+l.questions.length+' سؤالًا متوقعًا · 📊 '+((l.tables||[]).length)+' جدول · '+((l.figs||[]).length)+' رسم</span></button>';
  });
  h+='</div>';
@@ -1665,7 +1668,7 @@ function renderSumLesson(){
  h+='<div class="sum-print-head border-b-2 border-teal-200 pb-3 mb-4">'+
   '<div class="text-xs font-bold text-teal-primary">'+escapeHTML(u.key)+' — '+escapeHTML(u.title)+'</div>'+
   '<h1 class="text-2xl sm:text-3xl font-black text-teal-dark mt-1 leading-tight">'+escapeHTML(l.fullTitle)+'</h1>'+
-  '<div class="flex flex-wrap items-center gap-2 mt-2"><span class="tag" style="background:#FEF3C7;color:#92400E">📄 صفحات الكتاب: '+escapeHTML(l.pages)+'</span>'+
+  '<div class="flex flex-wrap items-center gap-2 mt-2"><span class="tag" style="background:#FEF3C7;color:#92400E">📄 صفحات الكتاب: '+mathHTML(l.pages)+'</span>'+
   '<span class="text-xs muted">ملخص من كتاب الرياضيات — الصف الثاني الإعدادي — الترم الأول 2026/2027</span></div></div>';
  h+='<p class="sum-lead text-base sm:text-lg leading-8 bg-teal-bg border-r-4 border-teal-primary rounded-xl p-3 mb-4">'+mathHTML(l.lead)+'</p>';
  h+=sumFigBlock(l,'lead');
@@ -1679,7 +1682,7 @@ function renderSumLesson(){
   l.terms.map(t=>'<div class="sum-term border border-teal-200 rounded-xl p-3"><div class="font-black text-teal-primary text-base">'+mathHTML(t.t)+'</div><div class="text-base leading-7 mt-1">'+mathHTML(t.d)+'</div></div>').join('')+'</div></div>';
  h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">❓ أسئلة متوقعة وإجاباتها</h2><div class="space-y-3 mt-2">'+
   l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3"><div class="font-black text-teal-dark text-base sm:text-lg leading-7">'+(i+1)+'. '+mathHTML(q.q)+'</div><div class="text-base leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+mathHTML(q.a)+'</div></div>').join('')+'</div></div>';
- h+='<div class="text-xs muted mt-5 pt-3 border-t border-slate-200">المحتوى مأخوذ من كتاب الطالب، الرياضيات، الصف الثاني الإعدادي، الفصل الدراسي الأول، صفحات '+escapeHTML(l.pages)+'.</div>';
+ h+='<div class="text-xs muted mt-5 pt-3 border-t border-slate-200">المحتوى مأخوذ من كتاب الطالب، الرياضيات، الصف الثاني الإعدادي، الفصل الدراسي الأول، صفحات '+mathHTML(l.pages)+'.</div>';
  h+='</div>';
  el.innerHTML=h;
 }
