@@ -105,6 +105,16 @@
       }
     }
     $('qBody').innerHTML = h;
+    /* الشكل يحتاج إعادة قياس بعد تحميله، وإخفاؤه إن فشل تحميله */
+    var fig = $('qBody').getElementsByTagName('img')[0];
+    if (fig) {
+      fig.onload = function () { fit(); };
+      fig.onerror = function () {
+        var wrap = fig.parentNode;
+        if (wrap && wrap.className.indexOf('figwrap') >= 0) wrap.style.display = 'none';
+        fit();
+      };
+    }
 
     var box = $('answerBox');
     if (S.rev) {
