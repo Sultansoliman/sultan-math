@@ -11,6 +11,11 @@
     else if (window.TV_BANK_JSON) B = JSON.parse(window.TV_BANK_JSON);
   } catch (err) { B = null; }
 
+  var SUM = null;
+  try {
+    if (window.TV_SUM_JSON) SUM = JSON.parse(window.TV_SUM_JSON);
+  } catch (err2) { SUM = null; }
+
   function $(id) { return document.getElementById(id); }
 
   function esc(t) {
@@ -22,7 +27,8 @@
   var LETTERS = ['A', 'B', 'C', 'D'];
 
   /* كل الحالة مشتقة من العنوان */
-  var S = { screen: 'home', uSel: 0, lSel: 0, unit: -1, lesson: -1, list: [], qi: 0, rev: false, label: '' };
+  var S = { screen: 'home', uSel: 0, lSel: 0, unit: -1, lesson: -1, list: [], qi: 0, rev: false, label: '',
+            sumKey: '', sumPage: 0, sumPages: 0 };
 
   /* ===== العناوين ===== */
   function hash() {
@@ -45,6 +51,12 @@
     }
     if (clean[0] === 'u') {
       r.unit = (parseInt(clean[1], 10) || 1) - 1;
+      if (clean[2] === 'l' && clean[4] === 's') {
+        r.lesson = (parseInt(clean[3], 10) || 1) - 1;
+        r.view = 'sum';
+        r.page = (parseInt(clean[5], 10) || 1) - 1;
+        return r;
+      }
       if (clean[2] === 'l' && clean[4] === 'q') {
         r.lesson = (parseInt(clean[3], 10) || 1) - 1;
         r.view = 'q';
@@ -67,6 +79,7 @@
   function hUnitQ(u, qi, rev) { return '#u/' + (u + 1) + '/q/' + (qi + 1) + (rev ? '/a' : ''); }
   function hLessonQ(u, l, qi, rev) { return '#u/' + (u + 1) + '/l/' + (l + 1) + '/q/' + (qi + 1) + (rev ? '/a' : ''); }
   function hAllQ(qi, rev) { return '#all/q/' + (qi + 1) + (rev ? '/a' : ''); }
+  function hSum(u, l, page) { return '#u/' + (u + 1) + '/l/' + (l + 1) + '/s/' + ((page || 0) + 1); }
 
   function qHref(qi, rev) {
     if (S.unit < 0) return hAllQ(qi, rev);
@@ -79,6 +92,7 @@
     $('screenHome').className = 'screen' + (name === 'home' ? '' : ' hide');
     $('screenLessons').className = 'screen' + (name === 'lessons' ? '' : ' hide');
     $('screenQ').className = 'screen' + (name === 'q' ? '' : ' hide');
+    $('screenSum').className = 'screen' + (name === 'sum' ? '' : ' hide');
     $('boot').className = 'screen hide';
     S.screen = name;
   }
@@ -89,20 +103,34 @@
   }
 
   function listEl(which) { return $(which === 'u' ? 'unitList' : 'lessonList'); }
-  function rowsOf(which) { return listEl(which).getElementsByTagName('a'); }
+  function rowsOf(which) {
+    var all = listEl(which).getElementsByTagName('a'), out = [], i;
+    for (i = 0; i < all.length; i++) if (all[i].getAttribute('data-i') !== null) out.push(all[i]);
+    return out;
+  }
 
   /* ===== صفوف القوائم: روابط حقيقية ===== */
-  function makeRow(which, i, href, title, count) {
+  function makeRow(which, i, href, title, count, sumHref) {
     var li = document.createElement('li');
+    var wrap = document.createElement('div');
+    wrap.className = 'rowwrap';
     var a = document.createElement('a');
-    a.className = 'row';
+    a.className = 'row' + (sumHref ? ' withsum' : '');
     a.setAttribute('href', href);
     a.setAttribute('data-i', String(i));
     a.innerHTML = '<span class="cnt">' + count + '</span><span class="ttl">' + title + '</span>';
     a.onmouseover = function () { pointerTo(which, i); };
     a.onmousemove = function () { pointerTo(which, i); };
     a.onfocus = function () { onRowFocus(which, i); };
-    li.appendChild(a);
+    wrap.appendChild(a);
+    if (sumHref) {
+      var sc = document.createElement('a');
+      sc.className = 'sumchip';
+      sc.setAttribute('href', sumHref);
+      sc.innerHTML = 'الملخص';
+      wrap.appendChild(sc);
+    }
+    li.appendChild(wrap);
     return li;
   }
 
@@ -169,7 +197,8 @@
     var u = B.units[ui];
     var nodes = [makeRow('l', 0, hUnitQ(ui, 0, false), 'كل دروس ' + u.name, u.n + ' سؤالًا')];
     for (var i = 0; i < u.lessons.length; i++) {
-      nodes.push(makeRow('l', i + 1, hLessonQ(ui, i, 0, false), u.lessons[i].name, u.lessons[i].n + ' سؤالًا'));
+      var sh = hasSum(ui, i) ? hSum(ui, i, 0) : null;
+      nodes.push(makeRow('l', i + 1, hLessonQ(ui, i, 0, false), u.lessons[i].name, u.lessons[i].n + ' سؤالًا', sh));
     }
     $('unitTitle').innerHTML = u.name;
     $('unitSub').innerHTML = 'اختر درسًا للشرح';
@@ -332,6 +361,97 @@
     if (spare > 4) box.style.paddingTop = Math.floor(spare / 2) + 'px';
   }
 
+  /* ===== ملخص الدرس ===== */
+  var sumCache = {};
+
+  function hasSum(ui, li) { return !!(SUM && SUM.lessons && SUM.lessons[ui + ':' + li]); }
+  function sumLesson(ui, li) { return hasSum(ui, li) ? SUM.lessons[ui + ':' + li] : null; }
+
+  var SUM_CLASS = { lead: 'sumlead', h: 'sumh', p: 'sump', ex: 'sumex', tbl: 'sumfig', fig: 'sumfig',
+                    term: 'sumterm', q: 'sumq' };
+
+  function blockHtml(b) {
+    return '<div class="' + (SUM_CLASS[b.k] || 'sump') + '">' + b.html + '</div>';
+  }
+
+  /* تقسيم الملخص إلى صفحات بحجم ثابت، فلا حاجة للتمرير الحر */
+  function sumPages(key) {
+    if (sumCache[key]) return sumCache[key];
+    var les = SUM.lessons[key];
+    if (!les) return [];
+    var body = $('sumBody'), box = $('sumScroll');
+    var html = '', i;
+    for (i = 0; i < les.blocks.length; i++) html += blockHtml(les.blocks[i]);
+    body.innerHTML = html;
+    var avail = box.clientHeight, kids = body.childNodes, pages = [], cur = [], h = 0, k;
+    for (i = 0; i < kids.length; i++) {
+      if (kids[i].nodeType !== 1) continue;
+      k = kids[i].getBoundingClientRect().height + 14;
+      if (cur.length && h + k > avail) { pages.push(cur); cur = []; h = 0; }
+      cur.push(i);
+      h += k;
+    }
+    if (cur.length) pages.push(cur);
+    sumCache[key] = pages;
+    return pages;
+  }
+
+  function fitSum() {
+    var box = $('sumScroll');
+    if (!box.clientHeight) return;
+    box.className = 'qscroll';
+    box.style.paddingTop = '0px';
+    var sizes = [], s;
+    for (s = 40; s >= 20; s -= 2) sizes.push(s);
+    var lo = 0, hi = sizes.length - 1, best = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      box.style.fontSize = sizes[mid] + 'px';
+      if ($('sumBody').getBoundingClientRect().bottom <= box.getBoundingClientRect().bottom - 4) { best = mid; hi = mid - 1; }
+      else { lo = mid + 1; }
+    }
+    box.style.fontSize = (best >= 0 ? sizes[best] : sizes[sizes.length - 1]) + 'px';
+  }
+
+  function renderSum(ui, li, page) {
+    var key = ui + ':' + li;
+    var les = sumLesson(ui, li);
+    if (!les) { location.hash = hLessons(ui); return; }
+    showScreen('sum');
+    var box = $('sumScroll');
+    box.style.fontSize = '28px';
+    box.className = 'qscroll';
+    box.style.paddingTop = '0px';
+    var pages = sumPages(key);
+    if (!pages.length) { location.hash = hLessons(ui); return; }
+    var p = clamp(page, 0, pages.length - 1);
+    var html = '', i;
+    for (i = 0; i < pages[p].length; i++) html += blockHtml(les.blocks[pages[p][i]]);
+    $('sumBody').innerHTML = html;
+
+    S.sumKey = key;
+    S.sumPage = p;
+    S.sumPages = pages.length;
+    $('sumPos').innerHTML = 'صفحة ' + (p + 1) + ' من ' + pages.length;
+    $('sumMeta').innerHTML = les.title;
+
+    var next = p < pages.length - 1 ? hSum(ui, li, p + 1) : hLessonQ(ui, li, 0, false);
+    var prev = p > 0 ? hSum(ui, li, p - 1) : hLessons(ui);
+    $('sumCard').setAttribute('href', next);
+    $('sumHint').innerHTML =
+      '<a class="okchip" href="' + next + '">OK · ' + (p < pages.length - 1 ? 'الصفحة التالية' : 'إلى الأسئلة') + '</a>' +
+      '<a class="navchip" href="' + prev + '">← الصفحة السابقة</a>' +
+      '<a class="navchip" href="' + hLessonQ(ui, li, 0, false) + '">أسئلة الدرس</a>' +
+      '<a class="navchip" href="' + hLessons(ui) + '">رجوع للدروس</a>';
+
+    fitSum();
+    var fig = $('sumBody').getElementsByTagName('img')[0];
+    var figs = $('sumBody').getElementsByTagName('img'), fi;
+    for (fi = 0; fi < figs.length; fi++) {
+      figs[fi].onload = function () { fitSum(); };
+    }
+  }
+
   /* ===== التوجيه ===== */
   function render() {
     var r = parse();
@@ -346,6 +466,12 @@
       S.lesson = -1;
       renderLessons(S.unit);
       showScreen('lessons');
+      return;
+    }
+    if (r.view === 'sum') {
+      S.unit = clamp(r.unit, 0, B.units.length - 1);
+      S.lesson = clamp(r.lesson, 0, B.units[S.unit].lessons.length - 1);
+      renderSum(S.unit, S.lesson, r.page || 0);
       return;
     }
     var list, label;
@@ -432,8 +558,14 @@
     if (!k) return;
     var handled = true;
     if (k === 461 || k === 8 || k === 27) {
-      if (S.screen === 'q') go(S.unit >= 0 ? hLessons(S.unit) : hHome());
+      if (S.screen === 'q' || S.screen === 'sum') go(S.unit >= 0 ? hLessons(S.unit) : hHome());
       else if (S.screen === 'lessons') go(hHome());
+    } else if (S.screen === 'sum') {
+      if (k === 13 || k === 32 || k === 39 || k === 40 || k === 34) {
+        go($('sumCard').getAttribute('href'));
+      } else if (k === 37 || k === 38 || k === 33) {
+        go(S.sumPage > 0 ? hSum(S.unit, S.lesson, S.sumPage - 1) : hLessons(S.unit));
+      } else handled = false;
     } else if (S.screen === 'q') {
       if (k === 13 || k === 32) go(qHref(S.qi, !S.rev));
       else if (k === 39 || k === 40 || k === 34) go(qHref(clamp(S.qi + 1, 0, S.list.length - 1), false));

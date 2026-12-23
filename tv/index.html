@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>السلطان للرياضيات — وضع الشرح على التلفاز</title>
-<link rel="stylesheet" href="tv.css?v=14">
+<link rel="stylesheet" href="tv.css?v=15">
 </head>
 <body>
 <div id="app">
@@ -32,10 +32,21 @@
     <div class="hint" id="qHint"></div>
   </div>
 
+  <div id="screenSum" class="screen hide">
+    <div class="head"><span class="sub" id="sumPos">—</span><span class="brand small" id="sumMeta">—</span></div>
+    <a id="sumCard" class="qcard" href="#">
+      <div id="sumScroll" class="qscroll">
+        <div id="sumBody"></div>
+      </div>
+    </a>
+    <div class="hint" id="sumHint"></div>
+  </div>
+
   <div id="boot" class="screen"><div class="bootmsg">جارٍ التحميل…</div></div>
 
 </div>
 <script defer src="bank.js?v=7"></script>
-<script defer src="tv.js?v=14"></script>
+<script defer src="sum.js?v=1"></script>
+<script defer src="tv.js?v=15"></script>
 </body>
 </html>

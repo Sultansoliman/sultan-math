@@ -88,3 +88,33 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
    padding:1px 7px;border-radius:6px;background:rgba(255,255,255,0.10);color:#ffffff}
 .m-block{display:block;text-align:center;margin:12px 0}
 .m-block .m{padding:6px 14px;font-size:1.05em}
+
+/* ===== صف الدرس: رابط الأسئلة ورابط الملخص ===== */
+.rowwrap{position:relative}
+.row.withsum{padding-left:6.4em}
+.sumchip{position:absolute;left:0.55em;top:50%;margin-top:-0.95em;height:1.9em;line-height:1.9em;
+  padding:0 0.7em;border:0.08em solid #7fc9bb;border-radius:0.55em;background:#0e453e;color:#d8f6ef;
+  font-size:0.5em;font-weight:700;text-decoration:none;text-align:center;min-width:4.6em}
+.sumchip:focus{outline:none;border-color:#ffd166;background:#12544b;color:#ffffff;
+  box-shadow:0 0 0 0.35em rgba(255,209,102,0.45)}
+
+/* ===== ملخص الدرس ===== */
+#sumBody{font-size:1em;line-height:1.55;color:#ffffff}
+.sumlead{background:#0a312c;border-right:0.16em solid #ffd166;border-radius:0.3em;padding:0.45em 0.65em;margin:0 0 0.55em}
+.sumh{margin:0.6em 0 0.3em;color:#ffd166;font-weight:700;font-size:0.9em;border-bottom:0.06em solid #14564d;padding-bottom:0.15em}
+.sump{margin:0 0 0.32em;padding-right:0.85em;position:relative}
+.sump:before{content:'•';position:absolute;right:0;color:#7fc9bb}
+.sumex{margin:0 0 0.4em;background:#0d3f2c;border:0.07em solid #4ade80;border-radius:0.3em;padding:0.3em 0.5em}
+.sumterm{margin:0 0 0.35em;background:#0a312c;border:0.07em solid #14564d;border-radius:0.3em;padding:0.3em 0.5em}
+.sumterm .tt{color:#9fe0d2;font-weight:700}
+.sumq{margin:0 0 0.45em;background:#0a312c;border-radius:0.3em;padding:0.32em 0.55em}
+.sumq .qq{margin-bottom:0.15em}
+.sumq .qa{color:#4ade80;font-weight:700}
+.sumfig{margin:0 0 0.5em;text-align:center}
+.sumfigcap{color:#9fe0d2;font-size:0.8em;margin-bottom:0.2em;text-align:right}
+.sumfigimg{max-width:100%;height:auto;max-height:13em;background:#fff;border-radius:0.3em;padding:0.2em}
+.sumfignote{color:#8fd6c9;font-size:0.72em;text-align:right;margin-top:0.15em}
+.sumtbl{width:100%;border-collapse:collapse;font-size:0.72em;line-height:1.4}
+.sumtbl th{background:#0f463f;color:#ffffff;padding:0.25em 0.4em;border:0.05em solid #14564d;text-align:right}
+.sumtbl td{padding:0.22em 0.4em;border:0.05em solid #14564d;text-align:right}
+.sumtbl td.k{font-weight:700;color:#ffd166}
