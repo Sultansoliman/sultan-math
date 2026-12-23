@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>السلطان للرياضيات — وضع الشرح على التلفاز</title>
+<link rel="stylesheet" href="tv.css">
+</head>
+<body>
+<div id="app">
+
+  <div id="screenHome" class="screen">
+    <div class="head"><span class="brand">السلطان للرياضيات</span><span class="sub">وضع الشرح على التلفاز · اختر وحدة</span></div>
+    <ul id="unitList" class="list"></ul>
+    <div class="hint">▲ ▼ للتنقل · OK للاختيار</div>
+  </div>
+
+  <div id="screenLessons" class="screen hide">
+    <div class="head"><span class="brand" id="unitTitle">—</span><span class="sub" id="unitSub">—</span></div>
+    <ul id="lessonList" class="list"></ul>
+    <div class="hint">▲ ▼ للتنقل · OK للاختيار · رجوع للوحدات</div>
+  </div>
+
+  <div id="screenQ" class="screen hide">
+    <div class="head"><span class="sub" id="qPos">—</span><span class="brand small" id="qMeta">—</span></div>
+    <div id="qScroll" class="qscroll">
+      <div id="qBody"></div>
+      <div id="answerBox" class="answer hide"></div>
+    </div>
+    <div class="hint" id="qHint">OK لإظهار الإجابة · → السؤال التالي · ← السؤال السابق · رجوع للقائمة</div>
+  </div>
+
+  <div id="boot" class="screen"><div class="bootmsg">جارٍ التحميل…</div></div>
+
+</div>
+<script src="bank.js"></script>
+<script src="tv.js"></script>
+</body>
+</html>
