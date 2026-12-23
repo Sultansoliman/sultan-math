@@ -1518,7 +1518,7 @@ function sumZoom(){try{return localStorage.getItem(K('sum_zoom'))==='1'}catch(e)
 function sumToggleZoom(){try{localStorage.setItem(K('sum_zoom'),sumZoom()?'0':'1')}catch(e){}renderSumLesson()}
 function sumExtras(l,idx){const out=[];['tables','figs'].forEach(k=>(l[k]||[]).forEach(x=>{const af=(x.after===undefined||x.after===null)?null:x.after;if(af===idx)out.push([k,x])}));return out}
 function sumFigHTML(kind,x){
- const cap='<figcaption class="sum-fig-cap">'+escapeHTML(x.title||'')+'</figcaption>';
+ const cap='<figcaption class="sum-fig-cap">'+mathHTML(x.title||'')+'</figcaption>';
  const note=x.note?'<div class="sum-fig-note">'+mathHTML(x.note)+'</div>':'';
  if(kind==='tables'){
   const head='<thead><tr>'+(x.head||[]).map(c=>'<th>'+mathHTML(c)+'</th>').join('')+'</tr></thead>';
