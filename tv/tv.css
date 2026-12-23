@@ -86,6 +86,7 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .m{display:inline-block;direction:ltr;unicode-bidi:isolate;max-width:100%;
    font-family:'TVMath',sans-serif;font-variant-numeric:tabular-nums;
    padding:1px 7px;border-radius:6px;background:rgba(255,255,255,0.10);color:#ffffff}
+.grp-lab{font-family:'TVMath',sans-serif}
 .m-block{display:block;text-align:center;margin:12px 0}
 .m-block .m{padding:6px 14px;font-size:1.05em}
 
@@ -121,23 +122,9 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 
 /* ===== جدول الفترات والتكرارات على التلفاز ===== */
 .freq-stem{margin:0 0 0.3em}
-.freq-wrap{overflow-x:auto;overflow-y:hidden;margin:0.12em 0 0.22em;max-width:100%;scrollbar-width:thin;scrollbar-color:#1d6b60 transparent}
-.freq-wrap::-webkit-scrollbar{height:0.14em}
-.freq-wrap::-webkit-scrollbar-thumb{background:#1d6b60;border-radius:0.07em}
-.freq-tbl{width:100%;margin:0 auto;border-collapse:collapse;font-size:0.62em;line-height:1.25}
-.freq-tbl.freq-wide{font-size:0.55em}
-.freq-tbl th,.freq-tbl td{padding:0.18em 0.4em;border:0.05em solid #14564d;text-align:center;white-space:nowrap;vertical-align:middle}
-.freq-lab{background:#0f463f;color:#ffffff;font-weight:700;position:sticky;right:0;z-index:1}
-.freq-grp span{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'TVMath',sans-serif;font-weight:700;color:#ffd166}
+.freq-tbl{width:100%;max-width:20em;margin:0.15em auto 0.35em;border-collapse:collapse;font-size:0.74em;line-height:1.45}
+.freq-tbl th{background:#0f463f;color:#ffffff;padding:0.32em 0.6em;border:0.06em solid #14564d;text-align:center;font-weight:700}
+.freq-tbl td{padding:0.26em 0.6em;border:0.06em solid #14564d;text-align:center}
+.freq-int span{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'TVMath',sans-serif;font-weight:700;color:#ffd166}
 .freq-cnt{font-weight:700;color:#eafaf6}
-.freq-bound{font-weight:700;color:#ffd166}
 .freq-tail{margin-top:0.25em;font-weight:700}
-
-.sumflow{list-style:none;padding:0;margin:0.1em 0 0.2em}
-.sumflow li{display:flex;gap:0.5em;align-items:flex-start;margin-bottom:0.35em}
-.sumflow-n{flex:0 0 1.5em;height:1.5em;border-radius:50%;background:#1d6b60;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
-.sumflow b{color:#ffd166}
-.sumflow-d{display:block;color:#eafaf6}
-.sumrule{border:0.09em solid #1d6b60;background:#0c332e;border-radius:0.5em;padding:0.4em 0.6em;margin:0.3em 0}
-.sumrule-h{font-weight:700;color:#ffd166;margin-bottom:0.2em}
-.sumrule-l{text-align:center;margin:0.12em 0;line-height:1.5}
