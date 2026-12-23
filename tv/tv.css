@@ -36,8 +36,9 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .qscroll{position:absolute;top:2px;left:6px;right:6px;bottom:2px;overflow:hidden;font-size:64px}
 .qscroll.scroll{overflow-y:auto}
 #qBody{font-size:1em;line-height:1.7;color:#ffffff}
-.qtext{font-size:1em;line-height:1.7}
-.parts{margin-top:0.4em}
+/* نص السؤال يأخذ ارتفاعه كاملًا ومسافة أسفله، فلا يلامس صفوف الاختيارات */
+.qtext{font-size:1em;line-height:1.7;margin:0 0 0.38em 0}
+.parts{margin-top:0.3em}
 .part{font-size:0.78em;line-height:1.55;color:#eafaf6;margin:0.25em 0}
 .pnum{color:#ffd166;font-weight:700;font-family:'TVMath',sans-serif}
 
@@ -52,7 +53,7 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .qscroll.reveal .figwrap{height:240px}
 .qscroll.reveal .figwrap img{height:220px}
 
-.answer{margin-top:0.55em;padding:0.5em 0.6em;border:5px solid #ffd166;border-radius:20px;background:#062e29}
+.answer{margin-top:0.62em;padding:0.5em 0.6em;border:5px solid #ffd166;border-radius:20px;background:#062e29}
 .answer .lbl{font-size:0.62em;color:#ffd166;font-weight:700;margin-bottom:0.25em}
 .answer .ans{font-size:0.95em;line-height:1.6;color:#ffffff}
 .answer .step{margin:0.3em 0;font-size:0.74em;line-height:1.55;color:#eafaf6}

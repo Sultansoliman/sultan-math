@@ -378,4 +378,11 @@
 
   renderUnits();
   show('home');
+
+  /* إن حملت الخطوط بعد أول رسم، يُعاد القياس على المقاس الصحيح */
+  try {
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { try { fit(); } catch (e) {} });
+    }
+  } catch (e2) {}
 })();
