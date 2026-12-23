@@ -140,4 +140,4 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .sumflow-d{display:block;color:#eafaf6}
 .sumrule{border:0.09em solid #1d6b60;background:#0c332e;border-radius:0.5em;padding:0.4em 0.6em;margin:0.3em 0}
 .sumrule-h{font-weight:700;color:#ffd166;margin-bottom:0.2em}
-.sumrule ul{margin:0;padding-right:1.1em}
+.sumrule-l{text-align:center;margin:0.12em 0;line-height:1.5}

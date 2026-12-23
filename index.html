@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="summaries-data.js?v=8"></script>
+<script src="summaries-data.js?v=9"></script>
 <script>
 tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#F0EAD8',300:'#E5DBC1'},teal:{dark:'#043A3B',primary:'#075A5C',light:'#0E7070',soft:'#158B8C',accent:'#1FB5B7',bg:'#EAF4F4'},purple:{accent:'#6366F1',light:'#818CF8',soft:'#EEF2FF'},gold:{primary:'#D97706',light:'#F59E0B',bg:'#FEF3C7'}},fontFamily:{tajawal:['Tajawal','sans-serif'],outfit:['Outfit','sans-serif']}}}};
 </script>
@@ -144,8 +144,7 @@ input,select,textarea{font-size:16px}
 .freq-tail{margin-top:6px;font-weight:700}
 .sumrule{border:2px solid #0E7070;background:#F2FAFA;border-radius:14px;padding:12px 14px;margin:14px 0}
 .sumrule-h{font-weight:900;color:#043A3B;margin-bottom:6px}
-.sumrule ul{list-style:disc;padding-right:20px}
-.sumrule li{line-height:1.9;font-size:1.02rem}
+.sumrule-l{text-align:center;line-height:1.95;font-size:1.02rem;margin:2px 0}
 .sum-flow-fig{background:#FBFDFD;border:1px solid #cfe0e0;border-radius:14px;padding:12px 14px}
 @media (max-width:480px){.freq-tbl{font-size:0.9rem}.freq-tbl th,.freq-tbl td{padding:6px 4px}.freq-tbl.freq-wide{font-size:0.8rem}}
 </style>
@@ -1671,8 +1670,8 @@ function sumFigHTML(kind,x){
   return '<figure class="sum-fig sum-bars-fig">'+cap+legend+'<div class="sum-bars">'+rows+'</div>'+note+'</figure>';
  }
  if(x.kind==='rule'){
-  const lines=(x.lines||[]).map(l=>'<li>'+mathHTML(l)+'</li>').join('');
-  return '<div class="sumrule"><div class="sumrule-h">'+mathHTML(x.title||'')+'</div><ul>'+lines+'</ul></div>';
+  const lines=(x.lines||[]).map(l=>'<div class="sumrule-l">'+mathHTML(l)+'</div>').join('');
+  return '<div class="sumrule"><div class="sumrule-h">'+mathHTML(x.title||'')+'</div>'+lines+'</div>';
  }
  if(x.kind==='flow'){
   const steps=(x.steps||[]).map((st,i)=>'<li><span class="sum-flow-n">'+(i+1)+'</span><div><b>'+mathHTML(st.t||'')+'</b>'+(st.d?'<span class="sum-flow-d">'+mathHTML(st.d)+'</span>':'')+'</div></li>').join('');
