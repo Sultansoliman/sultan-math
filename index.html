@@ -1093,6 +1093,146 @@ function markOk(given,accepted){const u=normAr(given);if(!u)return false;
  const ut=u.split(' ');
  if(ut.length<2)return false;
  return list.some(x=>{const xt=x.split(' ');return xt.length>ut.length&&xt.slice(xt.length-ut.length).join(' ')===u&&ut.some(w=>w.length>=4)})}
+/* قيمة تعبير رياضي مكتوب: أعداد، جذور، كسور، أقواس، ضرب ضمني مثل 2√5 */
+function exprVal(v){
+ const s=String(v??'')
+  .replace(/[\u00bd\u00bc\u00be\u2150-\u215e]/g,m=>({'\u00bd':'(1/2)','\u00bc':'(1/4)','\u00be':'(3/4)','\u2153':'(1/3)','\u2154':'(2/3)'}[m]||m))
+  .replace(/[\u0660-\u0669]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+  .replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\u00d7\u2217\u00b7]/g,'*').replace(/[\u00f7\u2215]/g,'/')
+  .replace(/\u00b2/g,'^2').replace(/\u00b3/g,'^3').replace(/\s+/g,'');
+ if(!s)return null;
+ let i=0;
+ function primary(){
+  if(i>=s.length)return null;const c=s[i];
+  if(c==='('){i++;const x=expr();if(x===null||s[i]!==')')return null;i++;return x}
+  if(c==='\u221a'){i++;const x=factor();if(x===null||x<0)return null;return Math.sqrt(x)}
+  const m=s.slice(i).match(/^\d+(?:\.\d+)?/);if(m){i+=m[0].length;return Number(m[0])}
+  return null;
+ }
+ function factor(){
+  let sign=1;while(i<s.length&&(s[i]==='-'||s[i]==='+')){if(s[i]==='-')sign=-sign;i++}
+  const x=primary();if(x===null)return null;return sign*x;
+ }
+ function term(){
+  let x=factor();if(x===null)return null;
+  for(;;){
+   if(i>=s.length)break;const c=s[i];
+   if(c==='*'||c==='/'){i++;const y=factor();if(y===null)return null;if(c==='/'&&y===0)return null;x=c==='*'?x*y:x/y;continue}
+   if(/[\d(\u221a]/.test(c)){const y=factor();if(y===null)return null;x=x*y;continue}
+   break;
+  }
+  return x;
+ }
+ function expr(){
+  let x=term();if(x===null)return null;
+  while(i<s.length&&(s[i]==='+'||s[i]==='-')){const op=s[i++];const y=term();if(y===null)return null;x=op==='+'?x+y:x-y}
+  return x;
+ }
+ const val=expr();
+ if(val===null||i!==s.length||!isFinite(val))return null;
+ return val;
+}
+/* تعبيران رياضيان متكافئان: 1 ÷ √5 = √5 ÷ 5، و √12 = 2√3، مع أو بدون وحدة القياس */
+const UNITWORD=/^(?:°|سم2|سم²|سم3|سم³|سم|م2|م²|م3|م³|متر|مم|كم|كجم|جم|لتر|مل|دقيقة|ثانية|ساعة|درجة|درجات|وحدة|وحدات|سم2|مليمتر|كيلومتر|كيلوجرام|جرام|دقائق|ثوان|ساعات)$/;
+function stripUnits(v){return String(v??'').replace(/\s+/g,'').replace(/(سم2|سم²|سم3|سم³|سم|مليمتر|كيلومتر|كيلوجرام|متر|دقائق|ثوان|ساعات|درجة|درجات|وحدة|وحدات|م2|م²|م3|م³|مم|كم|كجم|جم|لتر|مل|دقيقة|ثانية|ساعة|°)/g,'')}
+function exprEq(a,b){
+ /* «180-(48+48)=84»: تُقيَّم آخر قطعة بعد علامة يساوي */
+ const last=v=>{const t=String(v??'').split(/[=]/);return t[t.length-1]};
+ const x=exprVal(stripUnits(last(a))),y=exprVal(stripUnits(last(b)));
+ if(x===null||y===null)return false;
+ return Math.abs(x-y)<=1e-9*Math.max(1,Math.abs(y));
+}
+/* كثيرات الحدود: (x+6)(x−6) = (x−6)(x+6) = x² − 36، و 7(x+3) = (x+3)7 */
+function polyOf(v){
+ const raw=String(v??'')
+  .replace(/[\u00bd\u00bc\u00be\u2150-\u215e]/g,m=>({'\u00bd':'(1/2)','\u00bc':'(1/4)','\u00be':'(3/4)','\u2153':'(1/3)','\u2154':'(2/3)'}[m]||m))
+  .replace(/[\u0660-\u0669]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+  .replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\u00d7\u2217\u00b7]/g,'*').replace(/[\u00f7\u2215]/g,'/')
+  .replace(/\u00b2/g,'^2').replace(/\u00b3/g,'^3').replace(/[\u221a\u00b1]/g,'\u0000').replace(/\s+/g,'');
+ if(!raw||raw.indexOf('\u0000')>=0)return null;
+ let i=0;
+ const one=()=>new Map([['',1]]);
+ function mul(a,b){const m=new Map();for(const[ka,va]of a)for(const[kb,vb]of b){const k=mono(ka,kb);m.set(k,(m.get(k)||0)+va*vb)}return m}
+ function mono(a,b){const e={};for(const t of [a,b])if(t){for(const part of t.split('*')){const[q,n]=part.split('^');e[q]=(e[q]||0)+(n?Number(n):1)}}return Object.keys(e).sort().map(q=>e[q]===1?q:q+'^'+e[q]).join('*')}
+ function add(a,b,sg){const m=new Map(a);for(const[k,v]of b)m.set(k,(m.get(k)||0)+sg*v);for(const[k,v]of[...m])if(Math.abs(v)<1e-12)m.delete(k);return m}
+ function primary(){
+  if(i>=raw.length)return null;const c=raw[i];
+  if(c==='('){i++;const x=expr();if(x===null||raw[i]!==')')return null;i++;return x}
+  const m=raw.slice(i).match(/^\d+(?:\.\d+)?/);
+  if(m){i+=m[0].length;return new Map([['',Number(m[0])]])}
+  const v=raw.slice(i).match(/^[A-Za-z]/);
+  if(v){i+=1;return new Map([[v[0],1]])}
+  return null;
+ }
+ function factor(){
+  let sg=1;while(i<raw.length&&(raw[i]==='-'||raw[i]==='+')){if(raw[i]==='-')sg=-sg;i++}
+  let x=primary();if(x===null)return null;
+  if(raw[i]==='^'){i++;const m=raw.slice(i).match(/^\d+/);if(!m)return null;i+=m[0].length;const n=Number(m[0]);let r=one();for(let k=0;k<n;k++)r=mul(r,x);x=r}
+  return sg===1?x:add(new Map(),x,-1);
+ }
+ function term(){
+  let x=factor();if(x===null)return null;
+  for(;;){
+   if(i>=raw.length)break;const c=raw[i];
+   if(c==='*'||c==='/'){i++;const y=factor();if(y===null)return null;
+    if(c==='/'){if(y.size!==1||!y.has(''))return null;const d=y.get('');if(!d)return null;const m=new Map();for(const[k,v]of x)m.set(k,v/d);x=m}
+    else x=mul(x,y);
+    continue}
+   if(/[\dA-Za-z(]/.test(c)){const y=factor();if(y===null)return null;x=mul(x,y);continue}
+   break;
+  }
+  return x;
+ }
+ function expr(){
+  let x=term();if(x===null)return null;
+  while(i<raw.length&&(raw[i]==='+'||raw[i]==='-')){const op=raw[i++];const y=term();if(y===null)return null;x=add(x,y,op==='+'?1:-1)}
+  return x;
+ }
+ const r=expr();
+ if(r===null||i!==raw.length)return null;
+ return r;
+}
+function polyEq(a,b){
+ const x=polyOf(a),y=polyOf(b);
+ if(!x||!y||x.size!==y.size)return false;
+ for(const[k,v]of x){const w=y.get(k);if(w===undefined||Math.abs(v-w)>1e-9*Math.max(1,Math.abs(w)))return false}
+ return true;
+}
+/* مقارنة متجاوبة مع كل صورة صحيحة: 0,6 = {0, 6} = x=0 أو x=6، و x(x−6) = x(x−6)=0 */
+function stripEqZero(v){return String(v??'').replace(/=\s*0\s*$/,'').trim()}
+function unitWords(v){const m=String(v??'').match(/(سم2|سم²|سم3|سم³|سم|م2|م²|م3|م³|متر|مليمتر|كيلومتر|كيلوجرام|مم|كم|كجم|جم|لتر|مل|دقيقة|ثانية|ساعة|درجة|درجات|°)/g);return m?m.join('|'):''}
+function numValues(v){
+ const s=String(v??'').replace(/\bأو\b/g,',').replace(/[،;؛]/g,',').replace(/[{}\[\]]/g,' ');
+ const out=[];
+ for(const part of s.split(',')){
+  const p=part.trim();if(!p)continue;
+  for(const seg of p.split('=').map(x=>x.trim()).filter(Boolean)){
+   const x=exprVal(stripUnits(seg));
+   if(x!==null){out.push(x);continue}
+   for(const tok of seg.split(/\s+/)){const y=exprVal(stripUnits(tok));if(y!==null)out.push(y)}
+  }
+ }
+ return out;
+}
+function setEq(a,b){
+ const A=numValues(a),B=numValues(b);
+ if(!A.length||!B.length)return false;
+ const uniq=xs=>[...new Set(xs.map(x=>Math.round(x*1e9)/1e9))].sort((p,q)=>p-q);
+ const ua=uniq(A),ub=uniq(B);
+ if(ua.length!==ub.length)return false;
+ return ua.every((x,i)=>Math.abs(x-ub[i])<=1e-9*Math.max(1,Math.abs(x)));
+}
+function eqSides(v){const p=String(v??'').split('=');return p.length===2?p.map(x=>x.trim()):null}
+function sidesEq(a,b){const A=eqSides(a),B=eqSides(b);if(!A||!B)return false;return polyEq(A[0],B[0])&&polyEq(A[1],B[1])}
+function flexEq(a,b){
+ const ua=unitWords(a),ub=unitWords(b);
+ if(ua&&ub&&ua!==ub)return false;
+ if(exprEq(a,b))return true;
+ if(polyEq(stripEqZero(a),stripEqZero(b)))return true;
+ if(sidesEq(stripEqZero(a),stripEqZero(b)))return true;
+ if(setEq(a,b))return true;
+ return false;
+}
 /* القاعدة الواحدة لقبول أي إجابة: تطابق رياضي، أو تكافؤ عددي، أو تطابق نصي عربي للكلمات فقط. */
 function answerOk(given,cands){
  const g=String(given??'').trim();if(!g)return false;
@@ -1104,6 +1244,7 @@ function answerOk(given,cands){
  if(!list.length)return false;
  if(list.some(c=>normMath(c)===normMath(g)))return true;
  if(list.some(c=>numEq(c,g)))return true;
+ if(list.some(c=>flexEq(c,g)))return true;
  if(list.some(c=>tolEq(c,g)))return true;
  if(list.some(c=>unitEq(c,g)))return true;
  if(!/[A-Za-z\u0621-\u064a]/.test(g))return false;
@@ -1429,6 +1570,7 @@ function renderExamNav(){
 function gotoExamItem(i){
  const n=examItems().length;
  if(i<0||i>=n)return;
+ harvestExamInputs();
  exam.index=i;saveExamState();renderExam();
 }
 function renderExam(){
@@ -1473,8 +1615,14 @@ function renderExam(){
 }
 function stripAl(s){return normAr(s).replace(/(^|\s)ال(?=\S)/g,'$1')}
 function shortMarks(q,given){
- const g=stripAl(given||'');if(!g)return 0;
- const cands=[q.answerText].concat(q.accepted||[]).flatMap(x=>splitAlternatives(x)).map(stripAl).filter(Boolean);
+ const givenRaw=String(given||'').trim();if(!givenRaw)return 0;
+ const all=[q.answerText].concat(q.accepted||[]).flatMap(x=>splitAlternatives(String(x))).filter(Boolean);
+ /* إجابة صحيحة كاملة: مطابقة رياضية أو تكافؤ عددي أو كثير حدود، أو نص مطابق */
+ if(answerOk(givenRaw,all))return 2;
+ /* إجابة رياضية: لا تُقبل مطابقة نصية، لأنها تُسقط الإشارات والأقواس فتُمرّر (x+6)(x+6) مكان (x−6)(x+6) */
+ if(/[0-9\u0660-\u0669A-Za-z\u221a+\-\u2212\u00d7\u00f7*\/=()^\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079]/.test(givenRaw))return 0;
+ const g=stripAl(givenRaw);if(!g)return 0;
+ const cands=all.map(stripAl).filter(Boolean);
  if(cands.some(c=>c===g))return 2;
  const gw=g.split(' ').filter(Boolean);
  const close=cands.some(c=>{
@@ -1524,8 +1672,25 @@ function gradeTermExam(){
  });
  return {rows,score,bySec,byUnit,when:new Date().toLocaleString('ar-EG-u-nu-latn'),auto:false};
 }
+/* يقرأ ما هو مكتوب فعليًا في الحقول قبل التسليم أو الانتقال، فما يضيعش جواب مكتوب */
+function harvestExamInputs(){
+ if(!exam||!exam.answers)return;
+ const it=examCurrent();if(!it)return;
+ const area=$('examArea');
+ if(area){
+  const inputs=area.querySelectorAll('[data-mark]');
+  if(inputs.length){
+   const cur=Array.isArray(exam.answers[it.key])?exam.answers[it.key].slice():[];
+   inputs.forEach(inp=>{const n=Number(inp.dataset.mark);const rec={n,v:inp.value};const k=cur.findIndex(x=>Number(x.n)===n);if(k>=0)cur[k]=rec;else cur.push(rec)});
+   exam.answers[it.key]=cur;
+  }
+  const ta=area.querySelector('#examShort');
+  if(ta)exam.answers[it.key]=ta.value;
+ }
+}
 function submitExam(auto,silent){
  if(!exam||exam.submitted)return;
+ harvestExamInputs();
  const left=Math.max(0,exam.deadline-Date.now());
  const missing=examItems().filter(it=>!isAnswered(it)).length;
  if(!auto){
