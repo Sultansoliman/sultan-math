@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="summaries-data.js?v=27"></script>
+<script src="summaries-data.js?v=28"></script>
 <script>
 tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#F0EAD8',300:'#E5DBC1'},teal:{dark:'#043A3B',primary:'#075A5C',light:'#0E7070',soft:'#158B8C',accent:'#1FB5B7',bg:'#EAF4F4'},purple:{accent:'#6366F1',light:'#818CF8',soft:'#EEF2FF'},gold:{primary:'#D97706',light:'#F59E0B',bg:'#FEF3C7'}},fontFamily:{tajawal:['Tajawal','sans-serif'],outfit:['Outfit','sans-serif']}}}};
 </script>
@@ -57,6 +57,7 @@ input,select,textarea{font-size:16px}
 .sum-tbl tbody tr:nth-child(even){background:#FAFCFC}
 .sum-tbl td.sum-tbl-k{font-weight:800;color:#075A5C;background:#F4FAFA}
 .sum-tbl td.sum-tbl-nw,.sum-tbl td.sum-tbl-nw .m{white-space:nowrap}
+.sum-tbl.sum-tbl-fit{min-width:0;table-layout:auto}
 .waw{font-family:'Noto Naskh Arabic','Tajawal',sans-serif;unicode-bidi:isolate;white-space:nowrap;font-size:1.06em;padding:0 1px}
 .sum-bars-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;font-weight:800;margin-bottom:8px}
 .sum-bars-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px;vertical-align:-1px}
@@ -80,6 +81,7 @@ input,select,textarea{font-size:16px}
 .sum-tree-branch ul{margin:0;padding-right:16px;list-style:disc;font-size:.88rem;line-height:1.8;color:#334155}
 @media(max-width:640px){
  .sum-tbl{min-width:100%;font-size:.88rem}
+ .sum-tbl.sum-tbl-fit{min-width:0}
  .sum-tbl th,.sum-tbl td{padding:5px 4px}
  .sum-tbl .m{padding:0 2px}
  .sum-tbl th{text-align:center}
@@ -1668,7 +1670,7 @@ function sumFigHTML(kind,x){
   const head='<thead><tr>'+(x.head||[]).map(c=>'<th>'+mathHTML(c)+'</th>').join('')+'</tr></thead>';
   const NW=(x.nowrap||[]);
   const body='<tbody>'+(x.rows||[]).map(r=>'<tr>'+r.map((c,i)=>{const cls=(i===0?'sum-tbl-k':'')+(NW.indexOf(i)>=0?' sum-tbl-nw':'');return '<td data-label="'+escapeHTML((x.head||[])[i]||'')+'"'+(cls?' class="'+cls.trim()+'"':'')+'>'+cell(c)+'</td>'}).join('')+'</tr>').join('')+'</tbody>';
-  return '<figure class="sum-fig sum-tbl-fig">'+cap+'<div class="sum-tbl-wrap"><table class="sum-tbl">'+head+body+'</table></div>'+note+'</figure>';
+  return '<figure class="sum-fig sum-tbl-fig">'+cap+'<div class="sum-tbl-wrap"><table class="sum-tbl'+(x.fit?' sum-tbl-fit':'')+'">'+head+body+'</table></div>'+note+'</figure>';
  }
  if(x.kind==='img'){
   const src=String(x.src||'');
