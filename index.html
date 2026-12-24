@@ -574,8 +574,10 @@ function freqSplit(text){
  if(kind==='grp')rest=rest.replace(/^(المجموعات|الفترات)\s*و\s*التكرارات\s*:?/,'');
  const rows=[];let m,last=0;
  if(kind==='grp'){
-  const re=/(\d+(?:\.\d+)?)\s*[–\-—]\s*(\d+(?:\.\d+)?)\s*:\s*(\d+)/g;
-  while((m=re.exec(rest))){rows.push([m[1],m[2],m[3]]);last=re.lastIndex}
+  /* المجموعة تُكتب بحدها الأدنى ثم شرطة «10 –: 4» كما فى الكتاب، وتُقرأ أيضًا بالصيغة القديمة «10–20: 4».
+     التكرار قد يكون حرفًا مثل k، فلا تُسقط المجموعة من الجدول. */
+  const re=/(\d+(?:\.\d+)?)\s*[–\-—]\s*(?:(\d+(?:\.\d+)?)\s*)?:\s*([\dA-Za-z]+)/g;
+  while((m=re.exec(rest))){rows.push([m[1],m[2]||'',m[3]]);last=re.lastIndex}
  }else{
   const re=/أقل\s*من\s*(\d+(?:\.\d+)?)\s*:\s*(\d+)/g;
   while((m=re.exec(rest))){rows.push([m[1],m[2]]);last=re.lastIndex}
