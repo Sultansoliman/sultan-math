@@ -131,3 +131,10 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .freq-int span{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'TVMath',sans-serif;font-weight:700;color:#ffd166}
 .freq-cnt{font-weight:700;color:#eafaf6}
 .freq-tail{margin-top:0.25em;font-weight:700}
+
+/* ===== جدول السؤال من عمود «جدول السؤال» ===== */
+.qtable{margin:0 0 0.4em}
+.qtable table{width:100%;max-width:22em;margin:0 auto;border-collapse:collapse;font-size:0.74em;line-height:1.45}
+.qtable th{background:#0f463f;color:#ffffff;padding:0.3em 0.6em;border:0.06em solid #14564d;text-align:center;font-weight:700}
+.qtable td{padding:0.24em 0.6em;border:0.06em solid #14564d;text-align:center;font-weight:700;color:#eafaf6}
+.qtable td:first-child{color:#ffd166;font-family:'TVMath',sans-serif}

@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="summaries-data.js?v=12"></script>
+<script src="summaries-data.js?v=13"></script>
 <script>
 tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#F0EAD8',300:'#E5DBC1'},teal:{dark:'#043A3B',primary:'#075A5C',light:'#0E7070',soft:'#158B8C',accent:'#1FB5B7',bg:'#EAF4F4'},purple:{accent:'#6366F1',light:'#818CF8',soft:'#EEF2FF'},gold:{primary:'#D97706',light:'#F59E0B',bg:'#FEF3C7'}},fontFamily:{tajawal:['Tajawal','sans-serif'],outfit:['Outfit','sans-serif']}}}};
 </script>
@@ -78,7 +78,8 @@ input,select,textarea{font-size:16px}
 .sum-tree-branch ul{margin:0;padding-right:16px;list-style:disc;font-size:.88rem;line-height:1.8;color:#334155}
 @media(max-width:640px){
  .sum-tbl{min-width:100%;font-size:.88rem}
- .sum-tbl th,.sum-tbl td{padding:6px 6px}
+ .sum-tbl th,.sum-tbl td{padding:5px 4px}
+ .sum-tbl .m{padding:0 2px}
  .sum-tbl th{text-align:center}
  .sum-tbl-wrap{overflow-x:auto}
 }
@@ -827,6 +828,9 @@ function parseQuestion(row,idx){
   page:String(cell(row,'صفحة الكتاب','Page')).trim(),diff:parseDiff(cell(row,'مستوى الصعوبة','الصعوبة','Difficulty','difficulty')),
   type,question:rawQuestion,originalQuestion:rawQuestion,
   explanation:String(cell(row,'التفسير','الشرح','Explanation')||'').trim(),needsText:false,review:/منخفضة/.test(status)};
+ /* جدول السؤال: بيانات السؤال فى عمود مستقل تُعرض جدولًا حقيقيًا فوق نص السؤال */
+ const tblRaw=String(cell(row,'جدول السؤال','جدول','Table','table')||'').trim();
+ if(tblRaw){try{const t=JSON.parse(tblRaw);if(t&&t.rows&&t.rows.length&&t.head)q.table=t}catch(e){q.review=true}}
  if(type==='mcq'){
   q.options=['A','B','C','D'].map(L=>String(cell(row,'('+L+')',L,'اختيار '+L)).trim());
   const m=rawAns.toUpperCase().match(/^[\s(]*([ABCD])[\s).]*$/);
@@ -1043,12 +1047,12 @@ function renderQuestion(){
  if(q.passage||q.context){pb.innerHTML=(q.context?'<b>الموقف:</b><div dir="auto" class="mt-1 text-base leading-7">'+mathHTML(q.context)+'</div>':'')+(q.passage?'<b>النص المرتبط بالسؤال:</b><div dir="auto" class="mt-1 text-base leading-8 whitespace-pre-wrap">'+mathHTML(q.passage)+'</div>':'');pb.classList.remove('hide')}
  else if(q.needsText){pb.innerHTML='📖 هذا السؤال مبني على نص من الكتاب'+(q.page?` — افتح صفحة <b>${escapeHTML(q.page)}</b> واقرأ النص قبل الإجابة.`:'.');pb.classList.remove('hide')}
  else pb.classList.add('hide');
- $('questionText').innerHTML=questionHTML(q.question);
+ $('questionText').innerHTML=(q.table?sumQTable(q.table):'')+questionHTML(q.question);
  $('feedback').className='hide rounded-2xl p-4 leading-8';$('checkBtn').classList.remove('hide');$('nextBtn').classList.add('hide');
  const area=$('answerArea');
  if(q.type==='mcq'||q.type==='tf'){
   const opts=q.type==='mcq'?q.options.map((v,i)=>({v,idx:i})).filter(x=>x.v):[{v:'صح',idx:true},{v:'خطأ',idx:false}];
-  area.innerHTML=opts.map((o,i)=>`<button type="button" data-value="${String(o.idx)}" class="choice w-full text-right rounded-xl p-4 flex gap-3 items-center"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${q.type==='mcq'?'ABCD'[o.idx]:i+1}</span><span>${autoMath(o.v)}</span></button>`).join('');
+  area.innerHTML=opts.map((o,i)=>`<button type="button" data-value="${String(o.idx)}" class="choice w-full text-right rounded-xl p-4 flex gap-3 items-center"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${q.type==='mcq'?'أبجد'[o.idx]:i+1}</span><span>${autoMath(o.v)}</span></button>`).join('');
   area.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(quiz.locked)return;area.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');quiz.currentAnswer=q.type==='mcq'?Number(b.dataset.value):b.dataset.value==='true'}));
  }else if(q.type==='short'){
   area.innerHTML=`<label class="block font-bold text-sm mb-2">اكتب إجابتك</label><textarea id="shortAnswer" dir="auto" rows="1" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="اكتب الإجابة هنا..."></textarea><p class="text-xs muted">تُقبل البدائل المسجلة، وتُقبل الإجابات الرقمية المتكافئة (3/4 = 0.75).</p>`;
@@ -1427,7 +1431,7 @@ function renderExam(){
  if($('examSection'))$('examSection').textContent=sec.title+' • '+sec.marks+' درجات';
  if($('examItemNo'))$('examItemNo').textContent='السؤال '+(exam.index+1)+' من '+all.length;
  if($('examItemMarks'))$('examItemMarks').textContent=it.marks+' درجة';
- if($('examText'))$('examText').innerHTML=questionHTML(q.question||'');
+ if($('examText'))$('examText').innerHTML=(q.table?sumQTable(q.table):'')+questionHTML(q.question||'');
  const area=$('examArea');
  if(q.type==='image'||q.type==='steps'){
   const saved=Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[];
@@ -1442,7 +1446,7 @@ function renderExam(){
  }else if(q.type==='mcq'||q.type==='tf'){
   const opts=q.type==='mcq'?q.options.map((v,i)=>({v,idx:i})).filter(x=>x.v):[{v:'صح',idx:true},{v:'خطأ',idx:false}];
   const saved=exam.answers[it.key];
-  area.innerHTML=opts.map((o,i)=>`<button type="button" data-value="${String(o.idx)}" class="choice w-full text-right rounded-xl p-4 flex gap-3 items-center ${String(saved)===String(o.idx)?'selected':''}"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${q.type==='mcq'?'ABCD'[o.idx]:i+1}</span><span>${autoMath(o.v)}</span></button>`).join('');
+  area.innerHTML=opts.map((o,i)=>`<button type="button" data-value="${String(o.idx)}" class="choice w-full text-right rounded-xl p-4 flex gap-3 items-center ${String(saved)===String(o.idx)?'selected':''}"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${q.type==='mcq'?'أبجد'[o.idx]:i+1}</span><span>${autoMath(o.v)}</span></button>`).join('');
   area.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
    area.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
    exam.answers[it.key]=q.type==='mcq'?Number(b.dataset.value):b.dataset.value==='true';examChanged();
@@ -1489,7 +1493,7 @@ function termGradeItem(it,ans){
 function termModel(it){
  const q=it.q;
  if(q.type==='image'||q.type==='steps')return (q.marks||[]).map(m=>'('+m.n+') '+((q.itemAnswers[m.n]||[]).join(' / '))).join('   ');
- if(q.type==='mcq')return q.options&&q.options[q.answerIndex]?('('+'ABCD'[q.answerIndex]+') '+q.options[q.answerIndex]):'';
+ if(q.type==='mcq')return q.options&&q.options[q.answerIndex]?('('+'أبجد'[q.answerIndex]+') '+q.options[q.answerIndex]):'';
  const base=q.answerText||'';
  const acc=(q.accepted||[]).filter(Boolean);
  return base+(acc.length?'  •  بدائل مقبولة: '+acc.join(' / '):'');
@@ -1566,7 +1570,7 @@ function renderExamResult(res,auto){
    const tone=(essayItem&&!g.self)?'bg-amber-50 border-amber-200':full?'bg-green-50 border-green-200':none?'bg-red-50 border-red-200':'bg-amber-50 border-amber-200';
    const gradeHtml=essayItem?`<div class="mt-2 flex flex-wrap gap-2 items-center"><span class="text-xs font-bold">${g.self?'قيّمت إجابتك بنفسك':'سؤال مقالي: لم يُصحَّح آليًا — قيّم إجابتك مقابل النموذج'}</span><button onclick="examSelfGrade('${it.key}',true)" class="btn bg-green-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">إجابتي صحيحة ✓</button><button onclick="examSelfGrade('${it.key}',false)" class="btn bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">غير صحيحة ✕</button></div>`:'';
    const rowsHtml=(it.type==='image'||it.type==='steps')&&g.rows?`<div class="mt-2 space-y-1">${g.rows.map(x=>`<div class="text-sm ${x.ok?'text-green-800':'text-red-700'}"><b>(${x.n})</b> ${x.ok?'✓':'✕'} إجابتك: ${autoMath(x.given||'—')} • الصحيح: ${autoMath((x.accepted||[]).join(' / '))}</div>`).join('')}</div>`:'';
-   return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>سؤال ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${g.marks}/${g.total}</span></div><div class="mt-1 font-bold" dir="auto">${questionHTML(it.q.question||'')}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="صورة السؤال" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}<div class="mt-2 text-sm" dir="auto"><b>إجابتك:</b> ${autoMath(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>الإجابة النموذجية:</b> ${questionHTML(termModel(it))}</div>${gradeHtml}${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">توضيح: ${questionHTML(it.q.explanation)}</div>`:''}</div>`;
+   return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>سؤال ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${g.marks}/${g.total}</span></div><div class="mt-1 font-bold" dir="auto">${it.q.table?sumQTable(it.q.table):''}${questionHTML(it.q.question||'')}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="صورة السؤال" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}<div class="mt-2 text-sm" dir="auto"><b>إجابتك:</b> ${autoMath(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>الإجابة النموذجية:</b> ${questionHTML(termModel(it))}</div>${gradeHtml}${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">توضيح: ${questionHTML(it.q.explanation)}</div>`:''}</div>`;
   }).join('');
  }
 }
@@ -1717,8 +1721,14 @@ function renderSumLesson(){
  h+='<p class="sum-lead text-base sm:text-lg leading-8 bg-teal-bg border-r-4 border-teal-primary rounded-xl p-3 mb-4">'+mathHTML(l.lead)+'</p>';
  h+=sumFigBlock(l,'lead');
  l.sections.forEach((sec,si)=>{
-  h+='<div class="sum-sec mt-4"><h2 class="font-black text-xl text-teal-dark">'+mathHTML(sec.h)+'</h2><ul class="mt-2 space-y-2 text-base sm:text-lg leading-8 list-disc pr-5">'+
-   sec.items.map(it=>'<li>'+mathHTML(it)+'</li>').join('')+'</ul></div>';
+  const items=(sec.items||[]).map(it=>mathHTML(it));
+  let body;
+  if(sec.kind==='steps')body='<ol class="sum-steps mt-2 space-y-2 text-base sm:text-lg leading-8 list-decimal pr-6">'+items.map(x=>'<li class="pr-1">'+x+'</li>').join('')+'</ol>';
+  else if(sec.kind==='note')body='<div class="sum-note mt-2 rounded-xl border-r-4 border-amber-400 bg-amber-50 p-3 text-base sm:text-lg leading-8">'+items.map(x=>'<p class="mt-1 first:mt-0">'+x+'</p>').join('')+'</div>';
+  else if(sec.kind==='example')body='<div class="sum-ex mt-2 rounded-xl border border-teal-200 bg-teal-bg p-3 text-base sm:text-lg leading-8">'+items.map(x=>'<p class="mt-1 first:mt-0">'+x+'</p>').join('')+'</div>';
+  else if(sec.kind==='p')body='<div class="mt-2 text-base sm:text-lg leading-8">'+items.map(x=>'<p class="mt-1">'+x+'</p>').join('')+'</div>';
+  else body='<ul class="mt-2 space-y-2 text-base sm:text-lg leading-8 list-disc pr-5">'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  h+='<div class="sum-sec mt-4"><h2 class="font-black text-xl text-teal-dark">'+mathHTML(sec.h)+'</h2>'+body+'</div>';
   h+=sumFigBlock(l,si);
  });
  h+=sumFigBlock(l,null);

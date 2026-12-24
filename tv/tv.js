@@ -24,7 +24,7 @@
 
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
 
-  var LETTERS = ['A', 'B', 'C', 'D'];
+  var LETTERS = ['أ', 'ب', 'ج', 'د'];
 
   /* كل الحالة مشتقة من العنوان */
   var S = { screen: 'home', uSel: 0, lSel: 0, unit: -1, lesson: -1, list: [], qi: 0, rev: false, label: '',
@@ -261,13 +261,31 @@
     return h;
   }
 
+  /* جدول السؤال: بيانات السؤال تُعرض جدولًا حقيقيًا فوق النص، وخلية المجموعة «10 –» تُعزل LTR */
+  function tableHtml(t) {
+    if (!t || !t.head || !t.rows) return '';
+    var h = '<div class="qtable"><table dir="rtl"><thead><tr>';
+    for (var i = 0; i < t.head.length; i++) h += '<th>' + esc(t.head[i]) + '</th>';
+    h += '</tr></thead><tbody>';
+    for (var r = 0; r < t.rows.length; r++) {
+      h += '<tr>';
+      for (var c = 0; c < t.rows[r].length; c++) {
+        var v = String(t.rows[r][c]);
+        var ltr = /^\s*\d+(?:\.\d+)?\s*[\u2013\u2014]\s*$/.test(v);
+        h += '<td>' + (ltr ? '<span class="ltr">' + esc(v) + '</span>' : esc(v)) + '</td>';
+      }
+      h += '</tr>';
+    }
+    return h + '</tbody></table></div>';
+  }
+
   function renderQ() {
     var q = S.list[S.qi];
     if (!q) return;
     $('qPos').innerHTML = 'سؤال ' + (S.qi + 1) + ' من ' + S.list.length;
     $('qMeta').innerHTML = S.label;
 
-    var h = '<div class="qtext">' + q.h + '</div>';
+    var h = (q.t ? tableHtml(q.t) : '') + '<div class="qtext">' + q.h + '</div>';
     if (q.img) h += '<div class="figwrap"><img src="' + q.img + '" alt=""></div>';
     h += partsHtml(q);
     var o = q.o || [];
