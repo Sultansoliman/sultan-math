@@ -3993,17 +3993,17 @@ window.SUMMARIES = [
     "rows": [
      [
       "AD",
-      "AM : MD = 2 : 1",
+      "AM = 2 MD",
       "AM = ⅔ AD، MD = ⅓ AD"
      ],
      [
       "BF",
-      "BM : MF = 2 : 1",
+      "BM = 2 MF",
       "BM = ⅔ BF، MF = ⅓ BF"
      ],
      [
       "CE",
-      "CM : ME = 2 : 1",
+      "CM = 2 ME",
       "CM = ⅔ CE، ME = ⅓ CE"
      ]
     ]
