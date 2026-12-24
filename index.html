@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="summaries-data.js?v=34"></script>
+<script src="summaries-data.js?v=35"></script>
 <script>
 tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#F0EAD8',300:'#E5DBC1'},teal:{dark:'#043A3B',primary:'#075A5C',light:'#0E7070',soft:'#158B8C',accent:'#1FB5B7',bg:'#EAF4F4'},purple:{accent:'#6366F1',light:'#818CF8',soft:'#EEF2FF'},gold:{primary:'#D97706',light:'#F59E0B',bg:'#FEF3C7'}},fontFamily:{tajawal:['Tajawal','sans-serif'],outfit:['Outfit','sans-serif']}}}};
 </script>
@@ -1633,7 +1633,7 @@ function renderSummaries(){
 }
 function renderSumUnits(){
  const el=$('sumUnits'),data=window.SUMMARIES||[];
- let h='<div class="hero rounded-3xl p-6 sm:p-8 text-white"><h1 class="text-2xl sm:text-3xl font-black">📖 ملخصات الدروس</h1><p class="text-teal-50 text-sm leading-7 mt-2">ملخص لكل درس من دروس الترم الأول السبعة عشر، مكتوب من كتاب الطالب: النقاط الأساسية، والقوانين، والأمثلة المحلولة، وأكثر الأسئلة المتوقعة، مع نطاق صفحات الدرس في الكتاب وزر طباعة.</p></div>';
+ let h='<div class="hero rounded-3xl p-6 sm:p-8 text-white"><h1 class="text-2xl sm:text-3xl font-black">📖 ملخصات الدروس</h1><p class="text-teal-50 text-sm leading-7 mt-2">ملخص لكل درس من دروس الترم الأول السبعة عشر: النقاط الأساسية، والقوانين، والأمثلة المحلولة، وأكثر الأسئلة المتوقعة، مع نطاق صفحات الدرس في الكتاب وزر طباعة. الشرح من كتاب الطالب، الرياضيات، الصف الثاني الإعدادي، الفصل الدراسي الأول، وبعض أسئلة التدريب من دليل المعاصر.</p></div>';
  h+='<div class="grid sm:grid-cols-2 gap-4 mt-4">';
  UNITS.forEach((u,i)=>{
   const ls=sumLessonsOf(i+1);
@@ -1745,7 +1745,7 @@ function renderSumLesson(){
   l.terms.map(t=>'<div class="sum-term border border-teal-200 rounded-xl p-3"><div class="font-black text-teal-primary text-base">'+mathHTML(t.t)+'</div><div class="text-base leading-7 mt-1">'+mathHTML(t.d)+'</div></div>').join('')+'</div></div>';
  h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">❓ أسئلة متوقعة وإجاباتها</h2><div class="space-y-3 mt-2">'+
   l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3">'+(q.table?sumQTable(q.table):'')+'<div class="font-black text-teal-dark text-base sm:text-lg leading-7">'+(i+1)+'. '+mathHTML(q.q)+'</div><div class="text-base leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+mathHTML(q.a)+'</div></div>').join('')+'</div></div>';
- h+='<div class="text-xs muted mt-5 pt-3 border-t border-slate-200">المحتوى مأخوذ من كتاب الطالب، الرياضيات، الصف الثاني الإعدادي، الفصل الدراسي الأول، صفحات '+mathHTML(l.pages)+'.</div>';
+ h+='<div class="text-xs muted mt-5 pt-3 border-t border-slate-200">الشرح من كتاب الطالب، الرياضيات، الصف الثاني الإعدادي، الفصل الدراسي الأول، صفحات '+mathHTML(l.pages)+'. وبعض أسئلة التدريب من دليل المعاصر.</div>';
  h+='</div>';
  el.innerHTML=h;
 }
