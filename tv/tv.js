@@ -265,13 +265,17 @@
   function tableHtml(t) {
     if (!t || !t.head || !t.rows) return '';
     var h = '<div class="qtable"><table dir="rtl"><thead><tr>';
-    for (var i = 0; i < t.head.length; i++) h += '<th>' + esc(t.head[i]) + '</th>';
+    for (var i = 0; i < t.head.length; i++) {
+      var hv = String(t.head[i]);
+      h += '<th>' + (/[\u0600-\u06ff]/.test(hv) ? esc(hv) : '<span class="ltr">' + esc(hv) + '</span>') + '</th>';
+    }
     h += '</tr></thead><tbody>';
     for (var r = 0; r < t.rows.length; r++) {
       h += '<tr>';
       for (var c = 0; c < t.rows[r].length; c++) {
         var v = String(t.rows[r][c]);
-        var ltr = /^\s*\d+(?:\.\d+)?\s*[\u2013\u2014]\s*$/.test(v);
+        /* خلية رياضية: تُعزل LTR حتى لا يعكس ترتيب الرموز (−4√3 لا تصبح 3√4−) */
+        var ltr = !/[\u0600-\u06ff]/.test(v);
         h += '<td>' + (ltr ? '<span class="ltr">' + esc(v) + '</span>' : esc(v)) + '</td>';
       }
       h += '</tr>';
