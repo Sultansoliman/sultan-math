@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="summaries-data.js?v=11"></script>
+<script src="summaries-data.js?v=12"></script>
 <script>
 tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#F0EAD8',300:'#E5DBC1'},teal:{dark:'#043A3B',primary:'#075A5C',light:'#0E7070',soft:'#158B8C',accent:'#1FB5B7',bg:'#EAF4F4'},purple:{accent:'#6366F1',light:'#818CF8',soft:'#EEF2FF'},gold:{primary:'#D97706',light:'#F59E0B',bg:'#FEF3C7'}},fontFamily:{tajawal:['Tajawal','sans-serif'],outfit:['Outfit','sans-serif']}}}};
 </script>
@@ -1692,6 +1692,13 @@ function sumFigHTML(kind,x){
  return '<figure class="sum-fig sum-tree-fig">'+cap+(x.root?'<div class="sum-tree-root">'+mathHTML(x.root)+'</div>':'')+'<div class="sum-tree-branches">'+br+'</div>'+note+'</figure>';
 }
 function sumFigBlock(l,idx){const ex=sumExtras(l,idx);return ex.length?ex.map(([k,x])=>sumFigHTML(k,x)).join(''):''}
+/* جدول السؤال المتوقع: جدول حقيقى بنفس تنسيق جداول الملخص، فوق نص السؤال */
+function sumQTable(t){
+ const cell=v=>/^\s*\d+(?:\.\d+)?\s*[\u2013\u2014]\s*$/.test(String(v||''))?'<span dir="ltr">'+escapeHTML(String(v).trim())+'</span>':mathHTML(v);
+ const head='<thead><tr>'+(t.head||[]).map(c=>'<th>'+mathHTML(c)+'</th>').join('')+'</tr></thead>';
+ const body='<tbody>'+(t.rows||[]).map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+escapeHTML((t.head||[])[i]||'')+'"'+(i===0?' class="sum-tbl-k"':'')+'>'+cell(c)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ return '<div class="sum-tbl-wrap sum-q-tbl mb-2"><table class="sum-tbl">'+head+body+'</table></div>';
+}
 function renderSumLesson(){
  const el=$('sumPage'),l=(window.SUMMARIES||[]).find(x=>x.id===sumState.id);
  if(!l){sumState.view='units';renderSummaries();return}
@@ -1718,7 +1725,7 @@ function renderSumLesson(){
  h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">🔑 المصطلحات والمفاهيم</h2><div class="grid sm:grid-cols-2 gap-2 mt-2">'+
   l.terms.map(t=>'<div class="sum-term border border-teal-200 rounded-xl p-3"><div class="font-black text-teal-primary text-base">'+mathHTML(t.t)+'</div><div class="text-base leading-7 mt-1">'+mathHTML(t.d)+'</div></div>').join('')+'</div></div>';
  h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">❓ أسئلة متوقعة وإجاباتها</h2><div class="space-y-3 mt-2">'+
-  l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3"><div class="font-black text-teal-dark text-base sm:text-lg leading-7">'+(i+1)+'. '+mathHTML(q.q)+'</div><div class="text-base leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+mathHTML(q.a)+'</div></div>').join('')+'</div></div>';
+  l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3">'+(q.table?sumQTable(q.table):'')+'<div class="font-black text-teal-dark text-base sm:text-lg leading-7">'+(i+1)+'. '+mathHTML(q.q)+'</div><div class="text-base leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+mathHTML(q.a)+'</div></div>').join('')+'</div></div>';
  h+='<div class="text-xs muted mt-5 pt-3 border-t border-slate-200">المحتوى مأخوذ من كتاب الطالب، الرياضيات، الصف الثاني الإعدادي، الفصل الدراسي الأول، صفحات '+mathHTML(l.pages)+'.</div>';
  h+='</div>';
  el.innerHTML=h;
