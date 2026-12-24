@@ -122,6 +122,8 @@ body{font-family:'TVArabic',Tahoma,Arial,sans-serif;font-size:32px;-webkit-text-
 .sumtbl th{background:#0f463f;color:#ffffff;padding:0.25em 0.4em;border:0.05em solid #14564d;text-align:right}
 .sumtbl td{padding:0.22em 0.4em;border:0.05em solid #14564d;text-align:right}
 .sumtbl td.k{font-weight:700;color:#ffd166}
+.sumtbl td.nw,.sumtbl td.nw .m{white-space:nowrap}
+.waw{font-family:'TVArabic',Tahoma,sans-serif;unicode-bidi:isolate;white-space:nowrap}
 
 /* ===== جدول الفترات والتكرارات على التلفاز ===== */
 .freq-stem{margin:0 0 0.3em}
