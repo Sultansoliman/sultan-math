@@ -481,6 +481,8 @@ async function pullLatestBank(manual){
 }
 function notify(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hide');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hide'),3800)}
 function cellLike(row,prefix){for(const k of Object.keys(row)){if(String(k).trim().startsWith(prefix)&&String(row[k]??'').trim()!=='')return row[k]}return ''}
+/* شكل السؤال لأي نوع: صورة اختيارية فوق نص السؤال */
+function qFigHTML(src,big){return '<figure class="q-fig bg-slate-50 border border-slate-200 rounded-2xl p-2 mb-2"><img src="'+escapeHTML(src)+'" alt="الشكل" loading="lazy" class="w-full '+(big?'max-h-[560px]':'max-h-[340px]')+' object-contain rounded-xl bg-white"></figure>'}
 function isImageRef(v){const s=String(v||'').trim();if(!s)return false;
  if(/^https?:\/\//i.test(s))return true;
  if(/^[a-z][a-z0-9+.-]*:/i.test(s))return false;
@@ -878,6 +880,8 @@ function parseQuestion(row,idx){
   q.question=q.question||'اكتب المطلوب عند كل رقم على الشكل.';
  }else{
   q.answerText=ansText||String(cell(row,'الإجابة')).trim();
+  const figRef=String(cell(row,'صورة السؤال','رابط الصورة','Image URL','Image','image','صورة')||'').trim();
+  if(figRef&&isImageRef(figRef))q.image=figRef;
   if(!q.answerText)return {error:'الإجابة النموذجية فارغة'};
   q.accepted=splitAlternatives(cell(row,'إجابات مقبولة','Accepted answers','accepted'));
  }
@@ -1054,7 +1058,7 @@ function renderQuestion(){
  if(q.passage||q.context){pb.innerHTML=(q.context?'<b>الموقف:</b><div dir="auto" class="mt-1 text-base leading-7">'+mathHTML(q.context)+'</div>':'')+(q.passage?'<b>النص المرتبط بالسؤال:</b><div dir="auto" class="mt-1 text-base leading-8 whitespace-pre-wrap">'+mathHTML(q.passage)+'</div>':'');pb.classList.remove('hide')}
  else if(q.needsText){pb.innerHTML='📖 هذا السؤال مبني على نص من الكتاب'+(q.page?` — افتح صفحة <b>${escapeHTML(q.page)}</b> واقرأ النص قبل الإجابة.`:'.');pb.classList.remove('hide')}
  else pb.classList.add('hide');
- $('questionText').innerHTML=(q.table?sumQTable(q.table):'')+questionHTML(q.question);
+ $('questionText').innerHTML=(q.image&&q.type!=='image'?qFigHTML(q.image):'')+(q.table?sumQTable(q.table):'')+questionHTML(q.question);
  $('feedback').className='hide rounded-2xl p-4 leading-8';$('checkBtn').classList.remove('hide');$('nextBtn').classList.add('hide');
  const area=$('answerArea');
  if(q.type==='mcq'||q.type==='tf'){
@@ -1583,7 +1587,7 @@ function renderExam(){
  if($('examSection'))$('examSection').textContent=sec.title+' • '+sec.marks+' درجات';
  if($('examItemNo'))$('examItemNo').textContent='السؤال '+(exam.index+1)+' من '+all.length;
  if($('examItemMarks'))$('examItemMarks').textContent=it.marks+' درجة';
- if($('examText'))$('examText').innerHTML=(q.table?sumQTable(q.table):'')+questionHTML(q.question||'');
+ if($('examText'))$('examText').innerHTML=(q.image&&q.type!=='image'?qFigHTML(q.image,true):'')+(q.table?sumQTable(q.table):'')+questionHTML(q.question||'');
  const area=$('examArea');
  if(q.type==='image'||q.type==='steps'){
   const saved=Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[];
