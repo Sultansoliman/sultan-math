@@ -1202,13 +1202,16 @@ function polyEq(a,b){
 function stripEqZero(v){return String(v??'').replace(/=\s*0\s*$/,'').trim()}
 function unitWords(v){const m=String(v??'').match(/(سم2|سم²|سم3|سم³|سم|م2|م²|م3|م³|متر|مليمتر|كيلومتر|كيلوجرام|مم|كم|كجم|جم|لتر|مل|دقيقة|ثانية|ساعة|درجة|درجات|°)/g);return m?m.join('|'):''}
 function numValues(v){
- const s=String(v??'').replace(/\bأو\b/g,',').replace(/[،;؛]/g,',').replace(/[{}\[\]]/g,' ');
+ const s=String(v??'').replace(/\bأو\b/g,',').replace(/[،;؛]/g,',').replace(/[{}\[\]]/g,' ')
+  .replace(/(\S)\s+([A-Za-z])\s*=/g,'$1,$2=');   /* بداية معادلة جديدة بعد مسافة: «0 x=6» تعني قيمتين */
  const out=[];
  for(const part of s.split(',')){
   const p=part.trim();if(!p)continue;
   for(const seg of p.split('=').map(x=>x.trim()).filter(Boolean)){
    const x=exprVal(stripUnits(seg));
    if(x!==null){out.push(x);continue}
+   /* لا تُلتقط أرقام مفردة من تعبير فيه متغير: «2x + 3» ليست 3 */
+   if(/[A-Za-z]/.test(seg))continue;
    for(const tok of seg.split(/\s+/)){const y=exprVal(stripUnits(tok));if(y!==null)out.push(y)}
   }
  }
