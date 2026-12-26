@@ -1,0 +1,5635 @@
+{
+ "note": "page written into the xlsx on 2026-12-26. basis=printed: the question is printed in the book and this is its printed page; basis=skill: page of the lesson that teaches the skill; basis=none: no page in the book (triangle inequality)",
+ "questions": [
+  {
+   "code": "u1-01-001",
+   "page": "7",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-01-002",
+   "page": "7",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-01-003",
+   "page": "7",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-01-004",
+   "page": "7",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-01-005",
+   "page": "7",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-01-006",
+   "page": "7",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-01-007",
+   "page": "7",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-01-008",
+   "page": "7",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-01-009",
+   "page": "7",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-01-010",
+   "page": "7",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-01-011",
+   "page": "7",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-01-012",
+   "page": "7",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-02-001",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-02-002",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-02-003",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-02-004",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-02-005",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-02-006",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-02-007",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-02-008",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-02-009",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-02-010",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-02-011",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-02-012",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-001",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-002",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-003",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-004",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-005",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-006",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-007",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-008",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-009",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-010",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-011",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-012",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-013",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-014",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-03-015",
+   "page": "9",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-04-001",
+   "page": "11",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-04-002",
+   "page": "11",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-04-003",
+   "page": "11",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-04-004",
+   "page": "11",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-04-005",
+   "page": "11",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-04-006",
+   "page": "11",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-04-007",
+   "page": "11",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-04-008",
+   "page": "11",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-04-009",
+   "page": "11",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-04-010",
+   "page": "11",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-04-011",
+   "page": "11",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-04-012",
+   "page": "11",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-04-013",
+   "page": "11",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-001",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-002",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-003",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-004",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-005",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-006",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-007",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-008",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-009",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-010",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-011",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-012",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-013",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-014",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-015",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-016",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-05-017",
+   "page": "14",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-06-001",
+   "page": "12",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-06-002",
+   "page": "12",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-06-003",
+   "page": "12",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-06-004",
+   "page": "12",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-06-005",
+   "page": "12",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-06-006",
+   "page": "12",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-06-007",
+   "page": "12",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-06-008",
+   "page": "12",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-06-009",
+   "page": "12",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-06-010",
+   "page": "12",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-06-011",
+   "page": "12",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-06-012",
+   "page": "12",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-07-001",
+   "page": "22",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-07-002",
+   "page": "22",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-07-003",
+   "page": "22",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-07-004",
+   "page": "22",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-07-005",
+   "page": "22",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-07-006",
+   "page": "22",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-07-007",
+   "page": "22",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-07-008",
+   "page": "22",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-07-009",
+   "page": "22",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-07-010",
+   "page": "22",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-07-011",
+   "page": "22",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-001",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-002",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-003",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-004",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-005",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-006",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-007",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-008",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-009",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-010",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-011",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-012",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-013",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-014",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-015",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-016",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-08-017",
+   "page": "21",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-09-001",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-09-002",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-09-003",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-09-004",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-09-005",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-09-006",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-09-007",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-09-008",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-09-009",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-09-010",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-09-011",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-09-012",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-09-013",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-10-001",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-10-002",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-10-003",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-10-004",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-10-005",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-10-006",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-10-007",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-10-008",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-10-009",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-10-010",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-10-011",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-10-012",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-11-001",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-11-002",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-11-003",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-11-004",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-11-005",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-11-006",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-11-007",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-11-008",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-11-009",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-11-010",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-11-011",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-11-012",
+   "page": "25",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-12-001",
+   "page": "36",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-12-002",
+   "page": "36",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-12-003",
+   "page": "36",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-12-004",
+   "page": "36",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-12-005",
+   "page": "36",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-12-006",
+   "page": "44",
+   "basis": "printed"
+  },
+  {
+   "code": "u1-12-007",
+   "page": "36",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-12-008",
+   "page": "36",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-12-009",
+   "page": "36",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-12-010",
+   "page": "36",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-12-011",
+   "page": "36",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-12-012",
+   "page": "36",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-13-001",
+   "page": "37",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-13-002",
+   "page": "37",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-13-003",
+   "page": "37",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-13-004",
+   "page": "37",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-13-005",
+   "page": "37",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-13-006",
+   "page": "37",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-13-007",
+   "page": "37",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-13-008",
+   "page": "37",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-13-009",
+   "page": "37",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-13-010",
+   "page": "37",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-13-011",
+   "page": "37",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-13-012",
+   "page": "37",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-14-001",
+   "page": "38",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-14-002",
+   "page": "38",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-14-003",
+   "page": "38",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-14-004",
+   "page": "38",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-14-005",
+   "page": "38",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-14-006",
+   "page": "38",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-14-007",
+   "page": "38",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-14-008",
+   "page": "38",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-14-009",
+   "page": "38",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-14-010",
+   "page": "38",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-14-011",
+   "page": "38",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-14-012",
+   "page": "38",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-15-001",
+   "page": "40",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-15-002",
+   "page": "40",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-15-003",
+   "page": "40",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-15-004",
+   "page": "40",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-15-005",
+   "page": "40",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-15-006",
+   "page": "40",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-15-007",
+   "page": "40",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-15-008",
+   "page": "40",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-15-009",
+   "page": "40",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-15-010",
+   "page": "40",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-15-011",
+   "page": "40",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-15-012",
+   "page": "40",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-001",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-002",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-003",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-004",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-005",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-006",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-007",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-008",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-009",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-010",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-011",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-012",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-013",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-014",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-015",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-016",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-16-017",
+   "page": "42",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-17-001",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-17-002",
+   "page": "52",
+   "basis": "printed"
+  },
+  {
+   "code": "u1-17-003",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-17-004",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-17-005",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-17-006",
+   "page": "52",
+   "basis": "printed"
+  },
+  {
+   "code": "u1-17-007",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-17-008",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-17-009",
+   "page": "57",
+   "basis": "printed"
+  },
+  {
+   "code": "u1-17-010",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-17-011",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-17-012",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-18-001",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-18-002",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-18-003",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-18-004",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-18-005",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-18-006",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-18-007",
+   "page": "57",
+   "basis": "printed"
+  },
+  {
+   "code": "u1-18-008",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-18-009",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-18-010",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-19-001",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-19-002",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-19-003",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-19-004",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-19-005",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-19-006",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-19-007",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-19-008",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-19-009",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-19-010",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-19-011",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-19-012",
+   "page": "51",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-001",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-002",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-003",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-004",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-005",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-006",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-007",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-008",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-009",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-010",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-011",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-012",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-013",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-014",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-015",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-016",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-20-017",
+   "page": "55",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-21-001",
+   "page": "65",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-21-002",
+   "page": "73",
+   "basis": "printed"
+  },
+  {
+   "code": "u1-21-003",
+   "page": "73",
+   "basis": "printed"
+  },
+  {
+   "code": "u1-21-004",
+   "page": "65",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-21-005",
+   "page": "65",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-21-006",
+   "page": "73",
+   "basis": "printed"
+  },
+  {
+   "code": "u1-21-007",
+   "page": "65",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-21-008",
+   "page": "73",
+   "basis": "printed"
+  },
+  {
+   "code": "u1-21-009",
+   "page": "65",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-21-010",
+   "page": "65",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-21-011",
+   "page": "65",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-21-012",
+   "page": "65",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-22-001",
+   "page": "68",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-22-002",
+   "page": "68",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-22-003",
+   "page": "68",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-22-004",
+   "page": "68",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-22-005",
+   "page": "68",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-22-006",
+   "page": "68",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-22-007",
+   "page": "68",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-22-008",
+   "page": "68",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-22-009",
+   "page": "68",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-22-010",
+   "page": "68",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-22-011",
+   "page": "68",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-22-012",
+   "page": "68",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-001",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-002",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-003",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-004",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-005",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-006",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-007",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-008",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-009",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-010",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-011",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-012",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-013",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-014",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-015",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-016",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u1-23-017",
+   "page": "71",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-24-001",
+   "page": "92",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-24-002",
+   "page": "92",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-24-003",
+   "page": "92",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-24-004",
+   "page": "92",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-24-005",
+   "page": "92",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-24-006",
+   "page": "92",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-24-007",
+   "page": "92",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-24-008",
+   "page": "92",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-24-009",
+   "page": "92",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-24-010",
+   "page": "92",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-24-011",
+   "page": "92",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-24-012",
+   "page": "92",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-24-013",
+   "page": "92",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-001",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-002",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-003",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-004",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-005",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-006",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-007",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-008",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-009",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-010",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-011",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-012",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-013",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-014",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-015",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-016",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-017",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-25-018",
+   "page": "93",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-26-001",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-26-002",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-26-003",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-26-004",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-26-005",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-26-006",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-26-007",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-26-008",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-26-009",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-26-010",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-26-011",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-26-012",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-27-001",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-27-002",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-27-003",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-27-004",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-27-005",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-27-006",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-27-007",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-27-008",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-27-009",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-27-010",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-27-011",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-27-012",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-27-013",
+   "page": "94",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-001",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-002",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-003",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-004",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-005",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-006",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-007",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-008",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-009",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-010",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-011",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-012",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-013",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-28-014",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-001",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-002",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-003",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-004",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-005",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-006",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-007",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-008",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-009",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-010",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-011",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-012",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-013",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-014",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-29-015",
+   "page": "95",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-001",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-002",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-003",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-004",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-005",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-006",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-007",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-008",
+   "page": "112",
+   "basis": "printed"
+  },
+  {
+   "code": "u2-30-009",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-010",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-011",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-012",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-013",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-014",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-015",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-016",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-017",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-30-018",
+   "page": "102",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-001",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-002",
+   "page": "114",
+   "basis": "printed"
+  },
+  {
+   "code": "u2-31-003",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-004",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-005",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-006",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-007",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-008",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-009",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-010",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-011",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-012",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-013",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-014",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-015",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-31-016",
+   "page": "106–107",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-32-001",
+   "page": "105",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-32-002",
+   "page": "105",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-32-003",
+   "page": "105",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-32-004",
+   "page": "105",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-32-005",
+   "page": "105",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-32-006",
+   "page": "105",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-32-007",
+   "page": "105",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-32-008",
+   "page": "105",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-32-009",
+   "page": "105",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-32-010",
+   "page": "105",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-32-011",
+   "page": "105",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-32-012",
+   "page": "105",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-32-013",
+   "page": "105",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-33-001",
+   "page": "104",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-33-002",
+   "page": "112",
+   "basis": "printed"
+  },
+  {
+   "code": "u2-33-003",
+   "page": "104",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-33-004",
+   "page": "104",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-33-005",
+   "page": "104",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-33-006",
+   "page": "104",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-33-007",
+   "page": "104",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-33-008",
+   "page": "104",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-33-009",
+   "page": "104",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-33-010",
+   "page": "104",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-33-011",
+   "page": "104",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-33-012",
+   "page": "104",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-33-013",
+   "page": "104",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-001",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-002",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-003",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-004",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-005",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-006",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-007",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-008",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-009",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-010",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-011",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-012",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-013",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-014",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-34-015",
+   "page": "110",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-001",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-002",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-003",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-004",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-005",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-006",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-007",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-008",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-009",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-010",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-011",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-012",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-013",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-014",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-35-015",
+   "page": "120",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-36-001",
+   "page": "122",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-36-002",
+   "page": "126",
+   "basis": "printed"
+  },
+  {
+   "code": "u2-36-003",
+   "page": "126",
+   "basis": "printed"
+  },
+  {
+   "code": "u2-36-004",
+   "page": "122",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-36-005",
+   "page": "122",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-36-006",
+   "page": "122",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-36-007",
+   "page": "122",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-36-008",
+   "page": "122",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-36-009",
+   "page": "122",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-36-010",
+   "page": "122",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-36-011",
+   "page": "122",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-37-001",
+   "page": "129",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-37-002",
+   "page": "135",
+   "basis": "printed"
+  },
+  {
+   "code": "u2-37-003",
+   "page": "135",
+   "basis": "printed"
+  },
+  {
+   "code": "u2-37-004",
+   "page": "129",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-37-005",
+   "page": "129",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-37-006",
+   "page": "135",
+   "basis": "printed"
+  },
+  {
+   "code": "u2-37-007",
+   "page": "129",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-37-008",
+   "page": "129",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-37-009",
+   "page": "135",
+   "basis": "printed"
+  },
+  {
+   "code": "u2-37-010",
+   "page": "129",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-37-011",
+   "page": "135",
+   "basis": "printed"
+  },
+  {
+   "code": "u2-37-012",
+   "page": "129",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-37-013",
+   "page": "129",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-37-014",
+   "page": "129",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-37-015",
+   "page": "129",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-37-016",
+   "page": "129",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-37-017",
+   "page": "129",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-37-018",
+   "page": "129",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-38-001",
+   "page": "132",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-38-002",
+   "page": "132",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-38-003",
+   "page": "132",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-38-004",
+   "page": "132",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-38-005",
+   "page": "132",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-38-006",
+   "page": "137",
+   "basis": "printed"
+  },
+  {
+   "code": "u2-38-007",
+   "page": "132",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-38-008",
+   "page": "132",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-38-009",
+   "page": "132",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-38-010",
+   "page": "132",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-38-011",
+   "page": "132",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-38-012",
+   "page": "132",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-38-013",
+   "page": "132",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-38-014",
+   "page": "132",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-001",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-002",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-003",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-004",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-005",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-006",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-007",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-008",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-009",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-010",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-011",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-012",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-013",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-014",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-015",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-016",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-39-017",
+   "page": "143",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-40-001",
+   "page": "147–149",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-40-002",
+   "page": "147–149",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-40-003",
+   "page": "147–149",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-40-004",
+   "page": "147–149",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-40-005",
+   "page": "147–149",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-40-006",
+   "page": "147–149",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-40-007",
+   "page": "147–149",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-40-008",
+   "page": "147–149",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-40-009",
+   "page": "147–149",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-40-010",
+   "page": "147–149",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-40-011",
+   "page": "147–149",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-40-012",
+   "page": "147–149",
+   "basis": "skill"
+  },
+  {
+   "code": "u2-40-013",
+   "page": "147–149",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-001",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-002",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-003",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-004",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-005",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-006",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-007",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-008",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-009",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-010",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-011",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-012",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-013",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-014",
+   "page": "165–166",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-41-015",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-001",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-002",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-003",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-004",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-005",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-006",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-007",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-008",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-009",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-010",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-011",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-012",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-013",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-42-014",
+   "page": "166–167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-001",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-002",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-003",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-004",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-005",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-006",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-007",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-008",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-009",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-010",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-011",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-012",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-013",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-014",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-015",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-43-016",
+   "page": "167",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-001",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-002",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-003",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-004",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-005",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-006",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-007",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-008",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-009",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-010",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-011",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-012",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-013",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-014",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-015",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-016",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-017",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-018",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-44-019",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-001",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-002",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-003",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-004",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-005",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-006",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-007",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-008",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-009",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-010",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-011",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-012",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-013",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-014",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-45-015",
+   "page": "168–173",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-001",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-002",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-003",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-004",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-005",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-006",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-007",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-008",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-009",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-010",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-011",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-012",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-013",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-014",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-015",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-016",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-017",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-018",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-019",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-46-020",
+   "page": "184",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-001",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-002",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-003",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-004",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-005",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-006",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-007",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-008",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-009",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-010",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-011",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-012",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-013",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-014",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-015",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-016",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-017",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-018",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-019",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-47-020",
+   "page": "184–185",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-001",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-002",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-003",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-004",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-005",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-006",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-007",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-008",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-009",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-010",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-011",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-012",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-013",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-014",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-015",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-016",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-017",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-48-018",
+   "page": "187–188",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-001",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-002",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-003",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-004",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-005",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-006",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-007",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-008",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-009",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-010",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-011",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-012",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-013",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-014",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-015",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-49-016",
+   "page": "190",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-49-017",
+   "page": "190",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-49-018",
+   "page": "191",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-49-019",
+   "page": "191",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-49-020",
+   "page": "189–191",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-001",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-002",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-003",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-004",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-005",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-006",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-007",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-008",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-009",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-010",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-011",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-012",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-013",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-014",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-015",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-016",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-017",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-50-018",
+   "page": "186–187",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-001",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-002",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-003",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-004",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-005",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-006",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-007",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-008",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-009",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-010",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-011",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-012",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-013",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-014",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-015",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-016",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-017",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-018",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-51-019",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-001",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-002",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-003",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-004",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-005",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-006",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-007",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-008",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-009",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-010",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-011",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-012",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-013",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-014",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-015",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-016",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-017",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-018",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-019",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-52-020",
+   "page": "205",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-001",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-002",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-003",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-004",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-005",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-006",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-007",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-008",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-009",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-010",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-011",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-012",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-013",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-014",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-015",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-016",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-017",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-018",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-019",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-020",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-021",
+   "page": "207",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-53-022",
+   "page": "206–207",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-023",
+   "page": "205",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-53-024",
+   "page": "215",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-53-025",
+   "page": "215",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-53-026",
+   "page": "203–204",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-53-027",
+   "page": "207",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-53-028",
+   "page": "216",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-53-029",
+   "page": "216",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-54-001",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-002",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-003",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-004",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-005",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-006",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-007",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-008",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-009",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-010",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-011",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-012",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-013",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-014",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-015",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-016",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-017",
+   "page": "219",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-54-018",
+   "page": "225",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-55-001",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-002",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-003",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-004",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-005",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-006",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-007",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-008",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-009",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-010",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-011",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-012",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-013",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-014",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-015",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-016",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-017",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-018",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-019",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-020",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-021",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-022",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-023",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-024",
+   "page": "222",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-55-025",
+   "page": "222",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-55-026",
+   "page": "232",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-55-027",
+   "page": "232",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-55-028",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-029",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-55-030",
+   "page": "233",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-55-031",
+   "page": "220–222",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-001",
+   "page": "225",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-56-002",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-003",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-004",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-005",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-006",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-007",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-008",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-009",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-010",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-011",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-012",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-013",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-014",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-015",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-016",
+   "page": "225",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-56-017",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-018",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-019",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-56-020",
+   "page": "225",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-56-021",
+   "page": "225",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-56-022",
+   "page": "223–224",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-001",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-002",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-003",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-004",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-005",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-006",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-007",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-008",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-009",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-010",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-011",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-012",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-013",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-014",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-015",
+   "page": "240",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-57-016",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-017",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-018",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-019",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-020",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-021",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-028",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-57-029",
+   "page": "235–236",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-001",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-002",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-003",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-004",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-005",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-006",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-007",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-008",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-009",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-010",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-011",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-012",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-013",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-014",
+   "page": "240",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-58-015",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-016",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-017",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-018",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-58-019",
+   "page": "237",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-59-001",
+   "page": "240",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-59-002",
+   "page": "238–239",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-59-003",
+   "page": "238–239",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-59-004",
+   "page": "",
+   "basis": "none"
+  },
+  {
+   "code": "u3-59-005",
+   "page": "238–239",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-59-006",
+   "page": "",
+   "basis": "none"
+  },
+  {
+   "code": "u3-59-007",
+   "page": "238–239",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-59-008",
+   "page": "238–239",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-59-009",
+   "page": "238–239",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-59-010",
+   "page": "238–239",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-59-011",
+   "page": "238–239",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-59-012",
+   "page": "",
+   "basis": "none"
+  },
+  {
+   "code": "u3-59-013",
+   "page": "238–239",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-59-014",
+   "page": "",
+   "basis": "none"
+  },
+  {
+   "code": "u3-59-015",
+   "page": "238–239",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-59-016",
+   "page": "",
+   "basis": "none"
+  },
+  {
+   "code": "u3-59-017",
+   "page": "238–239",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-59-018",
+   "page": "238–239",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-59-019",
+   "page": "",
+   "basis": "none"
+  },
+  {
+   "code": "u3-59-020",
+   "page": "",
+   "basis": "none"
+  },
+  {
+   "code": "u3-59-021",
+   "page": "",
+   "basis": "none"
+  },
+  {
+   "code": "u3-60-001",
+   "page": "276",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-60-002",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-003",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-004",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-005",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-006",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-007",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-008",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-009",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-010",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-011",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-012",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-013",
+   "page": "272",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-60-014",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-015",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-016",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-017",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-018",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-019",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-60-020",
+   "page": "266–267",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-001",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-002",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-003",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-004",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-005",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-006",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-007",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-008",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-009",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-010",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-011",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-012",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-013",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-014",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-015",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-016",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-017",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-018",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-61-019",
+   "page": "269",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-001",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-002",
+   "page": "274",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-62-003",
+   "page": "274",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-62-004",
+   "page": "274",
+   "basis": "printed"
+  },
+  {
+   "code": "u3-62-005",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-006",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-007",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-008",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-009",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-010",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-011",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-012",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-013",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-014",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-015",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-016",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-017",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-018",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-62-019",
+   "page": "268، 270–271",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-63-021",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-64-019",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-66-021",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-68-019",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-001",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-002",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-003",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-004",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-005",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-006",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-007",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-008",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-009",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-010",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-011",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-012",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-013",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-014",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u3-69-015",
+   "page": "249–252",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-001",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-002",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-003",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-004",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-005",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-006",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-007",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-008",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-009",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-010",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-011",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-012",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-013",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-014",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-015",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-016",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-017",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-018",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-019",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-020",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-022",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-023",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-63-024",
+   "page": "293",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-001",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-002",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-003",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-004",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-005",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-006",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-007",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-008",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-009",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-010",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-011",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-012",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-013",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-014",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-015",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-016",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-017",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-018",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-64-020",
+   "page": "294",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-001",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-002",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-003",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-004",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-005",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-006",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-007",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-008",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-009",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-010",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-011",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-012",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-013",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-014",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-015",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-65-016",
+   "page": "294–296",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-001",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-002",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-003",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-004",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-005",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-006",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-007",
+   "page": "315",
+   "basis": "printed"
+  },
+  {
+   "code": "u4-66-008",
+   "page": "315",
+   "basis": "printed"
+  },
+  {
+   "code": "u4-66-009",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-010",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-011",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-012",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-013",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-014",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-015",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-016",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-017",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-018",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-019",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-020",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-022",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-023",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-66-024",
+   "page": "304–305",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-001",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-002",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-003",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-004",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-005",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-006",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-007",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-008",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-009",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-010",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-011",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-012",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-013",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-014",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-015",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-016",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-017",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-018",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-019",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-020",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-67-021",
+   "page": "307–308",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-001",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-002",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-003",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-004",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-005",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-006",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-007",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-008",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-009",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-010",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-011",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-012",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-013",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-014",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-015",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-016",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-017",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-018",
+   "page": "308–309",
+   "basis": "skill"
+  },
+  {
+   "code": "u4-68-020",
+   "page": "308–309",
+   "basis": "skill"
+  }
+ ]
+}
