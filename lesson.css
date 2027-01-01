@@ -1,0 +1,140 @@
+:root{--teal:#075A5C;--deep:#043A3B;--amber:#B45309}
+.goals{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 14px;margin:8px 0}
+.goals ol{margin:0;padding-inline-start:20px;font-size:13.5px;line-height:2;color:#334155}
+.goals ol li{margin-bottom:2px}
+.key{background:#EAF4F4;border-right:4px solid #1FB5B7;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.95;color:#0f3d3a;margin:10px 0}
+.key b{color:var(--teal)}
+.ex{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.95;color:#334155;margin:8px 0}
+.ex .lab{display:inline-block;background:#EEF2FF;color:#4338ca;border-radius:8px;padding:1px 7px;font-size:11.5px;font-weight:800;margin-left:6px}
+.ex b{color:#0f172a}
+.app{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px;margin:10px 0}
+.app .h{font-weight:800;color:var(--deep);font-size:14.5px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:4px;flex-wrap:wrap}
+.app .h .en{direction:ltr;font-size:12px;color:#0f766e;font-weight:700}
+.app table{font-size:13px;margin:6px 0 2px}
+.app table td:first-child{width:104px;font-weight:800;color:var(--teal);white-space:nowrap}
+.app .m{font-size:13px;line-height:1.9;color:#475569;margin-top:6px;background:#F8FAFA;border-radius:10px;padding:7px 10px}
+.app .m b{color:var(--amber)}
+.prob{background:#FFFDF6;border:1px solid #FDE68A;border-radius:14px;padding:12px;margin:10px 0}
+.prob .h{font-weight:800;color:#92400E;font-size:14.5px;margin-bottom:6px}
+.prob .row{font-size:13.5px;line-height:1.95;margin:3px 0;color:#334155}
+.prob .row>b{color:#92400E}
+.prob table{background:#fff;font-size:13px;margin:6px 0 2px}
+.prob .m{font-size:13px;line-height:1.9;color:#475569;margin-top:6px;background:#fff;border-radius:10px;padding:7px 10px;border:1px dashed #FDE68A}
+.prob .m b{color:var(--amber)}
+.pg{display:inline-block;background:#EEF2FF;color:#3730a3;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;vertical-align:middle;margin-inline-start:6px}
+.en{unicode-bidi:isolate}
+.hero .en2{direction:ltr;text-align:right;font-size:12.5px;opacity:.85;font-weight:700;margin-top:2px}
+.lead b{color:var(--teal)}
+@media (min-width:900px){
+ .goals ol{font-size:14.5px}
+ .app table{font-size:13.5px}
+ .prob .row{font-size:14px}
+ .body{padding:18px 22px 50px}
+}
+/* desktop: one readable column, book order top to bottom */
+@media (min-width:900px){
+ .body.lesson{display:block;column-count:auto;max-width:940px;margin:0 auto;padding-top:20px}
+ .body.lesson .lead,.body.lesson .key{font-size:15.5px}
+ .body.lesson .goals ol{font-size:15px}
+ .body.lesson .ex,.body.lesson .app{font-size:14.5px}
+ .body.lesson .app table,.body.lesson .prob table{font-size:14px}
+ .body.lesson .prob .row{font-size:15px}
+ .body.lesson .prob .m,.body.lesson .app .m{font-size:14px}
+ .body.lesson h2{font-size:19px}
+ .body.lesson h2 .n{width:28px;height:28px;font-size:15px}
+ .body.lesson table{font-size:15px}
+ .body.lesson .foot{font-size:12px}
+}
+@media print{.body.lesson{max-width:none;column-count:auto}}
+.body.home>.note{grid-column:1/-1}
+@media (min-width:900px){.body.home .u{height:auto}}
+.u a{min-width:0}
+.u a>div{min-width:0}
+.u .go{flex:none;margin-inline-start:auto;margin-right:0}
+.u .t{line-height:1.5}
+.u .m{overflow-wrap:anywhere}
+.pg{white-space:nowrap}
+.body.lesson h2{flex-wrap:wrap}
+
+/* ===== محتوى الدرس: ملخصات وشرح من كتاب الطالب ===== */
+.lesson .sum-lead{background:#EAF4F4;border-right:4px solid #075A5C;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:2;color:#0f3d3a;margin:6px 0 14px}
+.lesson .sum-sec{margin:16px 0}
+.lesson .sum-sec h2{font-size:17px;font-weight:900;color:#043A3B;margin:0 0 6px;display:block}
+.lesson .sum-sec ul,.lesson .sum-sec ol{margin:0;padding-inline-start:20px}
+.lesson .sum-sec li{font-size:14.5px;line-height:2;color:#1f2937;margin-bottom:3px}
+.lesson .sum-sec p{font-size:14.5px;line-height:2;margin:4px 0}
+.lesson .sum-term{border:1px solid #d9e7e7;border-radius:12px;padding:9px 11px;background:#fff}
+.lesson .sum-term .tt,.lesson .sum-term b{display:block;font-weight:900;color:#075A5C;font-size:14px;margin-bottom:2px}
+.lesson .sum-term .td{font-size:13.5px;line-height:1.9;color:#334155}
+.lesson .sum-terms{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.lesson .sum-q{border:1px solid #e2ebeb;border-radius:12px;padding:10px 12px;background:#fff;margin:8px 0}
+.lesson .sum-q .qq{font-weight:800;color:#043A3B;font-size:14.5px;line-height:1.9}
+.lesson .sum-q .qa{font-size:14px;line-height:1.95;margin-top:6px;background:#F4FAFA;border-radius:10px;padding:8px 10px;color:#14532d}
+.lesson .sum-q .qa b{color:#075A5C}
+.lesson .sum-fig{margin:14px 0 8px;border:1px solid #d9e7e7;border-radius:14px;background:#fff;padding:10px 12px;break-inside:avoid;page-break-inside:avoid}
+.lesson .sum-fig-cap{font-weight:900;color:#043A3B;font-size:14px;margin-bottom:8px;display:block}
+.lesson .sum-fig-note{font-size:12px;color:#64748b;margin-top:6px;line-height:1.7}
+.lesson .sum-fig-img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #d9e7e7;background:#fff}
+.lesson .sum-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lesson .sum-tbl{width:100%;border-collapse:collapse;font-size:13px;line-height:1.75;min-width:0}
+.lesson .sum-tbl th{background:#EAF4F4;color:#043A3B;font-weight:900;padding:6px 7px;border:1px solid #cfe0e0;text-align:right;vertical-align:top}
+.lesson .sum-tbl td{padding:6px 7px;border:1px solid #e2ebeb;vertical-align:top}
+.lesson .sum-tbl tbody tr:nth-child(even){background:#FAFCFC}
+.lesson .sum-tbl td.sum-tbl-k{font-weight:800;color:#075A5C;background:#F4FAFA}
+.lesson .sum-tbl td.sum-tbl-nw,.lesson .sum-tbl td.sum-tbl-nw .m{white-space:nowrap}
+.lesson .sum-bars-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:800;margin-bottom:8px}
+.lesson .sum-bars-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px;vertical-align:-1px}
+.lesson .sum-bar-row{display:grid;grid-template-columns:minmax(80px,32%) 1fr;gap:8px;align-items:center;margin:7px 0}
+.lesson .sum-bar-label{font-size:12.5px;font-weight:800;color:#1E293B}
+.lesson .sum-bar-track{display:flex;flex-direction:column;gap:3px}
+.lesson .sum-bar-line{display:flex;align-items:center;gap:6px}
+.lesson .sum-bar{height:15px;border-radius:4px;min-width:2px}
+.lesson .sum-bar-val{font-size:12px;font-weight:800;color:#334155;white-space:nowrap}
+.lesson .bg-b0{background:#0E7070}.lesson .bg-b1{background:#F59E0B}
+.lesson .sum-flow{list-style:none;padding:0;margin:0}
+.lesson .sum-flow li{display:flex;gap:10px;position:relative;padding-bottom:12px}
+.lesson .sum-flow li:not(:last-child):before{content:"";position:absolute;right:13px;top:26px;bottom:0;width:2px;background:#cfe0e0}
+.lesson .sum-flow-n{flex:0 0 26px;height:26px;border-radius:50%;background:#0E7070;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.lesson .sum-flow b{display:block;color:#043A3B;font-size:14px}
+.lesson .sum-flow .sum-flow-d{display:block;font-size:13.5px;line-height:1.85;color:#334155}
+.lesson .sum-tree-root{display:inline-block;background:#075A5C;color:#fff;font-weight:900;border-radius:10px;padding:6px 14px;font-size:13.5px;margin-bottom:8px}
+.lesson .sum-tree-branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.lesson .sum-tree-branch{border:1px solid #d9e7e7;border-radius:12px;padding:8px 10px;background:#F8FBFB}
+.lesson .sum-tree-branch>b{display:block;color:#075A5C;font-size:13.5px;margin-bottom:4px}
+.lesson .sum-tree-branch ul{margin:0;padding-right:16px;list-style:disc;font-size:12.5px;line-height:1.8;color:#334155}
+.lesson .sumrule{border:2px solid #0E7070;background:#F2FAFA;border-radius:14px;padding:11px 13px;margin:12px 0}
+.lesson .sumrule-h{font-weight:900;color:#043A3B;margin-bottom:6px;font-size:14px}
+.lesson .sumrule-l{text-align:center;line-height:1.95;font-size:14px;margin:2px 0}
+/* عرض الرياضيات: كل تعبير معزول من الشمال لليمين */
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;font-family:'Outfit','Tajawal',sans-serif;padding:1px 5px;border-radius:6px;background:rgba(14,112,112,.07);font-variant-numeric:tabular-nums}
+.waw{font-family:'Noto Naskh Arabic','Tajawal',sans-serif;unicode-bidi:isolate;white-space:nowrap;padding:0 1px}
+.qstem .m,.opt .m{background:rgba(14,112,112,.07)}
+/* بطاقة الصورة داخل سؤال */
+.qstem img,.ansline img{max-width:100%;height:auto;display:block;margin:8px auto;border-radius:10px;border:1px solid #dbe4e4;background:#fff}
+.qstem table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0;background:#fff;border-radius:10px;overflow:hidden}
+.qstem th{background:#EAF4F4;color:#043A3B;padding:5px 6px;border:1px solid #cfe0e0;text-align:right;font-size:12px}
+.qstem td{padding:5px 6px;border:1px solid #e2ebeb;line-height:1.7}
+.qbox{display:inline-block;background:#EEF2FF;color:#3730a3;border-radius:9px;padding:3px 9px;font-size:11.5px;font-weight:800;margin-bottom:6px}
+.printrow{margin:0 0 10px}
+.printbtn{border:1px solid #dbe4e4;background:#fff;color:#075A5C;font-family:inherit;font-weight:800;font-size:12px;border-radius:10px;padding:7px 12px;cursor:pointer}
+@media(min-width:900px){
+ .lesson .sum-sec li,.lesson .sum-sec p,.lesson .sum-lead{font-size:15.5px}
+ .lesson .sum-sec h2{font-size:19px}
+ .lesson .sum-tbl{font-size:14px}
+ .lesson .sum-term .tt{font-size:15px}
+ .lesson .sum-q .qq{font-size:15.5px}
+ .lesson .sum-q .qa{font-size:15px}
+}
+@media(max-width:640px){
+ .lesson .sum-tbl{font-size:12px}
+ .lesson .sum-tbl th,.lesson .sum-tbl td{padding:5px 4px}
+ .lesson .sum-tbl th{text-align:center}
+ .lesson .sum-bar-row{grid-template-columns:minmax(70px,38%) 1fr}
+}
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ .appbar,.side,.tabs,.lnav,.printrow,.backdrop{display:none!important}
+ .shell{display:block}
+ .main{background:#fff}
+ .body.lesson{max-width:none;padding:0}
+}
