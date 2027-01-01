@@ -4,120 +4,121 @@
    عشان يغلب القيم القديمة من غير !important.
    اللي بيتغيّر هنا: مقاس الخط وارتفاع السطر بس. الاتجاه والمحاذاة والألوان
    زي ما هي — مهم خصوصًا في الأسئلة الإنجليزية جوه صفحة عربية.
+   الجولة التانية: +٢px على الموبايل و+١٫٥–٢px على الديسكتوب فوق مقاسات الجولة الأولى.
    ============================================================ */
 
 /* ---------- الشرح ---------- */
-.body.lesson,.body.review{font-size:17px;line-height:2.05}
-.body.lesson .lead,.body.review .lead{font-size:16px;line-height:2}
-.body.lesson .note,.body.review .note{font-size:15.5px;line-height:2}
-.body.lesson h2,.body.review h2{font-size:18px}
-.body.lesson table,.body.review table{font-size:15px}
-.body.lesson th,.body.review th{font-size:14px}
-.body.lesson td,.body.review td{font-size:15px}
-.body.lesson .ex,.body.review .ex{font-size:15.5px;line-height:2}
-.body.lesson .exl{font-size:15px;line-height:2}
-.body.lesson .goals li,.body.review .goals li{font-size:15.5px;line-height:1.95}
-.body.lesson .grm .h{font-size:16px}
-.body.lesson .grm .s{font-size:13.5px}
-.body.lesson .grm .i{font-size:15px;line-height:2}
-.body.lesson .grm td{font-size:15px}
-.body.lesson .grm ul{font-size:14px}
-.body.lesson .txt .en{font-size:15.5px;line-height:2}
-.body.lesson .txt .ar{font-size:14.5px;line-height:1.95}
-.body.lesson .txt .lab{font-size:12.5px}
-.body.lesson .self{font-size:15.5px;line-height:2}
-.body.lesson .self b{font-size:15.5px}
-.body.lesson .acts{font-size:15px;line-height:2}
-.body.lesson .outc{font-size:15px}
-.body.lesson .card .k,.body.lesson .card .v{font-size:15.5px}
-.body.lesson .card .a{font-size:14.5px}
-.body.lesson .dlg .row{font-size:15.5px}
-.body.lesson .dlg .ar{font-size:14px}
-.body.lesson .lsn{font-size:15px}
-.body.lesson .pline{font-size:16px;line-height:2}
-.body.lesson .pword{font-size:15.5px}
-.body.lesson .pclosed{font-size:14px}
+.body.lesson,.body.review{font-size:19px;line-height:2.1}
+.body.lesson .lead,.body.review .lead{font-size:18px;line-height:2.05}
+.body.lesson .note,.body.review .note{font-size:17.5px;line-height:2.05}
+.body.lesson h2,.body.review h2{font-size:20px}
+.body.lesson table,.body.review table{font-size:17px}
+.body.lesson th,.body.review th{font-size:16px}
+.body.lesson td,.body.review td{font-size:17px}
+.body.lesson .ex,.body.review .ex{font-size:17.5px;line-height:2.05}
+.body.lesson .exl{font-size:17px;line-height:2.05}
+.body.lesson .goals li,.body.review .goals li{font-size:17.5px;line-height:2}
+.body.lesson .grm .h{font-size:18px}
+.body.lesson .grm .s{font-size:15.5px}
+.body.lesson .grm .i{font-size:17px;line-height:2.05}
+.body.lesson .grm td{font-size:17px}
+.body.lesson .grm ul{font-size:16px}
+.body.lesson .txt .en{font-size:17.5px;line-height:2.05}
+.body.lesson .txt .ar{font-size:16.5px;line-height:2}
+.body.lesson .txt .lab{font-size:14px}
+.body.lesson .self{font-size:17.5px;line-height:2.05}
+.body.lesson .self b{font-size:17.5px}
+.body.lesson .acts{font-size:17px;line-height:2.05}
+.body.lesson .outc{font-size:17px}
+.body.lesson .card .k,.body.lesson .card .v{font-size:17.5px}
+.body.lesson .card .a{font-size:16.5px}
+.body.lesson .dlg .row{font-size:17.5px}
+.body.lesson .dlg .ar{font-size:16px}
+.body.lesson .lsn{font-size:17px}
+.body.lesson .pline{font-size:18px;line-height:2.05}
+.body.lesson .pword{font-size:17.5px}
+.body.lesson .pclosed{font-size:16px}
 .body.lesson .lead b,.body.lesson .note b,.body.lesson .ex b,.body.lesson td b{font-size:inherit}
 
 @media(min-width:900px){
- .body.lesson,.body.review{font-size:18px}
- .body.lesson .lead,.body.review .lead{font-size:17.5px}
- .body.lesson .note,.body.review .note{font-size:17px}
- .body.lesson h2,.body.review h2{font-size:20.5px}
- .body.lesson table,.body.review table{font-size:16.5px}
- .body.lesson th,.body.review th{font-size:15px}
- .body.lesson td,.body.review td{font-size:16.5px}
- .body.lesson .ex,.body.review .ex{font-size:16.5px}
- .body.lesson .exl{font-size:16px}
- .body.lesson .goals li,.body.review .goals li{font-size:16.5px}
- .body.lesson .grm .h{font-size:17px}
- .body.lesson .grm .s{font-size:14px}
- .body.lesson .grm .i{font-size:16px}
- .body.lesson .grm td{font-size:16px}
- .body.lesson .grm ul{font-size:15px}
- .body.lesson .txt .en{font-size:17px}
- .body.lesson .txt .ar{font-size:15.5px}
- .body.lesson .txt .lab{font-size:13px}
- .body.lesson .self{font-size:16.5px}
- .body.lesson .self b{font-size:16.5px}
- .body.lesson .acts{font-size:16px}
- .body.lesson .outc{font-size:16px}
- .body.lesson .card .k,.body.lesson .card .v{font-size:16.5px}
- .body.lesson .card .a{font-size:15.5px}
- .body.lesson .dlg .row{font-size:16.5px}
- .body.lesson .dlg .ar{font-size:14.5px}
- .body.lesson .lsn{font-size:16px}
- .body.lesson .pline{font-size:17.5px}
- .body.lesson .pword{font-size:16.5px}
- .body.lesson .pclosed{font-size:15px}
+ .body.lesson,.body.review{font-size:20px}
+ .body.lesson .lead,.body.review .lead{font-size:19.5px}
+ .body.lesson .note,.body.review .note{font-size:19px}
+ .body.lesson h2,.body.review h2{font-size:22.5px}
+ .body.lesson table,.body.review table{font-size:18.5px}
+ .body.lesson th,.body.review th{font-size:17px}
+ .body.lesson td,.body.review td{font-size:18.5px}
+ .body.lesson .ex,.body.review .ex{font-size:18.5px}
+ .body.lesson .exl{font-size:18px}
+ .body.lesson .goals li,.body.review .goals li{font-size:18.5px}
+ .body.lesson .grm .h{font-size:19px}
+ .body.lesson .grm .s{font-size:16px}
+ .body.lesson .grm .i{font-size:18px}
+ .body.lesson .grm td{font-size:18px}
+ .body.lesson .grm ul{font-size:17px}
+ .body.lesson .txt .en{font-size:19px}
+ .body.lesson .txt .ar{font-size:17.5px}
+ .body.lesson .txt .lab{font-size:15px}
+ .body.lesson .self{font-size:18.5px}
+ .body.lesson .self b{font-size:18.5px}
+ .body.lesson .acts{font-size:18px}
+ .body.lesson .outc{font-size:18px}
+ .body.lesson .card .k,.body.lesson .card .v{font-size:18.5px}
+ .body.lesson .card .a{font-size:17.5px}
+ .body.lesson .dlg .row{font-size:18.5px}
+ .body.lesson .dlg .ar{font-size:16.5px}
+ .body.lesson .lsn{font-size:18px}
+ .body.lesson .pline{font-size:19.5px}
+ .body.lesson .pword{font-size:18.5px}
+ .body.lesson .pclosed{font-size:17px}
 }
 
 /* ---------- الأسئلة ---------- */
-.qstem{font-size:17px;line-height:2}
-.opt{font-size:16px}
-.opt .otext{font-size:16px;line-height:1.95}
-.qinput,.qcard .qinput{font-size:17px}
-.qessay{font-size:16.5px}
-.qinstr{font-size:15.5px}
-.qintro .t{font-size:17px}
-.qintro .m{font-size:15px}
-.qintro .best{font-size:14px}
-.qpage,.qtag,.qtype{font-size:12px}
-.ansline{font-size:15px;line-height:2}
-.model{font-size:15px;line-height:2}
-.fb{font-size:15px;line-height:1.95}
-.fb .fbtitle{font-size:15.5px}
-.checklist{font-size:14.5px}
-.bankend{font-size:15px}
-.rbig .pl{font-size:14px}
-.rrow .rh{font-size:12.5px}
-.tbar .tb1{font-size:14.5px}
-.tbar .tb2{font-size:12.5px}
-.brow{font-size:14px}
+.qstem{font-size:19px;line-height:2.05}
+.opt{font-size:18px}
+.opt .otext{font-size:18px;line-height:2}
+.qinput,.qcard .qinput{font-size:19px}
+.qessay{font-size:18.5px}
+.qinstr{font-size:17.5px}
+.qintro .t{font-size:19px}
+.qintro .m{font-size:17px}
+.qintro .best{font-size:16px}
+.qpage,.qtag,.qtype{font-size:13px}
+.ansline{font-size:17px;line-height:2.05}
+.model{font-size:17px;line-height:2.05}
+.fb{font-size:17px;line-height:2}
+.fb .fbtitle{font-size:17.5px}
+.checklist{font-size:16.5px}
+.bankend{font-size:17px}
+.rbig .pl{font-size:16px}
+.rrow .rh{font-size:14px}
+.tbar .tb1{font-size:16px}
+.tbar .tb2{font-size:14px}
+.brow{font-size:16px}
 
 @media(min-width:900px){
- .qstem{font-size:18.5px}
- .opt,.opt .otext{font-size:17px}
- .qinput,.qcard .qinput{font-size:18px}
- .qessay{font-size:17.5px}
- .qinstr{font-size:16.5px}
- .qintro .t{font-size:18px}
- .qintro .m{font-size:16px}
- .ansline{font-size:16px}
- .model{font-size:16px}
- .fb{font-size:16px}
- .bankend{font-size:16px}
- .tbar .tb1{font-size:15px}
- .tbar .tb2{font-size:13px}
- .brow{font-size:15px}
+ .qstem{font-size:20.5px}
+ .opt,.opt .otext{font-size:19px}
+ .qinput,.qcard .qinput{font-size:20px}
+ .qessay{font-size:19.5px}
+ .qinstr{font-size:18.5px}
+ .qintro .t{font-size:20px}
+ .qintro .m{font-size:18px}
+ .ansline{font-size:18px}
+ .model{font-size:18px}
+ .fb{font-size:18px}
+ .bankend{font-size:18px}
+ .tbar .tb1{font-size:16.5px}
+ .tbar .tb2{font-size:14.5px}
+ .brow{font-size:17px}
 }
 
 /* جداول جوه الأسئلة (رياضيات/دراسات) تتكبر مع النص من غير ما تخرج عن الإطار */
-.qstem table,.qcard table{font-size:15px}
-.qstem th,.qstem td,.qcard th,.qcard td{font-size:15px}
+.qstem table,.qcard table{font-size:17px}
+.qstem th,.qstem td,.qcard th,.qcard td{font-size:17px}
 @media(min-width:900px){
- .qstem table,.qcard table{font-size:16.5px}
- .qstem th,.qstem td,.qcard th,.qcard td{font-size:16.5px}
+ .qstem table,.qcard table{font-size:18.5px}
+ .qstem th,.qstem td,.qcard th,.qcard td{font-size:18.5px}
 }
 
 /* الطباعة تفضل زي ما هي */
