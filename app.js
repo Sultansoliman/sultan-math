@@ -189,11 +189,11 @@ function submitTest(){
 /* ---------- مشاهد ---------- */
 function homeView(){
  var l0=ALL[0], qCount=Q.length, eCount=E.length;
- return '<div class="lhead"><div class="lk">'+esc(S.book)+'</div><h1>'+esc(S.title)+' — الترم الأول</h1>'
-  +'<div class="len" style="direction:rtl;text-align:right">'+esc(S.sub)+'</div>'
+ return '<div class="lhead"><h1>'+esc(S.title)+'</h1>'
+  +'<div class="lterm">الترم الأول ٢٠٢٦/٢٠٢٧</div>'
   +'<div class="chips"><span>'+ar(UNITS.length)+' وحدات</span><span>'+ar(ALL.length)+' دروس</span><span>النجاح من '+ar(PASS)+'٪</span></div></div>'
   +'<div class="home2">'
-  +'<div class="lead">اختار درس من القائمة اللي على اليمين (أو من الزرار ☰ فوق لو إنت على الموبايل). كل درس فيه ٣ تابات: <b>فيديو</b> · <b>الشرح</b> · <b>اختبارات</b>. وتحت كل وحدة فيه <b>اختبار الوحدة</b>، وفي آخر القائمة الاختبارات: <b>تكيفي</b> و<b>مخصص</b> و<b>ترم</b>.</div>'
+  +'<div class="lead compact">اختار درس من زرار ☰ المنهج.</div>'
   +'<h2><span class="n">▶</span> ابدأ من هنا</h2>'
   +'<div class="u"><a href="#/l/'+l0.id+'/exp"><div class="num">١</div><div style="flex:1"><div class="t">الدرس الأول — '+esc(l0.title)+'</div><div class="m">الشرح كامل زي الكتاب، وبعده اختبار الدرس</div></div><div class="go">افتح ←</div></a></div>'
   +'<div class="u"><a href="#/u/'+UNITS[0].id+'"><div class="num" style="background:#B45309">✓</div><div style="flex:1"><div class="t">اختبار الوحدة الأولى</div><div class="m">'+ar(Math.min(20,poolUnit(UNITS[0].n).length))+' سؤال على الوحدة كلها · الإجابات مش بتظهر غير بعد التسليم</div></div><div class="go">ابدأ ←</div></a></div>'
