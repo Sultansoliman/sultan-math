@@ -38,7 +38,7 @@
     'font-size:12.5px;font-weight:900;border-radius:8px;padding:3px 6px;margin-inline-start:-6px}',
     '.pb-brand:hover{background:#E7EFED}',
     '.pb-mark{width:19px;height:19px;border-radius:6px;background:#075A5C;display:grid;place-items:center;flex:none}',
-    '.pb-mark svg{width:13px;height:13px;display:block}',
+    '.pb-mark svg{width:17px;height:17px;display:block}',
     '.pb-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.pb-name-s{display:none;white-space:nowrap}',
     '@media(max-width:430px){.pb-name{display:none}.pb-name-s{display:inline}}',
@@ -94,8 +94,15 @@
   bar.innerHTML =
     '<a class="pb-brand" href="' + HUB + '" title="الرئيسية — منصة السلطان التعليمية">' +
       '<span class="pb-mark" aria-hidden="true">' +
-        '<svg viewBox="0 0 32 32"><path d="M9 21l4-10 3 7 3-7 4 10" fill="none" stroke="#fff" ' +
-        'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '<svg viewBox="0 0 64 64"><path d="M32 4 57 14.6 32 25.2 7 14.6z" fill="#E0A93B"/>' +
+        '<path d="M21 19.4v6.4c0 2.4 4.9 4.3 11 4.3s11-1.9 11-4.3v-6.4" fill="#C9902E"/>' +
+        '<path d="M57 14.6v10.2" stroke="#C9902E" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<circle cx="57" cy="27" r="2.7" fill="#C9902E"/>' +
+        '<g fill="none" stroke="#F8F5EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M32 35.6c-5.4-3.5-12.2-4.7-19.4-3.7V52c7.2-1 14 .2 19.4 3.7"/>' +
+        '<path d="M32 35.6c5.4-3.5 12.2-4.7 19.4-3.7V52c-7.2-1-14 .2-19.4 3.7"/>' +
+        '<path d="M32 35.6v20.1"/></g>' +
+        '<path d="M16 57.4q16 7.4 32 0" fill="none" stroke="#E0A93B" stroke-width="3" stroke-linecap="round"/></svg>' +
       '</span>' +
       '<span class="pb-name">منصة السلطان التعليمية</span>' +
       '<span class="pb-name-s">منصة السلطان</span>' +
