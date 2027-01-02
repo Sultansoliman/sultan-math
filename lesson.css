@@ -156,3 +156,17 @@
 @media print{.lesson .sum-geo{max-width:100%}}
 .lesson .sum-geo .shp2{fill:#FBF7EC;stroke:#075A5C;stroke-width:1.6;stroke-linejoin:round}
 .lesson .sum-geo .ln2{stroke:#075A5C;stroke-width:1.5;fill:none;stroke-linecap:round}
+
+/* بنك الأسئلة والامتحان: نفس رسومات الشرح خارج حاوية .lesson */
+.sum-geo{display:block;width:100%;height:auto;max-width:520px;margin:8px auto 2px;overflow:visible}
+.sum-geo text{font-family:'Tajawal',system-ui,sans-serif;direction:rtl}
+.sum-geo .ln{stroke:#075A5C;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sum-geo .shp{fill:#F1F8F8;stroke:#075A5C;stroke-width:2.2;stroke-linejoin:round}
+.sum-geo .aux{stroke:#94a3b8;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.sum-geo .ar{stroke:#B45309;stroke-width:1.9;fill:none}
+.sum-geo .ra{stroke:#B45309;stroke-width:1.9;fill:none;stroke-linejoin:miter}
+.sum-geo .tk{stroke:#B45309;stroke-width:1.9;fill:none;stroke-linecap:round}
+.sum-geo .pt{fill:#075A5C}
+.sum-geo .lb{font-size:15px;fill:#043A3B;font-weight:700}
+.sum-geo .ms{font-size:13px;fill:#B45309;font-weight:700}
+.sum-geo-fig{margin:10px 0 4px;padding:8px;background:#FBF7EC;border-radius:12px}
