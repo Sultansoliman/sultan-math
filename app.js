@@ -22,6 +22,28 @@ function norm(s){
  s=s.replace(/\s+/g,'').replace(/^\u0627\u0644/,'');
  return s;
 }
+function ansToks(s){
+ s=(s||'').toString().toLowerCase();
+ s=s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'');
+ s=s.replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647');
+ s=s.replace(/[\u060C\u061B\u061F.,!?:;()\-_\/"'\u00AB\u00BB]/g,' ');
+ return s.split(/\s+/).filter(function(w){return w;}).map(function(w){return w.replace(/^\u0627\u0644/,'');});
+}
+function sameSet(a,b){
+ if(a.length!==b.length)return false;
+ return a.slice().sort().join('|')===b.slice().sort().join('|');
+}
+function ansOk(o,v){
+ if(!v)return false;
+ var n=norm(v);
+ if(o.f&&o.f.some(function(a){return norm(a)===n;}))return true;
+ if(o.f){
+  var vt=ansToks(v);
+  if(vt.length&&o.f.some(function(a){return sameSet(ansToks(a),vt);}))return true;
+ }
+ return false;
+}
+
 function shuffle(a){var c=a.slice();for(var i=c.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=c[i];c[i]=c[j];c[j]=t;}return c;}
 function pick(a,n){return shuffle(a).slice(0,n);}
 function byId(id){for(var i=0;i<ALL.length;i++)if(ALL[i].id===id)return ALL[i];return null;}
@@ -117,7 +139,7 @@ function qCard(q,i,res){
 function mark(q,v){
  if(q.t==='mcq')return {ok:v===q.a,right:q.o[q.a],given:(typeof v==='number')?q.o[v]:'',v:v};
  if(q.t==='tf')return {ok:(typeof v==='number')&&((v===0)===q.a),right:q.a?'صواب':'خطأ',given:(typeof v==='number')?(v===0?'صواب':'خطأ'):'',v:v};
- var ok=!!(v&&q.f&&q.f.some(function(a){return norm(a)===norm(v);}));
+ var ok=ansOk(q,v);
  return {ok:ok,right:q.ans||(q.f?q.f[0]:''),given:v||'',v:v};
 }
 function answeredCount(){
