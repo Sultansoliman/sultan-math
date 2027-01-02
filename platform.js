@@ -25,15 +25,14 @@
   var FS_DEFAULT = 2;
 
   var MARK =
-    '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 57 14.6 32 25.2 7 14.6z" fill="#E2A93B"/>' +
-    '<path d="M21 19.4v6.4c0 2.4 4.9 4.3 11 4.3s11-1.9 11-4.3v-6.4" fill="#C9902E"/>' +
-    '<path d="M57 14.6v10.2" stroke="#C9902E" stroke-width="2.6" stroke-linecap="round"/>' +
-    '<circle cx="57" cy="27" r="2.7" fill="#C9902E"/>' +
-    '<g fill="none" stroke="#F8F5EC" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">' +
-    '<path d="M32 35.6c-5.4-3.5-12.2-4.7-19.4-3.7V52c7.2-1 14 .2 19.4 3.7"/>' +
-    '<path d="M32 35.6c5.4-3.5 12.2-4.7 19.4-3.7V52c-7.2-1-14 .2-19.4 3.7"/>' +
-    '<path d="M32 35.6v20.1"/></g>' +
-    '<path d="M16 57.4q16 7.4 32 0" fill="none" stroke="#E2A93B" stroke-width="3" stroke-linecap="round"/></svg>';
+    '<svg viewBox="26 8 248 226" aria-hidden="true">' +
+    '<path d="M150 8L222 34L150 60L78 34Z" fill="#f2b632"/>' +
+    '<path d="M114 52v32q36 20 72 0V52L150 66Z" fill="#f2b632"/>' +
+    '<path d="M92 40v34M208 40v34" stroke="#f2b632" stroke-width="4"/>' +
+    '<path d="M86 72h12l3 16H83zM202 72h12l3 16h-18z" fill="#f2b632"/>' +
+    '<path d="M146 106Q106 72 66 92L38 160Q92 140 146 176ZM154 106Q194 72 234 92L262 160Q208 140 154 176Z" fill="#fbf3df"/>' +
+    '<path d="M30 168Q92 148 150 188Q208 148 270 168L274 178Q208 162 150 200Q92 162 26 178Z" fill="#fbf3df"/>' +
+    '<path d="M74 298Q150 330 226 298" transform="translate(0,-96)" fill="none" stroke="#f2b632" stroke-width="5" stroke-linecap="round"/></svg>';
 
   if (document.querySelector('.platbar')) return;
 
@@ -52,8 +51,8 @@
     '.platbar a,.platbar button{text-decoration:none;-webkit-tap-highlight-color:transparent;font-family:inherit}',
     '.pb-brand{display:inline-flex;align-items:center;flex:none;padding:2px;border-radius:9px}',
     '.pb-brand:hover{background:#ffffff1a}',
-    '.pb-mark{width:32px;height:32px;border-radius:10px;background:#043A3B;display:grid;place-items:center;flex:none}',
-    '.pb-mark svg{width:23px;height:23px;display:block}',
+    '.pb-mark{width:32px;height:32px;border-radius:50%;background:#0f5c56;display:grid;place-items:center;flex:none}',
+    '.pb-mark svg{width:24px;height:22px;display:block}',
     '.pb-nav{margin-inline-start:auto;display:flex;gap:6px;flex:none}',
     '.pb-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid #ffffff33;background:#ffffff1f;',
     'color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800;line-height:1;',
