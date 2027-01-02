@@ -138,3 +138,21 @@
  .main{background:#fff}
  .body.lesson{max-width:none;padding:0}
 }
+
+/* ---- أشكال هندسية داخل الشرح (SVG مضمّن) ---- */
+.lesson .sum-geo-fig{padding:10px 10px 8px}
+.lesson .sum-geo{display:block;width:100%;height:auto;max-width:520px;margin:0 auto;overflow:visible}
+.lesson .sum-geo text{font-family:'Tajawal',system-ui,sans-serif;direction:rtl}
+.lesson .sum-geo .ln{stroke:#075A5C;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lesson .sum-geo .shp{fill:#F1F8F8;stroke:#075A5C;stroke-width:2.2;stroke-linejoin:round}
+.lesson .sum-geo .aux{stroke:#94a3b8;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.lesson .sum-geo .ar{stroke:#B45309;stroke-width:1.9;fill:none}
+.lesson .sum-geo .ra{stroke:#B45309;stroke-width:1.9;fill:none;stroke-linejoin:miter}
+.lesson .sum-geo .tk{stroke:#B45309;stroke-width:1.9;fill:none;stroke-linecap:round}
+.lesson .sum-geo .pt{fill:#075A5C}
+.lesson .sum-geo .lb{font-size:15px;fill:#043A3B;font-weight:700}
+.lesson .sum-geo .ms{font-size:13px;fill:#B45309;font-weight:700}
+.lesson .sum-geo .cap{font-size:12.5px;fill:#475569}
+@media print{.lesson .sum-geo{max-width:100%}}
+.lesson .sum-geo .shp2{fill:#FBF7EC;stroke:#075A5C;stroke-width:1.6;stroke-linejoin:round}
+.lesson .sum-geo .ln2{stroke:#075A5C;stroke-width:1.5;fill:none;stroke-linecap:round}
